@@ -973,7 +973,7 @@ const labRO=new ResizeObserver(()=>{if(labOpen())drawLab()});labRO.observe($('c1
 
 // ---- 災害警報（GDACS、1時間ごとに自動収集） ----
 let AL=null,AS=null;
-const cnEv=e=>{if(e.iso3&&feats.find(x=>x.properties.iso===e.iso3))return nm(e.iso3);return (e.country||e.name).replace(/^Earthquake in |^Wildfire in /,'')};
+const cnEv=e=>{if(e.iso3&&feats.find(x=>x.properties.iso===e.iso3))return nm(e.iso3);const c=(e.country||e.name).replace(/^Earthquake in |^Wildfire in /,'').split(/\s*,\s*/).filter(Boolean);return c.length>1?c[0]+` ほか${c.length-1}か国`:(c[0]||'')};
 const ALJ={Red:'赤：大きな被害の見込み',Orange:'橙：中程度の被害の見込み',Green:'緑：被害は小さい見込み'},ALC={Red:'#ff5d5d',Orange:'#ffa64d',Green:'#7bd88f'},ALS={Red:'赤',Orange:'橙',Green:'緑'};
 const jst=t=>{if(!t)return '—';const d=new Date(/Z|[+-]\d\d:?\d\d$/.test(t)?t:t+'Z');return isNaN(d)?t:d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};
 function alertsFor(iso){if(!AL||!iso)return '';const xs=AL.events.filter(e=>e.iso3===iso);if(!xs.length)return '';
@@ -995,7 +995,7 @@ tick();setInterval(tick,1000);
 
 fetch('countries.json').then(r=>r.json()).then(g=>{
   feats=g.features.filter(f=>f.properties.iso!=='ATA');
-  G.polygonsData(feats);buildSph();$('load').remove();
+  G.polygonsData(feats);buildSph();$('load').remove();if(AL)drawAlerts();
   $('sCount').textContent=feats.length;
   const keys=Object.keys(ISSUES);$('sIssues').textContent=keys.reduce((a,k)=>a+ISSUES[k].issues.length,0);
   rings=keys.map(k=>({lat:ISSUES[k].lat,lng:ISSUES[k].lng}));
