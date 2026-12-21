@@ -17,7 +17,7 @@
 | `jp.json` | 日本の産業データ（内閣府 国民経済計算、総務省 労働力調査・産業連関表、e-Gov法令API） |
 | `data/gdacs.json` | 自動収集した災害警報 |
 | `data/status.json` | 最後に収集を確かめた時刻と結果 |
-| `scripts/fetch-gdacs.mjs` | 収集スクリプト（Node 20、追加パッケージ不要） |
+| `scripts/fetch-gdacs.mjs` | 収集スクリプト（Node 18以上、追加パッケージ不要） |
 | `.github/workflows/collect.yml` | 1時間ごとに収集スクリプトを動かす設定（GitHub Actions） |
 
 ## 自動収集のしくみ

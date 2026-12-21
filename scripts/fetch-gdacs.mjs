@@ -1,6 +1,6 @@
 // GDACS（国連とEUの世界災害警報・調整システム）から最新の災害警報を集め、
 // data/gdacs.json（警報の一覧）と data/status.json（最後に確かめた時刻）に書き出す。
-// 登録・APIキー・課金は不要。Node 20 以上で、追加のパッケージなしに動く。
+// 登録・APIキー・課金は不要。Node 18 以上で、追加のパッケージなしに動く。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const SOURCE = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP';
