@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球観測室</title>
+<meta name="claude:search" content="宇宙から3Dの地球を見下ろし、国にカーソルを合わせると光り、クリックするとその国の課題・解決策・歴史がパネルに出る試作画面。国境は黒い線で描かれ、育成シミュレーションゲームのような操作画面になっている。課題は物質と情報の過不足、構造と資源で分類され、今後の見通しも示す。分析室では重要度と緊急度の散布図、経済規模と影響力の図、不足資源と文化圏の棒グラフ、並べ替えできる一覧で、文化圏・国・重要度・緊急度・ジャンルで絞り込める。ヒト・モノ・カネ・情報の流れを何が止めているかを、法・制度、地理、資源・技術、利害、宗教、文化、習慣、歴史、感情に分けて示し、課題ごとに阻害要因・利害関係者・解決の糸口を結んだ相関図と、関係する条約や法律を見られる。GDACS（国連とEUの世界災害警報・調整システム）の災害警報を1時間ごとに自動で集め、地震・洪水・熱帯低気圧・火山・森林火災などを地球の上に色つきの点で表示する。日本の産業の画面では、内閣府と総務省の公式統計による産業別の名目GDPと就業者数の推移、1人あたり付加価値、産業連関表による産業どうしの取引額のつながり、各分野に影響する法律の条文と最高裁判例、条約を確かめられる。右上のメニューから課題一覧、解決策、論文、歴史年表、指令の入力、サービスの理念を開ける。地球儀、ワールドマップ、社会課題マップとも呼べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#02040a;--ink:#e8eef8;--dim:#8a97ad;--panel:rgba(8,14,28,.94);--line:rgba(140,180,255,.18);--acc:#ffc94d;--warn:#ff5d5d;--sol:#4fe3c1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden}
+#globe{position:fixed;inset:0;z-index:0}
+header,aside,#feed,#tip,#load{z-index:5}#tip{z-index:6}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:14px 18px;background:linear-gradient(#02040aee,#02040a00);pointer-events:none}
+header h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.04em}
+header h1 small{display:block;font-size:12px;font-weight:400;color:var(--dim);letter-spacing:0}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.stat{font-size:12px;color:var(--dim);line-height:1.3}
+.stat b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat b.a{color:var(--acc)}
+#tip{position:fixed;pointer-events:none;padding:6px 10px;border-radius:6px;background:var(--panel);border:1px solid var(--line);font-size:13px;display:none;white-space:nowrap;}
+#tip i{font-style:normal;color:var(--acc);margin-left:8px}
+aside{position:fixed;top:84px;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto;padding:20px;transform:translateX(calc(100% + 24px));transition:transform .35s ease}
+aside.on{transform:none}
+aside h2{margin:0;font-size:30px;line-height:1.1;font-weight:900}
+aside .en{color:var(--dim);font-size:13px;margin-bottom:12px}
+#close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+#close:hover,#close:focus-visible{background:rgba(255,255,255,.08);outline:2px solid var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.facts div{background:rgba(255,255,255,.04);border-radius:8px;padding:8px;font-size:12px;color:var(--dim)}
+.facts b{display:block;color:var(--ink);font-size:15px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;color:var(--dim);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc)}
+.pair{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.pair .p{padding:10px 12px;border-left:4px solid var(--warn)}
+.pair .s{padding:10px 12px;border-left:4px solid var(--sol);background:rgba(79,227,193,.06)}
+.pair h4{margin:0 0 2px;font-size:15px}
+.pair p{margin:0;font-size:13px;color:#c5cfdf}
+.k{font-size:11px;color:var(--dim)}
+.empty{color:var(--dim);font-size:14px;padding:6px 0}
+ol.hist{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+ol.hist li{padding:0 0 12px 14px;position:relative;font-size:14px}
+ol.hist li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+ol.hist b{color:var(--acc);margin-right:6px}
+.note{font-size:12px;color:var(--dim);margin-top:16px}
+#feed{position:fixed;left:16px;bottom:16px;width:min(340px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+#feed h3{margin:0 0 6px;font-size:14px}
+#feed ul{list-style:none;margin:0;padding:0}
+#feed li{padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+#feed li:hover{color:var(--acc)}
+#feed h3+h3,#feed .fh2{margin-top:10px}#feed .al{display:inline-block;min-width:3.2em;font-size:11px;padding:0 6px;border-radius:99px;margin-right:6px;text-align:center;color:#0b0f1a;font-weight:700}#feed small{color:var(--dim);margin-left:4px}.al.Red{background:#ff5d5d}.al.Orange{background:#ffa64d}.al.Green{background:#7bd88f}
+.alrt{border:1px solid var(--line);border-left:4px solid #7bd88f;border-radius:10px;padding:8px 12px;margin-bottom:10px}.alrt.Orange{border-left-color:#ffa64d}.alrt.Red{border-left-color:#ff5d5d}.alrt p{margin:2px 0 0;font-size:13px;color:#c5cfdf}.alrt a,.arow a{color:var(--acc)}
+.arow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}.arow:hover b{color:var(--acc)}
+#feed .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:8px}
+#menuBtn{pointer-events:auto;width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-content:center;gap:5px;cursor:pointer}
+#menuBtn span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+#menuBtn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menuBtn[aria-expanded=true] span:nth-child(2){opacity:0}
+#menuBtn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menuBtn:focus-visible,#menu button:focus-visible,#sheet button:focus-visible,#sheet textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#menu{position:fixed;top:76px;right:16px;width:min(280px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;z-index:8;display:none}
+#menu.on{display:block}
+#menu button{display:flex;width:100%;min-height:48px;align-items:center;gap:12px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+#menu button:hover{background:rgba(255,255,255,.07)}
+#menu button small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+#menu svg{flex:none;width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.6}
+#menu hr{border:0;border-top:1px solid var(--line);margin:4px 8px}
+#sheet{position:fixed;z-index:9;top:50%;left:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 120px);overflow:auto;background:rgba(6,11,24,.94);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:none}
+#sheet.on{display:block}
+#sheet h2{margin:0 0 14px;font-size:32px;line-height:1.1;font-weight:900}
+#sheet h3{margin:20px 0 8px;font-size:17px}
+#sheet p{margin:0 0 10px;color:#c5cfdf}
+#shX{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:hover b{color:var(--acc)}
+.row span{color:var(--dim);font-size:13px;flex:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 4px}
+.steps div{background:rgba(255,201,77,.08);border-top:3px solid var(--acc);border-radius:8px;padding:10px;font-size:13px;color:#c5cfdf}
+.steps b{display:block;color:var(--ink);font-size:15px}
+.lead{font-size:18px;color:var(--ink)!important;line-height:1.7}
+textarea{width:100%;min-height:110px;font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:10px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--acc);color:#1a1300;font:inherit;font-weight:900;cursor:pointer;margin-top:10px}
+.mis{border-left:3px solid var(--acc);padding:6px 10px;margin-top:10px;background:rgba(255,255,255,.04);border-radius:0 8px 8px 0;font-size:14px}
+.mis span{display:block;font-size:12px;color:var(--dim)}
+label.opt{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+label.opt input{width:20px;height:20px;accent-color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag.t-m{background:rgba(255,93,93,.16);color:#ffb7ab}.tag.t-i{background:rgba(111,180,255,.16);color:#b8d8ff}.tag.tr{background:rgba(255,201,77,.13);color:var(--acc)}
+.out{margin-top:6px!important;font-size:12px!important;color:var(--dim)!important}
+.mx{display:grid;grid-template-columns:3.5em repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+.mx>span{display:grid;place-items:center;font-size:13px;color:var(--dim);font-weight:700}
+.mx button{min-height:100px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer}
+.mx button.m{border-left:4px solid #ff8a7a}.mx button.i{border-left:4px solid #6fb4ff}
+.mx b{display:block;font-size:30px;line-height:1}
+.mx small{display:block;color:var(--dim);font-size:12px;margin-top:6px;line-height:1.4}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;min-height:40px;width:100%;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0 6px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--acc);min-width:2px}
+.bar.r i{background:#6fb4ff}
+.bar em{font-style:normal;color:var(--dim);text-align:right}
+.mx button:hover,.bar:hover{border-color:var(--acc)}
+.mx button:focus-visible,.bar:focus-visible,#chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#chip{position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:5;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--acc);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;}
+#chip[hidden]{display:none}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--dim)}
+#labBtn{pointer-events:auto;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+#labBtn svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:1.8}
+#labBtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#lab{position:fixed;inset:0;z-index:12;background:rgba(3,6,14,.93);overflow:auto;display:none}
+#lab.on{display:block}
+.lw{max-width:1240px;margin:0 auto;padding:20px 20px 60px}
+.lhead{display:flex;align-items:flex-start;gap:16px}
+.lhead h2{margin:0;font-size:40px;line-height:1.05;font-weight:900}
+.lhead p{margin:6px 0 0;color:var(--dim)}
+#labX{margin-left:auto;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.fbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding:14px 0;margin:10px 0 6px;background:rgba(3,6,14,.96);border-bottom:1px solid var(--line)}
+.fbar label{display:grid;gap:4px;font-size:12px;color:var(--dim)}
+.fbar select{min-height:44px;font:16px "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:#0c1426;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.fbar input[type=range]{width:140px;accent-color:var(--acc);height:44px}
+.fbar output{color:var(--ink);font-weight:700}
+#fReset{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.legend button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.legend button[aria-pressed=false]{opacity:.38;text-decoration:line-through}
+.legend svg{width:14px;height:14px}
+.fbar select:focus-visible,.fbar input:focus-visible,.legend button:focus-visible,#fReset:focus-visible,#labX:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.tile{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile span{font-size:13px;color:var(--dim)}
+.tile b{display:block;font-size:34px;line-height:1.1}
+.tile small{color:var(--dim);font-size:12px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0;font-size:18px}
+.card p.k{margin:2px 0 8px}
+.card svg.ch{display:block;width:100%}
+.ch text{fill:var(--dim);font:12px "Zen Kaku Gothic New",system-ui,sans-serif}
+.ch text.ql{fill:#c5cfdf;font-weight:700;font-size:13px}
+.ch text.dl{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:#070b16;stroke-width:4px;stroke-linejoin:round}
+.ch .dot{cursor:pointer}
+.ch .dot:hover{filter:brightness(1.3)}
+.hb{display:grid;grid-template-columns:10em minmax(0,1fr) 2.5em;gap:8px;align-items:center;min-height:30px;font-size:14px}
+.hb .tr{display:flex;height:14px}
+.hb .tr i{display:block;height:100%;margin-right:2px;border-radius:2px}
+.hb .tr i:last-child{border-radius:2px 4px 4px 2px}
+.hb em{font-style:normal;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+#ltip{position:fixed;z-index:20;pointer-events:none;max-width:300px;padding:10px 12px;border-radius:10px;background:#0c1426;border:1px solid var(--line);font-size:13px;display:none;box-shadow:0 8px 30px #0008}
+#ltip b{display:block;font-size:15px}
+#ltip span{color:var(--dim)}
+table.lt{width:100%;border-collapse:collapse;font-size:14px}
+.lt th{text-align:left;color:var(--dim);font-weight:400;border-bottom:1px solid var(--line);padding:0}
+.lt th button{width:100%;min-height:40px;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 6px}
+.lt th button[aria-sort]{color:var(--ink);font-weight:700}
+.lt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt td.n{font-variant-numeric:tabular-nums;text-align:center}
+.lt tr[data-k]{cursor:pointer}
+.lt tr[data-k]:hover td{background:rgba(255,255,255,.04)}
+.gd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.gd svg{width:12px;height:12px;flex:none}
+.sc{display:inline-block;min-width:2em;padding:1px 6px;border-radius:6px;background:rgba(255,201,77,calc(var(--v)*.07));font-weight:700}
+.note2{font-size:12px;color:var(--dim);margin-top:14px}
+#rel{position:fixed;inset:0;z-index:14;background:rgba(3,6,14,.96);overflow:auto;display:none}#rel.on{display:block}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px}
+#rg{width:100%;display:block}#rg .rn{cursor:help;transition:opacity .2s}#rg .ed,#rg .lk{transition:opacity .2s}#rg.dim .rn:not(.hl),#rg.dim .ed:not(.hl){opacity:.15}#rg.dim .lk{opacity:.1}#rg .rn.hl rect{stroke-width:4}
+.rlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dim);margin:4px 0 8px}.rlg span{display:inline-flex;align-items:center;gap:6px}.rlg i{width:18px;height:12px;border:2px solid;border-radius:4px}.rlg i.fl{border-color:#ffc94d;border-radius:99px;background:#2b2108}.rlg b{display:inline-block;width:22px;border-top:2px solid #c5cfdf}.rlg b.ln-s{border-top:2px dashed #7d89a6}
+.lvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.lv{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(79,227,193,.5);background:rgba(79,227,193,.08);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.lv small{font-weight:400;color:var(--dim);font-size:12px}.lv:hover,.lv:focus-visible{background:rgba(79,227,193,.18)}
+.gate{border:1px solid rgba(255,93,93,.4);background:rgba(255,93,93,.06);border-radius:12px;padding:12px 14px}.gate.done{border-color:rgba(79,227,193,.5);background:rgba(79,227,193,.06)}.gate h3{margin:0 0 6px}.gate p{margin:0}.gate .k{margin-top:8px}
+#relS h3{font-size:16px;margin:18px 0 6px}.lawr{padding:8px 0;border-top:1px solid var(--line)}.lawr b{display:block;margin-top:4px}.lawr p{margin:2px 0 0;font-size:13px;color:#c5cfdf}
+.relb{display:block;width:100%;margin-top:8px;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,201,77,.45);background:rgba(255,201,77,.08);color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}.relb:hover{background:rgba(255,201,77,.18)}.relb b{color:var(--acc)}
+td .relb{margin:0;min-height:32px;padding:2px 8px;font-size:12px}
+table.hm{width:100%;border-collapse:separate;border-spacing:2px;font-size:13px}.hm th{font-weight:400;color:var(--dim);text-align:center;padding:4px}.hm tbody th{text-align:left;white-space:nowrap}.hm tbody th i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}.hm td{height:30px;text-align:center;border-radius:4px;background:rgba(51,140,237,calc(var(--a)*.85));font-variant-numeric:tabular-nums;font-weight:700}.hm td:empty{background:rgba(255,255,255,.03)}
+.fam{border-left:4px solid;padding:6px 10px;margin:8px 0;background:rgba(255,255,255,.03);border-radius:0 8px 8px 0}.fam p{margin:2px 0 0;font-size:14px;color:#c5cfdf}
+#jp{position:fixed;inset:0;z-index:13;background:#03060e;overflow:auto;display:none}#jp.on{display:block}
+.jpchips{display:flex;flex-wrap:wrap;gap:6px}.jpc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:13px;cursor:pointer}.jpc[aria-pressed="true"]{color:var(--ink);border-color:#5b6788;background:rgba(255,255,255,.06)}.jpc i{width:10px;height:10px;border-radius:2px}
+.jpd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}.jpd h3{font-size:16px;margin:14px 0 6px}.cite{border-left:3px solid var(--acc);padding-left:10px;margin:4px 0!important;color:var(--ink)!important}
+details.cmn{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}details.cmn summary{cursor:pointer;min-height:32px;line-height:32px;font-weight:700}
+.jhb{cursor:pointer}.iob{display:block;height:6px;margin-top:4px;background:rgba(255,255,255,.04);border-radius:3px}.iob i{display:block;height:100%;border-radius:3px}
+@media(max-width:900px){.jpd{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}.lgrid{grid-template-columns:1fr}.lhead h2{font-size:32px}}
+@media(max-width:600px){.lt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--dim)}#labBtn span{display:none}}
+
+@media(max-width:700px){aside{top:auto;height:62vh}#feed{display:none}.stats{display:none}#menuBtn{margin-left:auto}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="load">地球を読み込み中…</div>
+<header>
+  <h1>地球観測室<small>世界の課題と、解決の糸口を俯瞰する</small></h1>
+  <div class="stats">
+    <div class="stat">観測中の国と地域<b id="sCount">—</b></div>
+    <div class="stat">登録済みの課題<b id="sIssues" class="a">—</b></div>
+    <div class="stat">次の情報収集まで<b id="sNext">—</b></div>
+    <div class="stat">災害警報（GDACS）<b id="sAlerts">—</b></div>
+  </div>
+  <button id="labBtn" aria-label="分析室を開く"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.6"/><circle cx="13" cy="9" r="2.4"/><circle cx="18" cy="12" r="1.2"/></svg><span>分析室</span></button>
+  <button id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<nav id="menu" aria-label="メニュー"></nav>
+<section id="sheet" role="dialog" aria-modal="false" aria-labelledby="shT">
+  <button id="shX" aria-label="閉じる">×</button>
+  <h2 id="shT"></h2>
+  <div id="shB"></div>
+</section>
+<div id="tip"></div>
+<button id="chip" hidden></button>
+<aside id="panel" aria-live="polite">
+  <button id="close" aria-label="閉じる">×</button>
+  <h2 id="pName"></h2>
+  <div class="en" id="pEn"></div>
+  <div class="facts" id="pFacts"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-issue" aria-selected="true">課題と解決策</button>
+    <button role="tab" id="t-hist" aria-selected="false">歴史的背景</button>
+  </div>
+  <div id="pBody"></div>
+  <div class="note">試作版のサンプル内容です。本番では1時間ごとにニュース・論文データベースから自動収集します。</div>
+</aside>
+<section id="lab" role="dialog" aria-modal="true" aria-labelledby="labT">
+ <div class="lw">
+  <div class="lhead"><div><h2 id="labT">分析室</h2><p id="labSum"></p></div><button id="labX" aria-label="分析室を閉じる">×</button></div>
+  <div class="fbar">
+   <label>文化圏<select id="fSph"></select></label>
+   <label>国・地域<select id="fIso"></select></label>
+   <label><span>重要度 <output id="oImp">0</output> 以上</span><input type="range" id="fImp" min="0" max="10" step="1" value="0"></label>
+   <label><span>緊急度 <output id="oUrg">0</output> 以上</span><input type="range" id="fUrg" min="0" max="10" step="1" value="0"></label>
+   <button id="fReset">条件を戻す</button>
+   <div class="legend" id="legend" aria-label="ジャンル"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="lgrid">
+   <div class="card"><h3>重要度と緊急度</h3><p class="k">右上ほど先に取り組むべき問題。点の大きさは影響力、色と形はジャンル。</p><svg class="ch" id="c1"></svg></div>
+   <div class="card"><h3>経済の規模と影響力</h3><p class="k">左上の囲みは、経済は小さくても世界全体のネックになっている問題。</p><svg class="ch" id="c2"></svg></div>
+   <div class="card"><h3>不足している資源</h3><p class="k">課題の件数。色はジャンル。</p><div id="c3"></div></div>
+   <div class="card"><h3>文化圏ごとの課題</h3><p class="k">課題の件数。色はジャンル。</p><div id="c4"></div></div>
+   <div class="card"><h3>何が流れを止めているか</h3><p class="k">阻害要因の数。濃いほど多い。行の左の色は壁の種類（青＝構造・資源、赤紫＝心と文脈、橙＝利害）。マスに触れると中身が出ます。</p><div class="scroll-x" id="c5"></div></div>
+   <div class="card"><h3>解決できるのに進まない理由</h3><p class="k">手段はあるのに解決を止めているもの。課題の件数、色はジャンル。</p><div id="c6"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>課題の一覧</h3><p class="k">見出しを押すと並べ替え、行を押すとその国へ移動します。</p><div class="scroll-x"><table class="lt stack" id="lt"></table></div></div>
+  <p class="note2">重要度・緊急度・影響力は試作のための仮の値（Claudeの見立て）です。本番では、被害の規模・悪化の速さ・波及の広さを示すデータから算出し、根拠を添えます。経済規模はNatural Earthに収録された国内総生産の推計値です。文化圏は地域にもとづく仮の区分です。</p>
+ </div>
+</section>
+<section id="rel" role="dialog" aria-modal="true" aria-labelledby="relT">
+ <div class="lw">
+  <div class="lhead"><div><p class="k" style="margin:0">相関図　流れと障害</p><h2 id="relT"></h2><p id="relW"></p></div><button id="relX" aria-label="相関図を閉じる">×</button></div>
+  <div class="rgrid">
+   <div class="card"><h3>何がこの問題の流れを止めているか</h3><p class="k">中心が課題、その周りがヒト・モノ・カネ・情報の流れ、外側が流れを止めている要因です。要因に触れると説明が出ます。</p><div class="rlg" id="relLg"></div><svg id="rg" role="img" aria-label="阻害要因の相関図"></svg>
+    <h3 style="margin-top:12px">解決の糸口</h3><p class="k">押す（触れる）と、その糸口が弱める要因が図の上で強調されます。</p><div class="lvs" id="relLv"></div></div>
+   <div class="card" id="relS"></div>
+  </div>
+  <p class="note2">阻害要因・利害関係者の立場・相関は、試作のための仮の整理（Claudeの見立て）です。条約や法律の名前は実在するものですが、締結状況や条文の確認は本番で一次資料から行います。</p>
+ </div>
+</section>
+<section id="jp" role="dialog" aria-modal="true" aria-labelledby="jpT">
+ <div class="lw">
+  <div class="lhead"><div><h2 id="jpT">日本の産業</h2><p>経済規模・働く人・つながり・法律を、産業ごとに見る。</p></div><button id="jpX" aria-label="日本の産業を閉じる">×</button></div>
+  <div id="jpBody"></div>
+ </div>
+</section>
+<div id="ltip"></div>
+<div id="feed"><h3>重要度・緊急度の高い課題</h3><ul id="feedList"></ul><div id="feedA" hidden><h3 class="fh2">最新の災害警報 <small id="aTime"></small></h3><ul id="feedAlerts"></ul></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.2/dist/globe.gl.min.js"></script>
+<script>
+{
+const ISSUES={
+  BGD:{lat:23.7,lng:90.4,issues:[
+    {p:"海面上昇と洪水",pd:"国土の多くが低地で、モンスーン期の洪水と塩害が農業と暮らしを脅かしている。",s:"浮き畑・耐塩性イネ",sd:"水上に浮かべた畑や、塩分に強い稲の品種で、水に浸かっても作物を育てる。"},
+    {p:"サイクロン被害",pd:"ベンガル湾で発生するサイクロンが沿岸部を繰り返し襲う。",s:"早期警報とシェルター網",sd:"地域ボランティアによる警報伝達と避難所の整備で、死者数を大きく減らしてきた。"}],
+    hist:[["1947","英領インドの分離で東パキスタンとなる"],["1971","独立戦争を経てバングラデシュとして独立"],["1990年代〜","縫製業が成長し、輸出の柱になる"]]},
+  KEN:{lat:-1.3,lng:36.8,issues:[
+    {p:"干ばつと食料不足",pd:"雨期の雨が降らない年が続くと、北部の牧畜地域で家畜と食料が失われる。",s:"指数型の家畜保険",sd:"衛星で測った草の生育度をもとに、被害が出る前に保険金を払う仕組み。"},
+    {p:"金融へのアクセス",pd:"銀行口座を持たない人が多く、送金や貯蓄が難しかった。",s:"携帯電話による送金",sd:"M-PESAなどの携帯送金が普及し、口座がなくてもお金を送れるようになった。"}],
+    hist:[["1895","イギリスの保護領(のち植民地)となる"],["1952〜60","マウマウ蜂起"],["1963","独立"]]},
+  IND:{lat:20.6,lng:78.9,issues:[
+    {p:"都市の大気汚染",pd:"冬季に北部の都市で微小粒子状物質の濃度が非常に高くなる。",s:"低価格センサー網と野焼き対策",sd:"安価なセンサーで汚染を細かく測り、収穫後の野焼きに代わる処理機械を広げる。"},
+    {p:"水不足",pd:"地下水のくみ上げすぎで、多くの地域で水位が下がっている。",s:"点滴かんがい・雨水の貯留",sd:"作物の根元に必要な分だけ水を送り、雨水を地下に戻す。"}],
+    hist:[["1858","イギリスの直接統治が始まる"],["1947","独立、パキスタンと分離"],["1991","経済自由化で成長が加速"]]},
+  BRA:{lat:-14.2,lng:-51.9,issues:[
+    {p:"アマゾンの森林減少",pd:"放牧や農地のための伐採で、熱帯雨林が失われている。",s:"衛星による違法伐採の監視",sd:"人工衛星の画像で伐採をほぼリアルタイムに見つけ、取り締まりにつなげる。"}],
+    hist:[["1500","ポルトガル人が到達"],["1822","ポルトガルから独立"],["1888","奴隷制を廃止"]]},
+  SDN:{lat:15.5,lng:32.5,issues:[
+    {p:"内戦による人道危機",pd:"武力衝突で多くの人が住まいを追われ、食料と医療が足りていない。",s:"現金給付と衛星による被害把握",sd:"携帯経由の現金支援と、衛星画像での被害地域の特定で、届きにくい人に支援を届ける。"}],
+    hist:[["1899","英国とエジプトの共同統治"],["1956","独立"],["2011","南スーダンが分離独立"]]},
+  UKR:{lat:48.4,lng:31.2,issues:[
+    {p:"戦争によるインフラ破壊",pd:"発電所や送電網への攻撃で、停電と暖房不足が続く。",s:"分散型の電源",sd:"太陽光と蓄電池を病院や学校に置き、送電網が止まっても電気を保つ。"}],
+    hist:[["1991","ソ連崩壊とともに独立"],["2014","クリミアをロシアが併合"],["2022","ロシアによる全面侵攻"]]},
+  JPN:{lat:36.2,lng:138.3,issues:[
+    {p:"少子高齢化と地方の過疎",pd:"人口が減り、医療や交通を地方で保つのが難しくなっている。",s:"遠隔医療・オンデマンド交通",sd:"オンライン診療と、予約制の乗り合い交通で、少ない担い手でも暮らしを支える。"},
+    {p:"地震と津波",pd:"プレート境界にあり、大きな地震と津波が繰り返し起こる。",s:"緊急地震速報と耐震化",sd:"揺れが届く前に知らせる仕組みと、建物の耐震基準で被害を減らす。"}],
+    hist:[["1868","明治維新"],["1945","第二次世界大戦に敗戦"],["2011","東日本大震災"]]},
+  NER:{lat:17.6,lng:8.1,issues:[
+    {p:"砂漠化",pd:"サヘル地域で土地がやせ、農業が難しくなっている。",s:"農民による樹木の再生",sd:"切り株から芽吹く木を農家が守り育てる方法で、多くの土地に緑が戻った。"}],
+    hist:[["1922","フランスの植民地となる"],["1960","独立"]]}
+};
+// ---- 追加の課題（試作サンプル） ----
+Object.assign(ISSUES,{
+  TWN:{lat:23.7,lng:121,issues:[{p:"半導体生産の一極集中",pd:"最先端の半導体の多くが、この島の限られた工場で作られている。",s:"生産拠点の分散",sd:"日本・米国・欧州などにも工場を分け、一か所が止まっても供給が続くようにする。",m:"物質",d:"不足",l:"構造",c:"地理",tr:"不透明",o:"各国で工場の建設が進む一方、最先端の生産は当面この島に集中し続ける見込み。"}],
+    hist:[["1949","国民政府が台湾へ移る"],["1987","戒厳令が解除される。同じ年に半導体の受託生産会社TSMCが創業"]]},
+  COD:{lat:-2.9,lng:23.6,issues:[{p:"鉱物の富が住民に届かない",pd:"電池に欠かせないコバルトの世界最大の産地だが、危険な手掘りの採掘と東部の武力衝突が続く。",s:"鉱物の追跡とコバルトを使わない電池",sd:"産地から製品までを記録して不正な鉱物を締め出し、コバルトを使わない電池への切り替えで依存を減らす。",m:"物質",d:"不足",l:"構造",c:"制度",tr:"拡大",o:"電池の需要が伸びるほど採掘の圧力は高まり、統治が追いつかなければ問題は広がる。"}],
+    hist:[["1885","ベルギー国王の私有地「コンゴ自由国」となる"],["1960","独立"],["1996〜2003","二度のコンゴ戦争"]]},
+  PAN:{lat:8.5,lng:-80,issues:[{p:"運河の水不足",pd:"運河は雨水をためた湖の水で船を上げ下げするため、干ばつの年は通れる船の数を減らすしかない。",s:"貯水池の新設と節水型の閘門",sd:"新しい水源を確保し、使った水の一部をためて再利用する閘門で、少ない水でも船を通す。",m:"物質",d:"不足",l:"資源",c:"水",tr:"拡大",o:"干ばつが増えれば、世界の海運の要所が止まる回数も増えるおそれがある。"}],
+    hist:[["1914","パナマ運河が開通"],["1999","運河がアメリカからパナマに返還される"]]},
+  YEM:{lat:15.6,lng:48.5,issues:[{p:"内戦と紅海航路の危機",pd:"長引く内戦で食料と医療が不足し、紅海を通る船への攻撃で世界の物流も遠回りを強いられた。",s:"人道回廊と現金給付",sd:"戦闘を止めて物資を運ぶ通り道を確保し、携帯を通じた現金支援で市場を動かし続ける。",m:"物質",d:"不足",l:"構造",c:"制度",tr:"不透明",o:"和平交渉の行方しだい。航路の安全は世界の物価にも響く。"}],
+    hist:[["1990","南北イエメンが統一"],["2014","フーシ派が首都サヌアを掌握し、内戦が本格化"]]},
+  AFG:{lat:33.9,lng:67.7,issues:[{p:"女子教育の禁止",pd:"女性が中学校以上で学ぶことが禁じられ、社会を支える知識と人材が育たない。",s:"ラジオとオンラインの遠隔授業",sd:"家庭で受けられる授業を届け、学びの機会を途切れさせない。",m:"情報",d:"不足",l:"構造",c:"文化",tr:"拡大",o:"禁止が続く年数だけ、教育を受けられない世代が積み重なる。"}],
+    hist:[["1979","ソ連が侵攻"],["2001","米国などの攻撃でタリバン政権が崩壊"],["2021","タリバンが再び政権を握る"]]},
+  PAK:{lat:30.4,lng:69.3,issues:[{p:"大規模な洪水",pd:"2022年の洪水では国土の広い範囲が水に浸かり、多くの人が家と田畑を失った。",s:"氾濫原の土地利用と早期警報",sd:"水があふれやすい土地に住まいを建てない決まりと、住民に届く警報で被害を減らす。",m:"物質",d:"過剰",l:"構造",c:"地理",tr:"拡大",o:"雨の極端化と氷河の融解で、大きな洪水が増えるおそれがある。"}],
+    hist:[["1947","英領インドから分離独立"],["1971","東パキスタンがバングラデシュとして独立"]]},
+  USA:{lat:39.8,lng:-98.6,issues:[{p:"合成オピオイドの過剰摂取",pd:"強い鎮痛薬に似た合成麻薬が出回り、過剰摂取による死亡が大きな社会問題になっている。",s:"拮抗薬の市販化と依存症の治療",sd:"過剰摂取の命を救う薬を薬局で買えるようにし、依存症の治療につなげる。",m:"物質",d:"過剰",l:"構造",c:"制度",tr:"不透明",o:"対策で減り始めたとの報告もあるが、新しい薬物が出るたびに状況は変わる。"}],
+    hist:[["1776","独立宣言"],["1865","南北戦争が終わり、奴隷制が廃止される"]]},
+  IDN:{lat:-6.2,lng:106.8,issues:[{p:"ジャカルタの地盤沈下",pd:"地下水のくみ上げすぎで地面が沈み、海沿いの地区が水に浸かりやすくなっている。",s:"上水道の整備と首都の移転",sd:"地下水に頼らずに済む水道を広げ、行政の中心を別の島の新首都に移す。",m:"物質",d:"不足",l:"資源",c:"水",tr:"拡大",o:"くみ上げが止まらなければ沈下は続き、海面上昇が重なって浸水は増える。"}],
+    hist:[["1945","独立を宣言"],["1998","スハルト政権が倒れ、民主化が進む"]]},
+  NGA:{lat:9.1,lng:8.7,issues:[{p:"若者の仕事不足",pd:"人口が急に増え、若者の数に見合うだけの仕事が生まれていない。",s:"携帯での職業訓練と小口融資",sd:"スマートフォンで技能を学べる場と、少額から借りられる資金で、若者が自ら仕事をつくる。",m:"物質",d:"不足",l:"資源",c:"資本",tr:"拡大",o:"若い人口はこの先も増え続け、仕事が追いつかなければ不満と移住が広がる。"}],
+    hist:[["1960","独立"],["1967〜70","ビアフラ戦争"]]},
+  CHN:{lat:35.9,lng:104.2,issues:[{p:"人口減少と高齢化",pd:"2022年から人口が減り始め、働き手の減少と高齢化が急速に進んでいる。",s:"定年の引き上げと自動化",sd:"長く働ける仕組みと、工場や介護の自動化で、減っていく働き手を補う。",m:"物質",d:"不足",l:"資源",c:"人的資本",tr:"拡大",o:"出生数の減少は続いており、高齢化はこれから数十年かけて深まる。"}],
+    hist:[["1949","中華人民共和国が成立"],["1978","改革開放が始まる"]]}
+});
+// ジャンル（色と形で表す）
+const GEN=[{n:"気候・環境",c:"#338ced",s:"circle"},{n:"食糧・水",c:"#00a888",s:"square"},{n:"エネルギー・資源",c:"#e76624",s:"triangle"},{n:"紛争・人道",c:"#e24d8b",s:"diamond"},{n:"社会・経済・情報",c:"#9887ef",s:"plus"}];
+// [ジャンル, 重要度, 緊急度, 影響力, 影響が広がる理由, 不足する資源]（試作の仮の値）
+const SC={
+ "海面上昇と洪水":[0,9,7,6,"人口がきわめて密集した低地で、住めなくなれば大規模な移住が周辺国に波及する。",["食糧"]],
+ "サイクロン被害":[0,7,6,3,"被害は主に国内の沿岸部にとどまる。",["資本"]],
+ "干ばつと食料不足":[1,8,8,4,"東アフリカ全体の食料と家畜の問題につながる。",["水","食糧"]],
+ "金融へのアクセス":[4,6,3,5,"携帯送金の成功は他の国々にも広がり、手本になった。",["資本"]],
+ "都市の大気汚染":[0,8,8,5,"健康被害で働き手を失い、経済全体の重荷になる。",["エネルギー"]],
+ "水不足":[1,9,7,7,"世界有数の食料生産国で、不作は世界の穀物価格に響く。",["水"]],
+ "アマゾンの森林減少":[0,9,7,9,"世界の気候と雨を左右する森で、失われると地球全体の温暖化が進む。",[]],
+ "内戦による人道危機":[3,10,10,5,"周辺国へ難民が流れ込み、地域全体が不安定になる。",["食糧","資本"]],
+ "戦争によるインフラ破壊":[3,9,9,8,"世界有数の穀物輸出国で、戦争は世界の食料価格を押し上げた。",["エネルギー"]],
+ "少子高齢化と地方の過疎":[4,8,5,5,"世界で最も早く高齢化が進む国で、その対策は後に続く国の手本になる。",["人的資本"]],
+ "地震と津波":[0,8,5,6,"部品の供給網が止まると、世界の製造業に影響が出る。",[]],
+ "砂漠化":[0,7,6,4,"サヘル地域全体の食料と移住の問題につながる。",["水","食糧"]],
+ "半導体生産の一極集中":[2,8,5,10,"あらゆる電子機器の心臓部で、止まれば世界中の産業が止まる。",["資本"]],
+ "鉱物の富が住民に届かない":[2,8,7,9,"世界のコバルトの大半を産出し、電気自動車と蓄電池の供給を左右する。",["資本"]],
+ "運河の水不足":[1,7,6,8,"世界の海上輸送の要所で、通航が減ると物流と物価に波及する。",["水"]],
+ "内戦と紅海航路の危機":[3,9,9,8,"紅海はアジアと欧州を結ぶ航路で、遠回りは世界の物流費を押し上げる。",["食糧","エネルギー"]],
+ "女子教育の禁止":[4,8,7,5,"人口の半分の学びが止まり、国の立て直しに必要な人材が育たない。",["人的資本"]],
+ "大規模な洪水":[0,8,7,5,"農地の被害が食料価格と国の財政を長く圧迫する。",["食糧","資本"]],
+ "合成オピオイドの過剰摂取":[4,8,8,4,"主に国内の問題だが、薬物の流通は国境を越える。",[]],
+ "ジャカルタの地盤沈下":[0,7,6,4,"首都移転という大きな費用を国に強いている。",["水"]],
+ "若者の仕事不足":[4,7,6,6,"アフリカ最大の人口を抱え、行き先のない若者は地域の不安定要因になる。",["資本","人的資本"]],
+ "人口減少と高齢化":[4,7,4,8,"世界の工場と呼ばれる国の働き手が減れば、世界の生産と物価に響く。",["人的資本"]],
+ "生成AIによる偽情報の氾濫":[4,8,7,9,"選挙や市場など、社会全体の判断の土台を揺るがす。",[]],
+ "AIによる仕事の置き換え":[4,8,5,9,"ほぼすべての国と産業に同時に及ぶ。",["人的資本"]],
+ "重要鉱物の奪い合い":[2,8,5,8,"脱炭素の技術すべてが、限られた産地の鉱物に頼っている。",["エネルギー"]],
+ "薬の効かない感染症":[4,9,5,9,"手術や出産など、医療の土台そのものが危うくなる。",[]],
+ "宇宙ごみの増加":[4,6,3,7,"通信・天気予報・位置情報など、衛星に頼る暮らし全体に関わる。",[]],
+ "猛暑で働けない時間の増加":[0,8,6,8,"暑い地域ほど収入が減り、世界の格差を広げる。",["水","エネルギー"]]
+};
+// 分類：m=物質|情報, d=過剰|不足, l=構造|資源, c=細目, tr=見通し(拡大|縮小|横ばい|不透明), o=見通しの説明
+const TAG={
+ "海面上昇と洪水":["物質","過剰","構造","地理","拡大","海面は上がり続ける見込みで、水に浸かる範囲と塩害は広がるおそれが大きい。"],
+ "サイクロン被害":["物質","過剰","構造","地理","不透明","警報と避難所で死者は大きく減ってきた。一方で、温暖化で強い嵐が増えるおそれもある。"],
+ "干ばつと食料不足":["物質","不足","資源","食糧","拡大","雨の降り方が不安定になり、干ばつが増えるおそれがある。"],
+ "金融へのアクセス":["情報","不足","構造","制度","縮小","携帯電話での送金や貯蓄が広がり、取り残される人は減ってきている。"],
+ "都市の大気汚染":["物質","過剰","資源","エネルギー","不透明","規制や電気自動車で改善しうるが、都市が広がるにつれて悪化する地域もある。"],
+ "水不足":["物質","不足","資源","水","拡大","人口と農業の需要が増え、地下水の減少は続くおそれが大きい。"],
+ "アマゾンの森林減少":["物質","不足","構造","制度","不透明","伐採の量は政策によって大きく増減してきた。取り締まりが続くかどうかで変わる。"],
+ "内戦による人道危機":["物質","不足","構造","制度","拡大","停戦の見通しが立たないうちは、食料と医療の不足が広がるおそれがある。"],
+ "戦争によるインフラ破壊":["物質","不足","資源","エネルギー","不透明","戦争の行方しだい。復興の段階では、分散型の電源が主役になりうる。"],
+ "少子高齢化と地方の過疎":["物質","不足","資源","人的資本","拡大","人口はこの先数十年減り続ける見込みで、担い手の不足は地方から深まっていく。"],
+ "地震と津波":["物質","過剰","構造","地理","横ばい","地震の起こりやすさは変わらない。備えしだいで被害の大きさは変えられる。"],
+ "砂漠化":["物質","不足","構造","地理","不透明","気温の上昇で悪化するおそれがある一方、農民による緑化で土地が戻った地域もある。"]
+};
+const EMERGING=[
+ ["生成AIによる偽情報の氾濫","情報","過剰","構造","制度","本物と見分けにくい文章・画像・音声が大量に出回り、確かな情報が埋もれていく。"],
+ ["AIによる仕事の置き換え","情報","不足","資源","人的資本","仕事の中身が速く変わり、新しい技能を身につける機会が追いつかない人が増える。"],
+ ["重要鉱物の奪い合い","物質","不足","資源","エネルギー","電池や送電網に使う鉱物の需要が急に増え、産地の偏りが争いの種になる。"],
+ ["薬の効かない感染症","物質","過剰","構造","制度","抗菌薬の使いすぎで耐性を持つ菌が増え、治せていた病気が治せなくなる。"],
+ ["宇宙ごみの増加","物質","過剰","構造","制度","衛星の数が急に増え、衝突で生じた破片がさらに衝突を呼ぶおそれがある。"],
+ ["猛暑で働けない時間の増加","物質","過剰","構造","地理","暑さで外の仕事ができない時間が増え、暑い地域ほど収入が減っていく。"]
+].map(([p,m,d,l,c,o])=>({p,m,d,l,c,o,tr:"新規"}));
+// 流れと障害：fl=止まっている流れ, f=[id,種類,要因,止める流れ,説明], ln=[強める側,強められる側], lv=[糸口,弱める要因], st=[関係者,立場,思惑], ok=手段の有無, gate=解決を止めているもの, law=[種別,名前,内容]
+const FLOW={
+ "女子教育の禁止":{fl:{情報:"知識と教育が女性に届かない",ヒト:"女性の教師や医師が育たず、仕事にも就けない",カネ:"援助と投資が細り、国の収入が減る"},
+  f:[["a","宗教","教えの厳格な解釈",["情報","ヒト"],"指導部は禁止を宗教上の理由で説明している。多くのイスラム教の国は女子教育を行っており、宗教そのものより解釈の問題とみられる。"],
+   ["b","文化","農村の男女観",["情報","ヒト"],"農村部を中心に、女性が家の外で学び働くことへの抵抗が根強い。"],
+   ["c","法・制度","暫定政権の布告",["情報","ヒト"],"2021年の政権掌握のあと、中学以上の女子の就学と大学での学びが布告で止められた。"],
+   ["d","歴史","外国介入への反発",["情報"],"長く続いた外国軍の駐留で、西洋的と見なされる改革への反発が強い。"],
+   ["e","利害","指導部内の権力争い",["情報"],"強硬派が主導権を握り、方針を緩めれば内部の支持を失うおそれがある。"],
+   ["g","感情","面子と外圧への反発",["情報","カネ"],"国際社会の圧力が、かえって譲れない面子の問題になっている。"],
+   ["h","法・制度","国際的な未承認",["カネ"],"政権は国際的に承認されておらず、資金の流れが細っている。"]],
+  ln:[["d","g"],["e","c"],["a","c"],["b","a"],["g","h"]],
+  lv:[["ラジオ・オンライン授業",["c","b"]],["イスラム学者どうしの対話",["a"]],["医療など必要な分野からの再開交渉",["e","g"]]],
+  st:[["暫定政権の強硬派","反対","宗教上の正当性と内部の結束を保ちたい"],["暫定政権の一部の幹部","条件つき賛成","国際的な承認と援助を得たい"],["女性と家族","賛成","学びと仕事を取り戻したい"],["周辺のイスラム教国","賛成","地域の安定と過激化の防止"],["援助国・国際機関","賛成","人権の回復。援助を交渉の材料にもしている"]],
+  ok:"学校も教師も教材もある。技術や費用の問題ではない。",gate:["感情","利害","宗教"],
+  gt:"国の立て直しに欠かせないと合理的には分かっていても、指導部の権力と面子が絡み、外からの圧力がかえって態度を硬くしている。",
+  law:[["国際条約","女子差別撤廃条約","2003年に締結。女性が教育を受ける権利を定める。"],["国際条約","子どもの権利条約","1994年に締結。子どもが教育を受ける権利を定める。"],["国内の決まり","暫定政権の布告（2021年以降）","中学以上の女子の就学と大学での学びを止めた。2004年の憲法は事実上機能していない。"]]},
+
+ "内戦と紅海航路の危機":{fl:{モノ:"食料・燃料・医薬品の輸入と紅海の海運",カネ:"給与の未払いと、南北で分かれた通貨",ヒト:"国内避難と移動の制限"},
+  f:[["a","歴史","南北の統合と対立",["ヒト"],"1990年まで南北二つの国に分かれており、統合のあとも対立が続いてきた。"],
+   ["b","宗教","宗派の違い",["ヒト"],"北部の勢力と政府側の対立に宗派の違いが重なり、地域の大国どうしの対立と結びついた。"],
+   ["c","利害","周辺大国の代理戦争",["モノ","カネ"],"サウジアラビアとイランが、それぞれの側を支えてきたとされる。"],
+   ["d","利害","戦争で得をする人々",["モノ","カネ"],"検問の通行料や燃料の闇取引で利益を得る勢力があり、戦争が続くほうが得な人がいる。"],
+   ["e","法・制度","二つの中央銀行",["カネ"],"中央銀行が南北に分かれ、紙幣の価値も地域で違う。"],
+   ["f","感情","報復の連鎖",["ヒト"],"空爆や攻撃で多くの命が失われ、その怒りが和平への譲歩を難しくしている。"],
+   ["g","地理","海峡という要所",["モノ"],"バブ・エル・マンデブ海峡に面し、航路を脅かすことが交渉の材料になる。"]],
+  ln:[["a","b"],["b","c"],["c","d"],["f","c"]],
+  lv:[["人道回廊",["d","g"]],["携帯経由の現金給付",["e"]],["中央銀行の統合交渉",["e"]],["停戦と捕虜交換",["f"]]],
+  st:[["北部の勢力（フーシ派）","条件次第","支配地域の承認と封鎖の解除を求める"],["国際的に承認された政府","条件次第","国土の回復と正統性"],["サウジアラビア","和平に傾く","国境の安全と戦費の削減"],["イラン","不透明","地域での影響力"],["世界の海運会社","賛成","航路の安全と運賃の低下"]],
+  ok:"食料も支援物資も世界にはある。運び込む道と、配る仕組みが止まっている。",gate:["利害","感情"],
+  gt:"和平が全員の得になるのは明らかだが、戦争で得をする勢力と、後ろ盾の大国の思惑がかみ合わない。",
+  law:[["国際条約","ジュネーブ諸条約","戦時に民間人を守り、人道支援の通行を認めることを定める。"],["国連の決議","安保理決議2216（2015年）","武器の禁輸と北部勢力の撤退を求める。"],["国際合意","ストックホルム合意（2018年）","ホデイダ港周辺の停戦と捕虜交換の合意。"],["国際条約","国連海洋法条約","国際海峡を船が通る権利を定める。"]]},
+
+ "鉱物の富が住民に届かない":{fl:{カネ:"採掘の利益が税や賃金として住民に回らない",モノ:"鉱物が不正な経路で国外へ流れる",ヒト:"子どもを含む危険な手掘り労働"},
+  f:[["a","歴史","収奪の植民地史",["カネ"],"ベルギー国王の私領だった時代から、資源を外へ運び出すための仕組みで国が形づくられた。"],
+   ["b","法・制度","統治の弱さと汚職",["カネ","モノ"],"鉱区の許認可や税の徴収が不透明で、利益が一部に集まりやすい。"],
+   ["c","利害","武装勢力の資金源",["モノ"],"東部では武装勢力が鉱山を押さえ、鉱物が戦費になってきた。"],
+   ["d","利害","安く仕入れたい買い手",["カネ"],"精錬や電池の企業は、安く安定した供給を求める。"],
+   ["e","資源・技術","精錬が国外に集中",["カネ"],"コバルトの精錬の多くは中国で行われ、付加価値が国内に残らない。"],
+   ["f","習慣","手掘りに頼る暮らし",["ヒト"],"ほかに稼ぐ手段が少なく、危険でも手掘りが生活の糧になっている。"]],
+  ln:[["a","b"],["b","c"],["d","f"]],
+  lv:[["産地から製品までの追跡",["c","d"]],["国内での精錬と加工",["e"]],["手掘り鉱山の正規化",["f"]],["コバルトを使わない電池",["d"]]],
+  st:[["中央政府","条件次第","税収は欲しいが、鉱区の利権も絡む"],["手掘りの労働者","賛成","安全と正当な賃金"],["武装勢力","反対","鉱山からの資金を失う"],["電池・自動車メーカー","賛成","人権問題での評判と規制への対応"],["国外の精錬企業","条件次第","供給の安定と価格"]],
+  ok:"鉱物を追跡する技術も、安全な採掘の方法もある。",gate:["利害","法・制度"],
+  gt:"整えれば国全体が豊かになるが、いまの不透明さで得をしている人たちがいる。",
+  law:[["国際指針","OECD紛争鉱物デューディリジェンス・ガイダンス","企業に、鉱物の調達経路を確かめることを求める。"],["他国の法","米国ドッド・フランク法1502条","コンゴ周辺産の紛争鉱物を使っているかの開示を求める（対象はスズ・タンタル・タングステン・金）。"],["他国の法","EU電池規則（2023年）","電池に使うコバルトなどの調達で、人権と環境の確認を義務づける。"],["国内法","鉱業法（2018年改正）","税率を引き上げ、コバルトを戦略物資に指定した。"]]},
+
+ "水不足":{fl:{モノ:"地下水がくみ尽くされ、回復が追いつかない",情報:"水位や使用量が見えず、減り方を実感できない",カネ:"農業用の電気が安く、くみ上げの費用がほぼかからない"},
+  f:[["a","法・制度","地下水は土地の持ち主のもの",["モノ"],"古い法の考え方で、自分の土地の下の水はいくらくみ上げてもよいとされてきた。"],
+   ["b","利害","電気代の補助と票",["カネ"],"農家の電気代を無料や格安にする政策は選挙で強く、やめにくい。"],
+   ["c","習慣","水を多く使う作物",["モノ"],"国の買い取りがある稲や小麦を、水の少ない地域でも作り続けている。"],
+   ["d","法・制度","州ごとの水の権限",["情報"],"水は州の権限で、州をまたぐ川や地下水の調整が難しい。"],
+   ["e","資源・技術","計測の不足",["情報"],"井戸ごとの使用量は、ほとんど測られていない。"],
+   ["f","感情","農家の不安",["カネ"],"補助を減らすと生活が壊れるという不安が強く、抗議につながりやすい。"]],
+  ln:[["f","b"],["b","c"]],
+  lv:[["点滴かんがい",["c"]],["電気代の補助を節水への報奨に",["b","f"]],["地域で地下水を管理する仕組み",["a","d"]],["低価格の水位センサー",["e"]]],
+  st:[["農家","条件次第","収入を保てるなら節水に応じる"],["州政府","消極的","補助を減らせば票を失う"],["中央政府","賛成","食料と水の安全保障"],["都市の住民","賛成","飲み水を確保したい"]],
+  ok:"節水の技術も、うまくいった地域の例もある。",gate:["利害","感情"],
+  gt:"このままでは水が尽きると分かっていても、目の前の補助と票を手放せない。",
+  law:[["国内法","インド地役権法（1882年）","土地の所有者に地下水を使う権利を認める考え方のもとになった。"],["国内の制度","アタル・ブジャル計画（2019年）","住民の参加で地下水を管理する国の事業。"],["国内の制度","最低支持価格による穀物の買い取り","稲と小麦の買い取りが、水を多く使う作物を選ばせる一因になっている。"]]},
+
+ "アマゾンの森林減少":{fl:{カネ:"森を切って牧場にするほうが、森のままより儲かる",モノ:"牛肉や大豆が森林破壊と結びついたまま輸出される",情報:"誰の土地か分からず、違法伐採の責任を問いにくい"},
+  f:[["a","利害","牧畜と大豆の利益",["カネ","モノ"],"森を切って放牧地や農地にすれば、すぐに収入になる。"],
+   ["b","法・制度","あいまいな土地の所有",["情報"],"公有地を切り開いて自分のものだと主張する、土地の囲い込みが続いてきた。"],
+   ["c","法・制度","取り締まりの弱さ",["情報"],"広大な森に比べて、監視の人員と予算が足りない。"],
+   ["d","歴史","開拓を進めた国策",["カネ"],"軍事政権の時代から、アマゾンの開発は国の発展策として進められた。"],
+   ["e","利害","農業団体の政治力",["カネ"],"議会で大きな勢力を持ち、規制の緩和を後押ししてきた。"],
+   ["f","資源・技術","森の価値が値段にならない",["カネ"],"雨や気候を支える森の働きが、市場では誰の収入にもならない。"]],
+  ln:[["d","b"],["e","c"],["f","a"]],
+  lv:[["衛星による伐採の監視",["c"]],["土地の登録の整備",["b"]],["森を守ると収入になる仕組み",["f","a"]],["輸入国による森林破壊品の締め出し",["a"]]],
+  st:[["連邦政府","政権による","気候外交と国際的な評価。政権が変わると方針も変わる"],["農業・牧畜業者","反対が多い","土地を広げて収入を増やしたい"],["先住民","賛成","住む森と暮らしを守る"],["輸入国・消費者","賛成","気候への責任。ただし安い食料も求める"]],
+  ok:"衛星で、伐採をほぼリアルタイムに見つけられる。",gate:["利害"],
+  gt:"森を守る利益は世界全体に薄く広がり、切る利益は目の前の一部の人に集まる。",
+  law:[["国内法","森林法（2012年）","私有地にも一定の割合の森を残すことを義務づける。"],["国内の制度","農村環境登録","農地の位置と森の状態を登録させる仕組み。"],["国際条約","パリ協定","ブラジルは森林減少を減らす目標を掲げている。"],["他国の法","EU森林破壊防止規則（2023年）","森林破壊と結びついた牛肉・大豆などの輸入を禁じる。適用は延期されてきた。"]]},
+
+ "少子高齢化と地方の過疎":{fl:{ヒト:"若い世代が地方から都市へ流れ、国の外からは入りにくい",カネ:"子育ての費用と、若い世代の所得の伸び悩み",情報:"地方の仕事や暮らしの情報が届きにくい"},
+  f:[["a","法・制度","移民の受け入れに慎重な制度",["ヒト"],"長く住み働く外国人の受け入れを、段階的にしか広げてこなかった。"],
+   ["b","習慣","長時間労働と役割分担",["ヒト","カネ"],"家事と育児の負担が女性に偏り、仕事との両立が難しい。"],
+   ["c","文化","同質性を好む意識",["ヒト"],"外から来た人を受け入れることへのためらいが、地方ほど強い傾向がある。"],
+   ["d","資源・技術","東京への一極集中",["ヒト","情報"],"仕事・大学・情報が東京に集まり、若い世代が地方を離れる。"],
+   ["e","法・制度","高齢者に厚い社会保障",["カネ"],"社会保障の支出は高齢者向けが中心で、子育て世代への配分が少ない。"],
+   ["f","利害","高齢の有権者の多さ",["カネ"],"投票する人の多くが高齢者で、配分を変える政策は選挙で不利になりやすい。"]],
+  ln:[["f","e"],["c","a"]],
+  lv:[["遠隔医療とオンデマンド交通",["d"]],["育成就労など受け入れ制度の整備",["a","c"]],["働き方改革と男性の育休",["b"]],["子育て世代への配分の拡大",["e","f"]]],
+  st:[["高齢の住民","条件次第","いまの医療と年金を守りたい"],["子育て世代","賛成","費用と時間の負担を減らしたい"],["地方の企業","賛成","働き手がほしい"],["国","賛成","税と社会保障の担い手を確保したい"]],
+  ok:"遠隔医療も自動運転も、受け入れ制度の手本もある。",gate:["感情","利害","文化"],
+  gt:"人を受け入れ、配分を変えれば和らぐと分かっていても、慣れた暮らしを変えることへの抵抗と、票の重みが壁になる。",
+  law:[["国内法","出入国管理及び難民認定法","外国人の在留資格を定める。2024年の改正で、技能実習に代わる育成就労制度を設けた。"],["国内法","こども基本法（2023年施行）","子ども政策の土台となる法律。"],["国内法","育児・介護休業法","男女ともに育児休業を取れることを定める。"]]},
+
+ "海面上昇と洪水":{fl:{ヒト:"住めなくなった人の行き先がない",カネ:"排出の少ない国が、被害の費用を負っている",モノ:"塩害で作物が育たない"},
+  f:[["a","地理","国土の多くが低地",["モノ"],"大河の三角州にあり、わずかな海面上昇でも影響が大きい。"],
+   ["b","法・制度","気候移民を守る国際法がない",["ヒト"],"難民条約は迫害から逃れる人が対象で、気候で故郷を失う人は含まれない。"],
+   ["c","利害","費用の押し付け合い",["カネ"],"原因の多くを生んだ国々と、被害を受ける国々の間で、費用の負担がまとまりにくい。"],
+   ["d","感情","移民への警戒",["ヒト"],"周辺国では移民の流入への警戒が強く、国境の管理が厳しい。"],
+   ["e","資源・技術","堤防と排水の資金不足",["モノ","カネ"],"守るための工事に必要な資金が、国内だけでは足りない。"]],
+  ln:[["c","e"]],
+  lv:[["浮き畑と耐塩性イネ",["a"]],["損失と損害の基金",["c","e"]],["国内の安全な都市への計画的な移住",["b","d"]]],
+  st:[["沿岸の住民","賛成","暮らしと土地を守りたい"],["政府","賛成","支援資金と国際的な補償を求める"],["先進国","条件次第","支援はするが、法的な賠償の責任は避けたい"],["周辺国","慎重","移民の大量流入を避けたい"]],
+  ok:"耐塩性の稲や警報の仕組みは、すでに成果を上げている。",gate:["利害","法・制度"],
+  gt:"被害を減らす方法はあっても、誰が費用を負うかと、故郷を失った人を誰が受け入れるかが決まらない。",
+  law:[["国際条約","パリ協定","損失と損害への対応を定めた条項がある。"],["国際合意","損失と損害の基金（2022年合意）","気候変動の被害を受けた国を支える基金。"],["国際条約","難民条約（1951年）","迫害から逃れる人が対象で、気候による移住は含まれない。バングラデシュは締結していない。"]]},
+
+ "合成オピオイドの過剰摂取":{fl:{モノ:"原料と薬物が国境を越えて流れ込む",情報:"依存症を病気として扱う考え方が広がりにくい",カネ:"治療の費用と保険の壁"},
+  f:[["a","歴史","鎮痛薬の大量処方",["モノ"],"1990年代以降、依存しにくいとして強い鎮痛薬が広く処方され、依存の入り口になった。"],
+   ["b","利害","製薬会社の販売戦略",["モノ","情報"],"依存の危険を小さく見せた販売が、のちに多くの訴訟で問われた。"],
+   ["c","感情","依存症への偏見",["情報"],"意志の弱さとみなす見方が根強く、治療を受けることがためらわれる。"],
+   ["d","法・制度","罰することを優先した政策",["情報"],"使った人を罰する考え方が強く、治療につなげる対策が遅れた。"],
+   ["e","地理","国外からの密輸",["モノ"],"原料の化学物質が国外で作られ、薬物になって国境を越えてくる。"],
+   ["f","法・制度","治療施設と保険の不足",["カネ"],"治療薬を処方できる医師や施設が足りない地域がある。"]],
+  ln:[["b","a"],["c","d"]],
+  lv:[["拮抗薬の市販化",["c","f"]],["依存症治療の拡大",["d","f"]],["原料化学物質の国際的な規制",["e"]]],
+  st:[["依存症の人と家族","賛成","命を守り、治療につなげたい"],["製薬会社","条件次第","和解で資金を出したが、責任の範囲は争う"],["州と自治体","賛成","医療と治安の負担を減らしたい"],["密売組織","反対","大きな利益を失う"]],
+  ok:"命を救う薬も、効く治療法もある。",gate:["感情","利害"],
+  gt:"治療が効くと分かっていても、偏見と罰する発想が、人を治療から遠ざけている。",
+  law:[["国内法","規制物質法（1970年）","薬物を危険度で分類し、製造と流通を規制する。"],["国際条約","麻薬に関する単一条約（1961年）","麻薬の生産と流通を国際的に管理する。"],["国際条約","麻薬新条約（1988年）","麻薬の原料となる化学物質の取り締まりを定める。"],["国内の制度","ナロキソンの市販化（2023年承認）","過剰摂取から命を救う薬を、処方箋なしで買えるようにした。"]]},
+
+ "半導体生産の一極集中":{fl:{モノ:"最先端の半導体の供給が一か所に頼っている",ヒト:"高度な技術者が限られた地域に集まる",情報:"製造の技能とノウハウが移しにくい"},
+  f:[["a","歴史","中国との緊張",["モノ"],"中国との関係が緊張するたびに、供給が止まるおそれが意識される。"],
+   ["b","資源・技術","積み上げた製造の技能",["情報","ヒト"],"数十年かけて育てた技術者と工程の技能は、すぐには移せない。"],
+   ["c","利害","集めたほうが安い",["モノ"],"工場と取引先が近くにまとまっているほど、費用が下がる。"],
+   ["d","利害","島の守りを支える産業",["モノ"],"半導体が島の安全を支えるという見方があり、最先端は手元に残したい。"],
+   ["e","地理","地震と水不足",["モノ"],"地震や渇水で工場が止まるおそれがある。"]],
+  ln:[["a","d"]],
+  lv:[["海外への工場の分散",["c","e"]],["技術者の育成と交流",["b"]],["在庫の積み増しと複数の調達先",["e"]]],
+  st:[["半導体メーカー","条件次第","顧客の要望に応じつつ、費用の上昇は避けたい"],["台湾当局","慎重","最先端の技術は島に残したい"],["米国・日本・欧州","賛成","供給の安全と国内産業の育成"],["中国","対立","技術の自立と地域での影響力"]],
+  ok:"工場を建てる技術も資金もある。",gate:["利害","地理"],
+  gt:"分散すれば世界は安全になるが、費用は上がり、島にとっては守りの切り札を手放すことにもなる。",
+  law:[["他国の法","米国CHIPS・科学法（2022年）","国内での半導体工場の建設に補助金を出す。"],["他国の法","経済安全保障推進法（日本・2022年）","半導体などの重要な物資の供給を確保する。"],["他国の規制","米国の先端半導体の輸出規制","先端の半導体と製造装置の輸出を制限する。"]]},
+
+ "薬の効かない感染症":{fl:{カネ:"新しい抗菌薬を作っても儲からず、開発が止まる",情報:"使いすぎの危険が、処方する人と使う人に伝わりにくい",モノ:"家畜や医療で抗菌薬が使われすぎる"},
+  f:[["a","利害","新薬の採算が合わない",["カネ"],"新しい抗菌薬は温存されて使われる量が少なく、開発費を回収しにくい。"],
+   ["b","習慣","かぜにも抗菌薬",["情報","モノ"],"効かない病気にも、処方や服用が広く行われている。"],
+   ["c","利害","家畜の成長促進",["モノ"],"家畜の成長を早めるための使用が、多くの国で続いてきた。"],
+   ["d","法・制度","処方なしで買える国",["モノ"],"薬局で処方箋なしに抗菌薬が手に入る国が少なくない。"],
+   ["e","資源・技術","診断の遅さ",["情報"],"原因の菌がすぐに分からず、念のための処方が増える。"]],
+  ln:[["e","b"]],
+  lv:[["定額で抗菌薬を買い取る仕組み",["a"]],["迅速な診断検査",["e","b"]],["家畜での使用の規制",["c"]],["処方箋の義務化",["d"]]],
+  st:[["製薬会社","条件次第","採算が合えば開発に戻る"],["畜産業","慎重","使用をやめると費用が上がる"],["医師と患者","総論は賛成","効く薬を残したいが、目の前の患者には処方したい"],["各国政府","賛成","医療の土台を守る"]],
+  ok:"薬の候補も、診断の技術もある。",gate:["利害","習慣"],
+  gt:"誰もが困る未来でも、目先の採算と習慣が、使いすぎと開発の停滞を続けさせている。",
+  law:[["国際指針","WHO薬剤耐性に関する国際行動計画（2015年）","各国に行動計画を作るよう求める。"],["国際合意","国連総会の薬剤耐性に関する政治宣言（2016年・2024年）","各国の首脳が対策を約束した。"],["他国の制度","英国の定額購入の仕組み","使う量によらず定額で抗菌薬を買い取り、開発を後押しする。"]]},
+
+ "金融へのアクセス":{done:true,fl:{カネ:"銀行がない地域では、送金や貯蓄ができなかった",情報:"取引の記録がなく、お金を借りられなかった"},
+  f:[["a","法・制度","銀行だけに認められた金融",["カネ"],"従来の規制では、通信会社が送金を担う前例がなかった。"],
+   ["b","資源・技術","銀行の支店の少なさ",["カネ"],"農村部には支店がほとんどなかった。"],
+   ["c","習慣","現金を手で運ぶ送金",["カネ"],"都市で働く家族が、人づてに現金を届けていた。"],
+   ["d","資源・技術","信用の記録がない",["情報"],"取引の記録がないため、貸す側が返済の力を判断できなかった。"]],
+  ln:[["b","c"]],
+  lv:[["携帯電話による送金",["b","c","d"]],["中央銀行の柔軟な対応",["a"]]],
+  st:[["通信会社","賛成","新しい事業の収益"],["銀行","当初は反対","顧客を奪われるおそれ"],["中央銀行","条件つき賛成","金融の普及と安全の両立"],["利用者","賛成","安く速い送金"]],
+  ok:"携帯電話の送金で、障害の多くは取り除かれた。",gate:[],
+  gt:"中央銀行が規制の外で試すことを認めたため、制度の壁が外れた。流れを止めていたものを取り除いて解決に近づいた例。",
+  law:[["国内の対応","中央銀行による試行の容認（2007年）","銀行ではない通信会社が送金サービスを始めることを認めた。"],["国内法","国家決済システム法（2011年）","携帯送金などの決済サービスを法律で位置づけた。"]]},
+
+ "生成AIによる偽情報の氾濫":{fl:{情報:"確かな情報が偽物に埋もれる",カネ:"注目を集めるほど広告収入が増える"},
+  f:[["a","利害","閲覧数で稼ぐ仕組み",["情報","カネ"],"怒りや驚きを呼ぶ投稿ほど広がり、収入につながる。"],
+   ["b","法・制度","国ごとに違う規制",["情報"],"情報は国境を越えるが、規制は国ごとで足並みがそろわない。"],
+   ["c","感情","信じたいものを信じる心",["情報"],"人は自分の考えに合う情報を本物だと思いやすい。"],
+   ["d","利害","世論を動かしたい勢力",["情報"],"選挙や対立のために、偽情報を意図的に流す国や組織がある。"],
+   ["e","資源・技術","見分ける技術の遅れ",["情報"],"作る技術の進歩に、見分ける技術が追いつかない。"]],
+  ln:[["c","a"],["d","a"]],
+  lv:[["コンテンツの出所の証明",["e"]],["推薦の仕組みの透明化",["a","b"]],["見分け方の教育",["c"]]],
+  st:[["SNS企業","条件次第","信頼は保ちたいが、閲覧数も減らしたくない"],["各国政府","賛成（思惑は様々）","選挙と社会の安定。言論統制への懸念もある"],["利用者","賛成","確かな情報がほしい"],["偽情報を流す勢力","反対","影響力を失う"]],
+  ok:"出所を証明する技術の標準づくりは進んでいる。",gate:["利害","感情"],
+  gt:"偽情報を減らすと、閲覧数という収入源も減る。そして人は信じたい情報を求める。",
+  law:[["他国の法","EUデジタルサービス法","大手のSNSに、違法な投稿や偽情報への対策と説明を義務づける。"],["他国の法","EU AI法（2024年）","AIで作った画像や音声などに、そう分かる表示を求める。"]]}
+};
+
+Object.values(ISSUES).forEach(v=>v.issues.forEach(x=>{const t=TAG[x.p];if(t)[x.m,x.d,x.l,x.c,x.tr,x.o]=t}));
+const allRaw=()=>[...Object.entries(ISSUES).flatMap(([k,v])=>v.issues.map(x=>(x.iso=k,x))),...EMERGING.map(x=>(x.iso='',x))];
+allRaw().forEach(x=>{const t=SC[x.p];if(t)[x.g,x.imp,x.urg,x.inf,x.why,x.res]=t});
+const CATS={構造:["制度","文化","地理"],資源:["食糧","水","エネルギー","資本","人的資本"]};
+const TR={拡大:["↑","大きくなりそう"],縮小:["↓","小さくなりそう"],横ばい:["→","変わらなそう"],不透明:["?","見通せない"],新規:["＋","新たに生じうる"]};
+const cls=x=>x.m+"の"+x.d,cat=x=>x.l+"："+x.c;
+const FIX={FRA:"FR",NOR:"NO"},JA_X={COD:"コンゴ民主共和国",COG:"コンゴ共和国",CYN:"北キプロス",SOL:"ソマリランド",ATF:"仏領南方・南極地域"};
+const dn=(()=>{try{return new Intl.DisplayNames('ja',{type:'region'})}catch(e){return null}})();
+const jaName=p=>{if(JA_X[p.iso])return JA_X[p.iso];const c=p.a2||FIX[p.iso];try{return c&&dn?dn.of(c):p.en}catch(e){return p.en}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n>=1e8?(n/1e8).toFixed(1)+"億":n>=1e4?Math.round(n/1e4).toLocaleString()+"万":String(n);
+const INC={"1. High income: OECD":"高所得","2. High income: nonOECD":"高所得","3. Upper middle income":"中の上","4. Lower middle income":"中の下","5. Low income":"低所得"};
+const $=i=>document.getElementById(i);
+
+// star field as data URI
+const sky=(()=>{const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');x.fillStyle='#02040a';x.fillRect(0,0,2048,1024);
+  for(let i=0;i<2600;i++){const r=Math.random()**3*1.6+.2;x.globalAlpha=Math.random()*.8+.2;x.fillStyle=Math.random()<.1?'#ffd9a8':Math.random()<.2?'#a8c8ff':'#fff';x.beginPath();x.arc(Math.random()*2048,Math.random()*1024,r,0,7);x.fill()}
+  return c.toDataURL('image/jpeg',.9)})();
+
+let hover=null,sel=null,pulse=0,tab='issue';
+const S={rotate:true,color:true,draft:'',missions:[],filter:null,lab:{sph:'',iso:'',imp:0,urg:0,off:[]}};
+const match=x=>(!S.filter||cls(x)===S.filter||cat(x)===S.filter)&&labOK(x);
+const tags=x=>`<div class="tags"><span class="tag t-${x.m==='物質'?'m':'i'}">${esc(cls(x))}</span><span class="tag">${esc(cat(x))}</span><span class="tag tr">${TR[x.tr][0]} ${esc(TR[x.tr][1])}</span>${x.imp!=null?`<span class="tag">${GEN[x.g].n}</span><span class="tag">重要度 ${x.imp}・緊急度 ${x.urg}・影響力 ${x.inf}</span>`:''}</div>${x.why?`<p class="out">影響が広がる理由：${esc(x.why)}</p>`:''}`;
+const ringsFor=()=>S.color?Object.values(ISSUES).filter(v=>v.issues.some(match)).map(v=>({lat:v.lat,lng:v.lng})):[];
+const cap=d=>{const v=ISSUES[d.properties.iso],has=S.color&&v&&v.issues.some(match);
+  if(d===sel)return 'rgba(255,201,77,.55)';
+  if(d===hover)return has?'rgba(255,150,120,.55)':'rgba(170,215,255,.42)';
+  return has?'rgba(205,120,95,.62)':'rgba(92,128,104,.85)'};
+
+const G=Globe()($('globe'))
+  .backgroundImageUrl(sky)
+  .showGlobe(true).showAtmosphere(true).atmosphereColor('#6fb4ff').atmosphereAltitude(.2)
+  .polygonCapColor(cap)
+  .polygonSideColor(()=> 'rgba(0,0,0,.35)')
+  .polygonStrokeColor(()=> '#000')
+  .polygonAltitude(d=>d===sel?.022:.008)
+  .polygonCapCurvatureResolution(9)
+  .polygonsTransitionDuration(0)
+  .onPolygonHover(d=>{if(d===hover)return;hover=d;G.polygonCapColor(cap);document.body.style.cursor=d?'pointer':'';if(!d)$('tip').style.display='none'})
+  .onPolygonClick(d=>open(d))
+  .onGlobeClick(()=>closeP())
+  .ringColor(()=>t=>`rgba(255,93,93,${1-t})`).ringMaxRadius(4).ringPropagationSpeed(2).ringRepeatPeriod(1400);
+
+G.renderer().setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+const mat=G.globeMaterial();mat.color.set('#0a2a5c');mat.emissive&&mat.emissive.set('#041431');mat.shininess=12;
+G.controls().autoRotate=true;G.controls().autoRotateSpeed=.35;G.pointOfView({lat:20,lng:100,altitude:2.4});
+
+let tipRaf=0;addEventListener('mousemove',e=>{if(tipRaf)return;tipRaf=requestAnimationFrame(()=>{tipRaf=0;moveTip(e)})});
+function moveTip(e){const t=$('tip');if(!hover){t.style.display='none';return}
+  const n=ISSUES[hover.properties.iso]?.issues.length||0;
+  t.innerHTML=esc(jaName(hover.properties))+(n?`<i>課題 ${n}</i>`:'');
+  t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
+
+let feats=[],asleep=false;
+function globeSleep(){const cover=document.hidden||['lab','rel','jp'].some(i=>$(i)&&$(i).classList.contains('on'));if(cover&&!asleep){G.pauseAnimation();asleep=true}else if(!cover&&asleep){G.resumeAnimation();asleep=false}}
+document.addEventListener('visibilitychange',globeSleep);
+function open(d){sel=d;G.polygonCapColor(cap).polygonAltitude(G.polygonAltitude());G.controls().autoRotate=false;
+  const p=d.properties,info=ISSUES[p.iso];
+  $('pName').textContent=jaName(p);$('pEn').textContent=p.en+' · '+(p.sub||p.cont||'');
+  $('pFacts').innerHTML=[["人口",p.pop?fmt(p.pop)+"人":"—"],["所得水準",INC[p.inc]||"—"],["課題",info?info.issues.length+"件":"未収集"]].map(([k,v])=>`<div>${k}<b>${esc(v)}</b></div>`).join('');
+  render();$('panel').classList.add('on');
+  if(info)G.pointOfView({lat:info.lat,lng:info.lng-12,altitude:1.6},900)}
+function render(){const info=sel&&ISSUES[sel.properties.iso];
+  $('t-issue').setAttribute('aria-selected',tab==='issue');$('t-hist').setAttribute('aria-selected',tab==='hist');
+  const AH=tab==='issue'?alertsFor(sel.properties.iso):'';
+  if(!info){$('pBody').innerHTML=AH+'<div class="empty">この国・地域の課題はまだ整理していません。</div>';return}
+  $('pBody').innerHTML=tab==='issue'?AH+
+    info.issues.map(x=>`<div class="pair"><div class="p"><span class="k">課題</span><h4>${esc(x.p)}</h4><p>${esc(x.pd)}</p>${x.m?tags(x)+`<p class="out">見通し：${esc(x.o)}</p>`:''}${FLOW[x.p]?`<button class="relb" data-p="${esc(x.p)}">相関図を見る　<b>止めているもの：${esc(gateTxt(FLOW[x.p]))}</b></button>`:''}</div><div class="s"><span class="k">解決の糸口</span><h4>${esc(x.s)}</h4><p>${esc(x.sd)}</p><p class="k" style="margin-top:6px">関連論文：収集待ち</p></div></div>`).join('')
+    +(sel.properties.iso==='JPN'?'<button class="relb" id="toJP">日本の産業を見る　<b>経済規模・働く人・法律</b></button>':'')
+    :`<ol class="hist">${info.hist.map(([y,t])=>`<li><b>${esc(y)}</b>${esc(t)}</li>`).join('')}</ol>`}
+function closeP(){sel=null;G.controls().autoRotate=S.rotate;$('panel').classList.remove('on');G.polygonCapColor(cap).polygonAltitude(G.polygonAltitude())}
+$('close').onclick=closeP;$('t-issue').onclick=()=>{tab='issue';render()};$('t-hist').onclick=()=>{tab='hist';render()};
+// ---- menu ----
+const IC={
+  lab:'<path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.6"/><circle cx="13" cy="9" r="2.4"/><circle cx="18" cy="12" r="1.2"/>',
+  frame:'<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>',
+  future:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  issues:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>',
+  sols:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  papers:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+  hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  mission:'<path d="M4 20 20 12 4 4l3 8-3 8z"/><path d="M7 12h6"/>',
+  log:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  about:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
+$('menu').innerHTML=MENU.map(m=>m==='-'?'<hr>':`<button data-v="${m[0]}"><svg viewBox="0 0 24 24">${IC[m[0]]}</svg><span>${m[1]}<small>${m[2]}</small></span></button>`).join('');
+const setMenu=on=>{$('menu').classList.toggle('on',on);$('menuBtn').setAttribute('aria-expanded',on)};
+$('menuBtn').onclick=()=>setMenu(!$('menu').classList.contains('on'));
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMenu(false);if(b.dataset.v==='lab')openLab();else showView(b.dataset.v)};
+const allIssues=()=>Object.entries(ISSUES).flatMap(([k,v])=>v.issues.map(x=>({k,...x})));
+const nm=k=>{const f=feats.find(x=>x.properties.iso===k);return f?jaName(f.properties):k};
+const cell=(m,d)=>{const f=m+'の'+d,a=allIssues().filter(x=>cls(x)===f);return `<button class="${m==='物質'?'m':'i'}" data-f="${f}"><b>${a.length}</b><small>${a.length?a.slice(0,3).map(x=>esc(x.p)).join('、')+(a.length>3?' ほか':''):'まだ登録なし'}</small></button>`};
+const bars=()=>{const a=allIssues(),rows=Object.entries(CATS).flatMap(([l,cs])=>cs.map(c=>[l,c,a.filter(x=>x.l===l&&x.c===c).length])),mx=Math.max(1,...rows.map(r=>r[2]));
+  return Object.keys(CATS).map(l=>`<h3>${l}の問題<span class="k">　${l==='構造'?'制度・文化・地理など、仕組みや条件から生じる':'食糧・エネルギー・資本・人的資本など、資源の差から生じる'}</span></h3>`+rows.filter(r=>r[0]===l).map(([l,c,n])=>`<button class="bar ${l==='資源'?'r':''}" data-f="${l}：${c}"><span>${c}</span><i style="width:${n/mx*100}%"></i><em>${n}件</em></button>`).join('')).join('')};
+const VIEWS={
+  frame:['問題の地図',()=>`<p class="lead">宇宙を俯瞰すると、すべてはエネルギーの流れになる。流れる速さと量に差があるからこそ、この物理的な世界は存在する。</p>
+    <p>この前提に立つと、世界の問題も個人の問題も、<b>物質の過不足</b>と<b>情報の過不足</b>に大きく分けられる。そしてその原因は、<b>構造の問題</b>と<b>資源の問題</b>に分かれる。</p>
+    <div class="mx"><span></span><span>過剰</span><span>不足</span><span>物質</span>${cell('物質','過剰')}${cell('物質','不足')}<span>情報</span>${cell('情報','過剰')}${cell('情報','不足')}</div>
+    ${bars()}
+    <p class="k" style="margin-top:12px">マスや棒を押すと、その種類の課題を抱える国だけが地球の上で光ります。</p>`],
+  flow:['流れと障害',()=>`<p class="lead">ヒト・モノ・カネ・情報。この四つの流れが何に止められているかが分かれば、それを取り除くか和らげることで、問題はほどけていく。</p>
+    <p>ただし人は合理だけでは動かない。流れを止める壁を三つに分けて見ます。</p>${FAMS.map(([n,c,d])=>`<div class="fam" style="border-color:${c}"><b>${n}</b><p>${d}</p></div>`).join('')}
+    <h3>課題ごとの相関図</h3><p class="k">押すと、阻害要因・利害関係者・解決の糸口を結んだ相関図が開きます。</p>`+allRaw().filter(x=>FLOW[x.p]).map(x=>{const F=FLOW[x.p];return `<div class="row" data-rel="${esc(x.p)}"><b>${esc(x.p)}<br><span class="k">止まっている流れ：${FLOWS.filter(f=>F.fl[f]).join('・')}　／　止めているもの：${esc(gateTxt(F))}</span></b><span>${esc(where(x))}</span></div>`}).join('')
+    +`<p class="k" style="margin-top:12px">試作版では12件の課題を整理しています。本番では、集めた課題すべてに同じ整理を自動でつけます。</p>`],
+  law:['法と条約',()=>{const L=allRaw().filter(x=>FLOW[x.p]).flatMap(x=>FLOW[x.p].law.map(l=>[...l,x])),K=[...new Set(L.map(l=>l[0]))];
+    return `<p>課題に関係する条約・法律・国際合意を ${L.length} 件整理しています。押すとその課題の相関図が開きます。</p>`+K.map(k=>`<h3>${esc(k)}</h3>`+L.filter(l=>l[0]===k).map(([_,n,d,x])=>`<div class="row" data-rel="${esc(x.p)}"><b>${esc(n)}<br><span class="k">${esc(d)}</span></b><span>${esc(x.p)}</span></div>`).join('')).join('')
+    +`<h3>各国の条約と法律を網羅するための集め先</h3><p class="k">本番では次の一次資料から、国ごとの締結状況と法律を集め、課題と結びつけます。</p>`
+    +[["国連条約集","多国間条約の本文と、各国の署名・締結の状況"],["FAOLEX","食料・農業・水・環境に関する各国の法令"],["NATLEX","労働・社会保障・人権に関する各国の法令（国際労働機関）"],["WIPO Lex","知的財産に関する各国の法令と条約"],["e-Gov法令検索","日本の法令"],["各国の官報・法令データベース","国内法の制定と改正"]].map(([a,b])=>`<div class="row" style="cursor:default"><b>${a}<br><span class="k">${b}</span></b><span class="tag">未接続</span></div>`).join('')}],
+  future:['これからの見通し',()=>`<p>いまの延長線上で、それぞれの問題がどうなりそうかを示します。</p>`+['拡大','縮小','横ばい','不透明'].map(t=>{const a=allIssues().filter(x=>x.tr===t);return a.length?`<h3>${TR[t][0]} ${TR[t][1]}な問題</h3>`+a.map(x=>`<div class="row" data-k="${x.k}"><b>${esc(x.p)}<br><span class="k">${esc(x.o)}</span></b><span>${esc(nm(x.k))}</span></div>`).join(''):''}).join('')
+    +`<h3>＋ これから新たに生じうる問題</h3>`+EMERGING.map(x=>`<div class="row" style="cursor:default"><b>${esc(x.p)}<br><span class="k">${esc(x.o)}</span>${tags(x)}</b><span>世界全体</span></div>`).join('')
+    +`<p class="k" style="margin-top:12px">試作版の見通しは手書きです。本番では統計の推移と予測研究をもとに、根拠を添えて出します。</p>`],
+  issues:['課題一覧',()=>`<p>いま登録されている課題は ${allIssues().length} 件です。押すとその国へ移動します。</p>`+allIssues().map(x=>`<div class="row" data-k="${x.k}"><b>${esc(x.p)}</b><span>${esc(nm(x.k))}</span></div>`).join('')],
+  sols:['解決策ライブラリ',()=>`<p>課題と組み合わせて提案している技術・道具・仕組みです。</p>`+allIssues().map(x=>`<div class="row" data-k="${x.k}"><b>${esc(x.s)}</b><span>${esc(x.p)}</span></div>`).join('')],
+  papers:['論文・技術',()=>`<p>まだ論文は集めていません。本番では1時間ごとに、次の論文データベースから課題に関係する研究を探し、要約して解決策に結びつけます。</p>
+    ${[["OpenAlex","2億件を超える学術論文の索引"],["arXiv","工学・物理・計算機科学の最新研究"],["Semantic Scholar","引用関係から重要な論文を探す"],["特許データベース","すでに形になっている技術"]].map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('')}`],
+  hist:['歴史年表',()=>Object.entries(ISSUES).map(([k,v])=>`<h3>${esc(nm(k))}</h3>`+v.hist.map(([y,t])=>`<div class="row" data-k="${k}"><b>${esc(t)}</b><span>${esc(y)}</span></div>`).join('')).join('')],
+  mission:['指令を出す',()=>`<p>解いてほしい問題を書いてください。本番では、この指令をもとにAIが情報を集め、解決策の候補をまとめて返します。</p>
+    <label for="mText" class="k">指令の内容</label>
+    <textarea id="mText" placeholder="例：サヘル地域の砂漠化を止める、費用の安い方法を探して">${esc(S.draft)}</textarea>
+    <button class="btn" id="mSend">指令を出す</button>
+    <p class="k" style="margin-top:8px">試作版のため、指令はこの画面に並ぶだけで、まだ処理はされません。</p>
+    <div id="mList">${misHtml()}</div>`],
+  alerts:['災害警報（GDACS）',()=>{if(!AL)return '<p>災害警報のデータを読み込めていません。GitHub Pagesで開いたときに表示されます。</p>';const g=['Red','Orange','Green'];
+    return `<p>GDACS（国連とEUの世界災害警報・調整システム）から1時間ごとに自動で集めた、いま出ている災害警報 ${AL.events.length} 件です。押すと地球の上でその場所へ移動します。</p><p class="k">最終更新 ${esc(jst(AL.updatedAt))}　／　最後に確かめた時刻 ${esc(jst(AS&&AS.checkedAt||AL.updatedAt))}</p>`
+    +g.map(a=>{const xs=AL.events.filter(e=>e.alert===a);return xs.length?`<h3>${ALJ[a]}（${xs.length}件）</h3>`+xs.map(e=>`<div class="arow" data-ev="${esc(e.id)}"><b>${esc(e.typeJa)}：${esc(cnEv(e))}<br><span class="k">${esc(e.severity)}　${esc(jst(e.from))}</span></b><span>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">詳細</a>`:''}</span></div>`).join(''):''}).join('')
+    +`<p class="k" style="margin-top:12px">出典：GDACS（https://www.gdacs.org/）。警報の色は、被害の大きさの見込み（赤＝大、橙＝中、緑＝小）です。</p>`}],
+  log:['収集の記録',()=>`<p>次の収集は <b id="lNext">${$('sNext').textContent}</b> 後の予定です。</p>
+    <div class="row" style="cursor:default"><b>災害警報（GDACS）<br><span class="k">${AS?'最後に確かめた時刻 '+esc(jst(AS.checkedAt))+'・'+(AS.ok?AS.count+'件':'取得に失敗（'+esc(AS.error||'')+'）'):'まだ読み込めていません'}</span></b><span class="tag" style="${AS&&AS.ok?'color:#0b0f1a;background:#7bd88f':''}">${AS?(AS.ok?'接続済み':'失敗'):'未確認'}</span></div>
+    ${[["ニュース","世界の報道から新しい課題を見つける"],["国際機関のデータ","世界銀行・国連の統計や人道危機の報告"],["論文データベース","解決の糸口になる研究"],["歴史資料","国と地域の背景"]].map(([a,b])=>`<div class="row"><b>${a}<br><span class="k">${b}</span></b><span class="tag">未接続</span></div>`).join('')}
+    <p class="k" style="margin-top:10px">いまはGDACSの災害警報だけを1時間ごとに自動で集めています（GitHub Actions、毎時17分ごろ）。ほかの情報源はまだつないでいません。</p>`],
+  about:['混迷する世界を、もう一度立て直す',()=>`<p class="lead">戦後間もない焼け野原から日本を立て直した人たちがいた。いま、混迷するこの世界を、同じように立て直したい。</p>
+    <p>AIとともに、一人で複数の事業を動かす人が目立つようになってきた。ならば一人の意志とAIの力で、世界の問題にも向き合えるはずだ。</p>
+    <p>電子空間には、数えきれないほどの情報がある。課題の記録も、それを解く技術も、手がかりになる論文も、歴史の背景も。それらを結びつけ、解決できる問題はできる限り解決していく。</p>
+    <h3>問題の捉え方</h3>
+    <p>すべてはエネルギーの流れであり、問題は<b>物質の過不足</b>と<b>情報の過不足</b>に分けられる。その原因は、制度・文化・地理といった<b>構造</b>と、食糧・エネルギー・資本・人的資本といった<b>資源</b>にある。くわしくはメニューの「問題の地図」へ。</p>
+    <h3>この仕組みがすること</h3>
+    <div class="steps"><div><b>集める</b>1時間ごとに、世界の課題と、解決につながる技術・論文・歴史を集める</div><div><b>分ける</b>物質と情報の過不足、構造と資源で、問題の正体を見きわめる</div><div><b>見通す</b>いまの延長線上で、大きくなる問題・小さくなる問題・新たに生じる問題を示す</div><div><b>結びつける</b>課題ひとつひとつに、効きそうな解決策を組み合わせる</div><div><b>差し出す</b>課題と解決策を一組にして、実行できる形で提案する</div></div>
+    <h3>目指すところ</h3>
+    <p>はじめは小さく始める。ゆくゆくは、指示を出すだけで、数十年、数百年続いてきた問題にも、数日のうちに解決か、その糸口が見つかる仕組みにする。</p>`],
+  settings:['表示の設定',()=>`<label class="opt"><input type="checkbox" id="oRot" ${S.rotate?'checked':''}>地球を自転させる</label>
+    <label class="opt"><input type="checkbox" id="oCol" ${S.color?'checked':''}>課題のある国を赤く色分けする</label>
+    <label class="opt"><input type="checkbox" id="oAl" ${S.alerts!==false?'checked':''}>災害警報（GDACS）を地球に表示する</label>`]
+};
+function misHtml(){return S.missions.map(m=>`<div class="mis"><span>${esc(m.at)}・受付済み（未処理）</span>${esc(m.t)}</div>`).join('')}
+let view=null;
+function showView(v){if(v==='jp'){openJP();return}view=v;const [t,r]=VIEWS[v];$('shT').textContent=t;$('shB').innerHTML=r();$('sheet').classList.add('on');$('sheet').scrollTop=0;snap()}
+function closeSheet(){view=null;$('sheet').classList.remove('on');snap()}
+$('shX').onclick=closeSheet;
+const applyF=()=>{G.polygonCapColor(cap);G.ringsData(ringsFor());const c=$('chip'),la=labActive();c.hidden=!S.filter&&!la;c.textContent=[S.filter&&'絞り込み：'+S.filter,la&&'分析室の条件で絞り込み中'].filter(Boolean).join('・')+'　×';snap()};
+$('chip').onclick=()=>{S.filter=null;resetLab();applyF()};
+$('shB').onclick=e=>{if(e.target.closest('a'))return;const ar=e.target.closest('[data-ev]');if(ar){closeSheet();flyEv(ar.dataset.ev);return}const rr=e.target.closest('[data-rel]');if(rr){openRel(rr.dataset.rel);return}const fb=e.target.closest('[data-f]');if(fb){S.filter=fb.dataset.f;closeSheet();applyF();G.controls().autoRotate=S.rotate;return}const row=e.target.closest('.row[data-k]');if(row){const f=feats.find(x=>x.properties.iso===row.dataset.k);if(f){closeSheet();open(f)}return}
+  if(e.target.id==='mSend'){const t=$('mText').value.trim();if(!t)return;const d=new Date();S.missions.unshift({t,at:`${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`});S.draft='';$('mText').value='';$('mList').innerHTML=misHtml();snap()}};
+$('shB').oninput=e=>{if(e.target.id==='mText'){S.draft=e.target.value;snap()}};
+$('shB').onchange=e=>{if(e.target.id==='oRot'){S.rotate=e.target.checked;G.controls().autoRotate=S.rotate&&!sel}
+  if(e.target.id==='oAl'){S.alerts=e.target.checked;drawAlerts()}
+  if(e.target.id==='oCol'){S.color=e.target.checked;G.polygonCapColor(cap);G.ringsData(ringsFor())}snap()};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({...S,view}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(relOpen())closeRel();else if(jpOpen())closeJP();else if(labOpen())closeLab();else if($('menu').classList.contains('on'))setMenu(false);else if(view)closeSheet();else closeP()}});
+addEventListener('pointerdown',e=>{if($('menu').classList.contains('on')&&!e.target.closest('#menu,#menuBtn'))setMenu(false)});
+let rings=[];
+
+// ---- 分析室 ----
+const SUB2SPH={"Eastern Asia":"東アジア","South-Eastern Asia":"東南アジア","Southern Asia":"南アジア","Central Asia":"中央アジア","Western Asia":"中東・北アフリカ","Northern Africa":"中東・北アフリカ","Eastern Africa":"サブサハラ・アフリカ","Middle Africa":"サブサハラ・アフリカ","Western Africa":"サブサハラ・アフリカ","Southern Africa":"サブサハラ・アフリカ","Northern Europe":"ヨーロッパ","Western Europe":"ヨーロッパ","Southern Europe":"ヨーロッパ","Eastern Europe":"東ヨーロッパ・ロシア","Northern America":"北米","Central America":"中南米","Caribbean":"中南米","South America":"中南米","Australia and New Zealand":"オセアニア","Melanesia":"オセアニア","Micronesia":"オセアニア","Polynesia":"オセアニア"};
+const SPHM={},GDP={};
+function buildSph(){feats.forEach(f=>{const p=f.properties;SPHM[p.iso]=SUB2SPH[p.sub]||p.cont||"その他";GDP[p.iso]=p.gdp})}
+function sphOf(x){return x.iso?(SPHM[x.iso]||"その他"):"世界全体"}
+function labOK(x){const L=S.lab;return (x.imp??0)>=L.imp&&(x.urg??0)>=L.urg&&!L.off.includes(x.g)&&(!L.iso||x.iso===L.iso)&&(!L.sph||sphOf(x)===L.sph)}
+function labActive(){const L=S.lab;return !!(L.sph||L.iso||L.imp||L.urg||L.off.length)}
+function labOpen(){return $('lab').classList.contains('on')}
+function resetLab(){S.lab={sph:'',iso:'',imp:0,urg:0,off:[]};syncF()}
+const items=()=>allRaw().filter(x=>x.imp!=null);
+const shown=()=>items().filter(x=>labOK(x)&&(!S.filter||cls(x)===S.filter||cat(x)===S.filter));
+const where=x=>x.iso?nm(x.iso):"世界全体";
+function shp(g,x,y,r,extra=''){const c=GEN[g].c,st=`fill="${c}" stroke="#070b16" stroke-width="2" ${extra}`;
+  switch(GEN[g].s){
+   case'square':{const a=r*.86;return `<rect x="${x-a}" y="${y-a}" width="${a*2}" height="${a*2}" rx="2" ${st}/>`}
+   case'triangle':return `<path d="M${x} ${y-r*1.1}L${x+r*1.05} ${y+r*.75}L${x-r*1.05} ${y+r*.75}Z" ${st} stroke-linejoin="round"/>`;
+   case'diamond':return `<path d="M${x} ${y-r*1.15}L${x+r*1.15} ${y}L${x} ${y+r*1.15}L${x-r*1.15} ${y}Z" ${st} stroke-linejoin="round"/>`;
+   case'plus':{const a=r*1.05,b=r*.42;return `<path d="M${x-b} ${y-a}H${x+b}V${y-b}H${x+a}V${y+b}H${x+b}V${y+a}H${x-b}V${y+b}H${x-a}V${y-b}H${x-b}Z" ${st} stroke-linejoin="round"/>`}
+   default:return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`}}
+const icon=g=>`<svg viewBox="0 0 16 16">${shp(g,8,8,5.5).replace('stroke-width="2"','stroke-width="0"')}</svg>`;
+const SPHS=["東アジア","東南アジア","南アジア","中央アジア","中東・北アフリカ","サブサハラ・アフリカ","ヨーロッパ","東ヨーロッパ・ロシア","北米","中南米","オセアニア","世界全体"];
+function syncF(){const L=S.lab;
+  $('fSph').innerHTML='<option value="">すべて</option>'+SPHS.map(s=>`<option ${s===L.sph?'selected':''}>${s}</option>`).join('');
+  const isos=[...new Set(items().filter(x=>x.iso&&(!L.sph||sphOf(x)===L.sph)).map(x=>x.iso))].sort((a,b)=>nm(a).localeCompare(nm(b),'ja'));
+  if(L.iso&&!isos.includes(L.iso))L.iso='';
+  $('fIso').innerHTML='<option value="">すべて</option>'+isos.map(i=>`<option value="${i}" ${i===L.iso?'selected':''}>${esc(nm(i))}</option>`).join('');
+  $('fImp').value=L.imp;$('oImp').textContent=L.imp;$('fUrg').value=L.urg;$('oUrg').textContent=L.urg;
+  $('legend').innerHTML=GEN.map((g,i)=>`<button data-g="${i}" aria-pressed="${!L.off.includes(i)}">${icon(i)}${g.n}</button>`).join('')}
+const tip=$('ltip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=Math.min(innerHeight-h-8,e.clientY+14)+'px'}
+const tipOf=x=>`<b>${esc(x.p)}</b><span>${esc(where(x))}・${esc(sphOf(x))}・${GEN[x.g].n}</span><br>重要度 ${x.imp}　緊急度 ${x.urg}　影響力 ${x.inf}<br><span>${esc(x.why||'')}</span>`;
+let LIST=[],sortK='pri',sortD=-1;
+function drawLab(){const A=shown();LIST=A;
+  const top=A.filter(x=>x.imp>=7&&x.urg>=7),bn=A.filter(x=>x.iso&&x.inf>=7&&(GDP[x.iso]||0)<200000);
+  const rc={};A.forEach(x=>(x.res||[]).forEach(r=>rc[r]=(rc[r]||0)+1));const topR=Object.entries(rc).sort((a,b)=>b[1]-a[1])[0];
+  $('labSum').textContent=A.length?`表示中の${A.length}件のうち、重要度・緊急度ともに7以上の最優先課題は${top.length}件。`:'条件に合う課題はありません。';
+  $('tiles').innerHTML=[["表示中の課題",A.length,"件"],["最優先の課題",top.length,"重要度・緊急度とも7以上"],["小さな経済のネック",bn.length,"経済は小さく影響力が7以上"],["最も不足している資源",topR?topR[0]:"—",topR?topR[1]+"件の課題で不足":""]].map(([a,b,c])=>`<div class="tile"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+  // chart 1
+  {const svg=$('c1'),W=svg.clientWidth||600,H=Math.max(300,Math.min(460,W*.72)),m={l:44,r:14,t:14,b:42},iw=W-m.l-m.r,ih=H-m.t-m.b;
+   const X=v=>m.l+v/11*iw,Y=v=>m.t+ih-v/11*ih;let o='';
+   o+=`<rect x="${X(6.5)}" y="${Y(11)}" width="${X(11)-X(6.5)}" height="${Y(6.5)-Y(11)}" fill="rgba(255,93,93,.08)"/>`;
+   for(let i=0;i<=10;i+=2){o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${m.t+ih}" stroke="#1c2540"/><line x1="${m.l}" x2="${m.l+iw}" y1="${Y(i)}" y2="${Y(i)}" stroke="#1c2540"/><text x="${X(i)}" y="${m.t+ih+16}" text-anchor="middle">${i}</text><text x="${m.l-8}" y="${Y(i)+4}" text-anchor="end">${i}</text>`}
+   o+=`<line x1="${X(6.5)}" x2="${X(6.5)}" y1="${m.t}" y2="${m.t+ih}" stroke="#3a4668" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l+iw}" y1="${Y(6.5)}" y2="${Y(6.5)}" stroke="#3a4668" stroke-dasharray="4 4"/>`;
+   o+=`<text class="ql" x="${X(11)-4}" y="${Y(11)+14}" text-anchor="end" style="fill:#ff9d8f">最優先：重要で急ぐ</text><text class="ql" x="${X(0)+6}" y="${Y(11)+14}">計画して取り組む</text><text class="ql" x="${X(11)-4}" y="${Y(0)-8}" text-anchor="end">すぐ手当てする</text><text class="ql" x="${X(0)+6}" y="${Y(0)-8}">見守る</text>`;
+   o+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle">緊急度 →</text><text transform="translate(12 ${m.t+ih/2}) rotate(-90)" text-anchor="middle">重要度 →</text>`;
+   const seen={};const pts=A.map((x,i)=>{const key=x.imp+'-'+x.urg,n=seen[key]=(seen[key]||0)+1,ang=n*2.4,j=n>1?Math.min(iw,ih)*.022*Math.sqrt(n-1):0;return{x,cx:X(x.urg)+Math.cos(ang)*j,cy:Y(x.imp)+Math.sin(ang)*j,r:4+x.inf*.75}}).sort((a,b)=>b.r-a.r);
+   o+=pts.map((p,i)=>shp(p.x.g,p.cx,p.cy,p.r,`class="dot" data-i="${A.indexOf(p.x)}"`)).join('');
+   
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o}
+  // chart 2
+  {const svg=$('c2'),W=svg.clientWidth||400,H=Math.max(280,Math.min(400,W*.8)),m={l:40,r:14,t:14,b:42},iw=W-m.l-m.r,ih=H-m.t-m.b;
+   const B=A.filter(x=>x.iso&&GDP[x.iso]>0),lo=0.7,hi=4.4,lg=v=>Math.log10(v/1000),X=v=>m.l+(Math.min(hi,Math.max(lo,lg(v)))-lo)/(hi-lo)*iw,Y=v=>m.t+ih-v/10*ih;let o='';
+   o+=`<rect x="${m.l}" y="${Y(10)}" width="${X(200000)-m.l}" height="${Y(7)-Y(10)}" fill="rgba(255,201,77,.1)" stroke="#ffc94d" stroke-dasharray="4 4" rx="6"/><text class="ql" x="${m.l+6}" y="${Y(7)+16}" style="fill:#ffc94d">↑ ネックになる問題</text>`;
+   for(let i=0;i<=10;i+=2)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(i)}" y2="${Y(i)}" stroke="#1c2540"/><text x="${m.l-8}" y="${Y(i)+4}" text-anchor="end">${i}</text>`;
+   [[1e4,"100億ドル"],[1e5,"1000億"],[1e6,"1兆"],[1e7,"10兆"]].forEach(([v,t])=>{if(lg(v)>=lo&&lg(v)<=hi)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="#1c2540"/><text x="${X(v)}" y="${m.t+ih+16}" text-anchor="middle">${t}</text>`});
+   o+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle">国の経済規模（対数）→</text><text transform="translate(12 ${m.t+ih/2}) rotate(-90)" text-anchor="middle">影響力 →</text>`;
+   const seen={};const pts=B.map(x=>{const key=x.iso+x.inf,n=seen[key]=(seen[key]||0)+1;return{x,cx:X(GDP[x.iso])+(n-1)*10,cy:Y(x.inf),r:7}});
+   o+=pts.map(p=>shp(p.x.g,p.cx,p.cy,p.r,`class="dot" data-i="${A.indexOf(p.x)}"`)).join('');
+   let ly=-99;o+=pts.filter(p=>p.x.inf>=7&&GDP[p.x.iso]<200000).sort((a,b)=>a.cy-b.cy).map(p=>{ly=Math.max(p.cy+4,ly+15);return `<text class="dl" x="${X(200000)+6}" y="${ly}">${esc(nm(p.x.iso))}</text><line x1="${p.cx+8}" x2="${X(200000)+3}" y1="${p.cy}" y2="${ly-4}" stroke="#5b6788"/>`}).join('');
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o}
+  // stacked bars
+  const stack=(groups,keyF)=>{const rows=groups.map(gname=>{const xs=A.filter(x=>keyF(x).includes(gname));return{gname,xs}}).filter(r=>r.xs.length),mx=Math.max(1,...rows.map(r=>r.xs.length));
+    return rows.length?rows.map(r=>`<div class="hb"><span>${esc(r.gname)}</span><div class="tr" style="width:${r.xs.length/mx*100}%">${GEN.map((g,i)=>{const n=r.xs.filter(x=>x.g===i).length;return n?`<i style="flex:${n};background:${g.c}" data-t="${esc(r.gname)}：${g.n} ${n}件"></i>`:''}).join('')}</div><em>${r.xs.length}</em></div>`).join(''):'<p class="k">該当なし</p>'};
+  $('c3').innerHTML=stack(["食糧","水","エネルギー","資本","人的資本"],x=>x.res||[]);
+  $('c4').innerHTML=stack(SPHS,x=>[sphOf(x)]);
+  {const FA=A.filter(x=>FLOW[x.p]),cnt={};FA.forEach(x=>FLOW[x.p].f.forEach(([id,t,l,bl])=>bl.forEach(b=>{const k=t+'|'+b;(cnt[k]=cnt[k]||[]).push(l+'（'+x.p+'）')})));
+   const mx=Math.max(1,...Object.values(cnt).map(v=>v.length));
+   $('c5').innerHTML=FA.length?`<table class="hm"><thead><tr><th></th>${FLOWS.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>${FTYPES.map(t=>`<tr><th><i style="background:${FAMS[FAM(t)][1]}"></i>${t}</th>${FLOWS.map(f=>{const v=cnt[t+'|'+f]||[];return v.length?`<td data-t="${esc(t+'が止める'+f+'：'+v.join('、'))}" style="--a:${(.25+.75*v.length/mx).toFixed(2)}">${v.length}</td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody></table><p class="k" style="margin-top:6px">相関図を整理した${FA.length}件の課題から集計。</p>`:'<p class="k">該当なし</p>';
+   $('c6').innerHTML=stack(GATES,x=>FLOW[x.p]?FLOW[x.p].gate:[])}
+  // table
+  const cols=[["p","課題"],["where","国・地域"],["sph","文化圏"],["g","ジャンル"],["imp","重要度"],["urg","緊急度"],["inf","影響力"],["res","不足する資源"],["gate","止めているもの"]];
+  const val=(x,k)=>k==='where'?where(x):k==='sph'?sphOf(x):k==='res'?(x.res||[]).join('・'):k==='gate'?(FLOW[x.p]?gateTxt(FLOW[x.p]):'ん'):k==='pri'?x.imp+x.urg:x[k];
+  const L2=[...A].sort((a,b)=>{const va=val(a,sortK),vb=val(b,sortK);return (typeof va==='number'?va-vb:String(va).localeCompare(String(vb),'ja'))*sortD||(b.inf-a.inf)});
+  $('lt').innerHTML=`<thead><tr>${cols.map(([k,t])=>`<th><button data-s="${k}" ${k===sortK?`aria-sort="${sortD<0?'descending':'ascending'}"`:''}>${t}${k===sortK?(sortD<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead><tbody>`+
+    L2.map(x=>`<tr ${x.iso?`data-k="${x.iso}"`:''}><td data-l="課題"><b>${esc(x.p)}</b></td><td data-l="国・地域">${esc(where(x))}</td><td data-l="文化圏">${esc(sphOf(x))}</td><td data-l="ジャンル"><span class="gd">${icon(x.g)}${GEN[x.g].n}</span></td>${['imp','urg','inf'].map((k,i)=>`<td class="n" data-l="${cols[4+i][1]}"><span class="sc" style="--v:${x[k]}">${x[k]}</span></td>`).join('')}<td data-l="不足する資源">${esc((x.res||[]).join('・')||'—')}</td><td data-l="止めているもの">${FLOW[x.p]?`<button class="relb" data-p="${esc(x.p)}">${esc(gateTxt(FLOW[x.p]))} ›</button>`:'<span class="k">整理待ち</span>'}</td></tr>`).join('')+'</tbody>';
+}
+// ---- 流れと障害・相関図 ----
+const FLOWS=["ヒト","モノ","カネ","情報"],FANG={ヒト:-90,モノ:0,カネ:90,情報:180};
+const FTYPES=["法・制度","地理","資源・技術","利害","宗教","文化","習慣","歴史","感情"];
+const FAM=t=>["法・制度","地理","資源・技術"].includes(t)?0:t==="利害"?2:1;
+const FAMS=[["構造・資源の壁","#338ced","法・制度、地理、資源・技術。変えれば流れが戻る、比較的まっすぐな壁。"],["心と文脈の壁","#e24d8b","宗教、文化、習慣、歴史、感情。合理的には解けるのに、人の心と積み重なった文脈が流れを抑える壁。"],["利害の壁","#e76624","全体では解決したほうが得なのに、いまの状態で得をする人や、変わると損をする人がいるために動かない壁。"]];
+const GATES=["利害","感情","宗教","文化","習慣","歴史","法・制度","地理"];
+const gateTxt=F=>F.gate.length?F.gate.join('・'):'取り除かれつつある';
+let relX=null;
+function spread(ns,g){ns.sort((p,q)=>p.a-q.a);const n=ns.length;if(n<2)return;for(let k=0;k<120;k++){let mv=false;for(let i=0;i<n;i++){const p=ns[i],q=ns[(i+1)%n];let d=q.a-p.a;if(i===n-1)d+=2*Math.PI;if(d<g-1e-4){const s=(g-d)/2;p.a-=s;q.a+=s;mv=true}}if(!mv)break}}
+function openRel(p){const x=allRaw().find(y=>y.p===p);if(!x||!FLOW[p])return;relX=x;S.rel=p;
+  $('relT').textContent=x.p;$('relW').textContent=where(x)+(x.imp!=null?`・${GEN[x.g].n}・重要度 ${x.imp}・緊急度 ${x.urg}・影響力 ${x.inf}`:'');
+  $('rel').classList.add('on');globeSleep();$('rel').scrollTop=0;sideRel();drawRel();relHL(null);$('relX').focus();snap()}
+function closeRel(){$('rel').classList.remove('on');globeSleep();S.rel=null;relX=null;tip.style.display='none';snap()}
+function relOpen(){return $('rel').classList.contains('on')}
+function drawRel(){if(!relX)return;const x=relX,F=FLOW[x.p],svg=$('rg'),W=Math.max(320,svg.clientWidth||800),sm=W<620,H=sm?Math.max(520,W*1.25):Math.max(460,Math.min(620,W*.72)),cx=W/2,cy=H/2,fs=sm?11:13;
+  const rad=d=>d*Math.PI/180,tw=(s,f)=>Math.ceil([...s].length*f+20);
+  const fa=F.f.map(([id,t,l,bl,note])=>{let sx=0,sy=0;bl.forEach(b=>{sx+=Math.cos(rad(FANG[b]));sy+=Math.sin(rad(FANG[b]))});return{id,t,l,bl,note,a:Math.atan2(sy,sx)+(Math.abs(sx)+Math.abs(sy)<.01?.4:0),w:Math.max(tw(l,fs),tw(t,11))}});
+  spread(fa,Math.min(2*Math.PI/fa.length,1.05));
+  const hw=Math.max(...fa.map(n=>n.w))/2,Rx=W/2-hw-6,Ry=H/2-28;
+  fa.forEach(n=>{n.x=cx+Math.cos(n.a)*Rx;n.y=cy+Math.sin(n.a)*Ry});
+  const byId=Object.fromEntries(fa.map(n=>[n.id,n]));
+  const fr=sm?22:28,pw0=Math.min(tw(x.p,fs+1),sm?W*.42:260),R1x=Math.max(pw0/2+fr+30,Math.min(Rx*.5,200)),R1y=Math.min(Ry*.42,150);
+  const fp={};FLOWS.forEach(f=>{const a=rad(FANG[f]);fp[f]={x:cx+Math.cos(a)*R1x,y:cy+Math.sin(a)*R1y,on:!!F.fl[f]}});
+  const pw=Math.min(tw(x.p,fs+1),sm?W*.42:260),edge=(a,b,r)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;return{x:b.x-dx/d*r,y:b.y-dy/d*r}};
+  const boxEdge=(n,from)=>{const dx=from.x-n.x,dy=from.y-n.y,sx=Math.abs(dx)/(n.w/2+3),sy=Math.abs(dy)/24,s=Math.max(sx,sy)||1;return{x:n.x+dx/s,y:n.y+dy/s}};
+  const mk=['#338ced','#e24d8b','#e76624','#ffc94d','#7d89a6'];
+  let o=`<defs>${mk.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>`;
+  // flow -> problem
+  FLOWS.forEach(f=>{const p=fp[f],e=edge(p,{x:cx,y:cy},sm?20:24),s=edge({x:cx,y:cy},p,fr);o+=`<line x1="${s.x}" y1="${s.y}" x2="${e.x}" y2="${e.y}" stroke="${p.on?'#ffc94d':'#2a3350'}" stroke-width="${p.on?3:1.5}" ${p.on?'marker-end="url(#ah3)"':'stroke-dasharray="3 5"'}/>`});
+  // factor links (strengthen)
+  (F.ln||[]).forEach(([a,b])=>{const A=byId[a],B=byId[b];if(!A||!B)return;const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,qx=mx+(cx-mx)*.35,qy=my+(cy-my)*.35,e=boxEdge(B,{x:qx,y:qy}),s=boxEdge(A,{x:qx,y:qy});o+=`<path class="lk" data-a="${a}" data-b="${b}" d="M${s.x} ${s.y}Q${qx} ${qy} ${e.x} ${e.y}" fill="none" stroke="#7d89a6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah4)"/>`});
+  // factor -> flow (block)
+  fa.forEach(n=>n.bl.forEach(b=>{const p=fp[b],e=edge(n,p,fr+3),s=boxEdge(n,p),c=FAM(n.t);o+=`<line class="ed" data-n="${n.id}" x1="${s.x}" y1="${s.y}" x2="${e.x}" y2="${e.y}" stroke="${FAMS[c][1]}" stroke-width="2" marker-end="url(#ah${c})" opacity=".85"/>`}));
+  // flows
+  FLOWS.forEach(f=>{const p=fp[f];o+=`<g class="fn" data-f="${f}"><circle cx="${p.x}" cy="${p.y}" r="${fr}" fill="${p.on?'#2b2108':'#0b1020'}" stroke="${p.on?'#ffc94d':'#2a3350'}" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="fill:${p.on?'#ffe7a8':'#56607a'};font-weight:700;font-size:${fs}px">${f}</text></g>`});
+  // problem
+  o+=`<g><rect x="${cx-pw/2}" y="${cy-20}" width="${pw}" height="40" rx="20" fill="#2a0d10" stroke="#ff5d5d" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" style="fill:#ffd9d6;font-weight:900;font-size:${fs+1}px">${esc(x.p.length>(sm?9:16)?x.p.slice(0,sm?8:15)+'…':x.p)}</text></g>`;
+  // factors
+  fa.forEach(n=>{const c=FAMS[FAM(n.t)][1];o+=`<g class="rn" data-n="${n.id}" tabindex="0"><rect x="${n.x-n.w/2}" y="${n.y-22}" width="${n.w}" height="44" rx="9" fill="#0a1022" stroke="${c}" stroke-width="2"/><text x="${n.x}" y="${n.y-6}" text-anchor="middle" style="fill:#9aa6bd;font-size:11px">${esc(n.t)}</text><text x="${n.x}" y="${n.y+12}" text-anchor="middle" style="fill:#e8eef8;font-size:${fs}px;font-weight:700">${esc(n.l)}</text></g>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;svg._fa=byId}
+function sideRel(){const x=relX,F=FLOW[x.p];
+  $('relLg').innerHTML=FAMS.map(([n,c])=>`<span><i style="border-color:${c}"></i>${n}</span>`).join('')+`<span><b class="ln-b"></b>流れを止める</span><span><b class="ln-s"></b>強め合う</span><span><i class="fl"></i>止まっている流れ</span>`;
+  $('relLv').innerHTML=(F.lv||[]).map(([l,ws])=>`<button class="lv" data-w="${ws.join(',')}">${esc(l)}<small>→ ${ws.map(w=>esc(F.f.find(f=>f[0]===w)[2])).join('、')}を弱める</small></button>`).join('');
+  $('relS').innerHTML=`<div class="gate ${F.done?'done':''}"><h3>${F.done?'流れを取り戻した例':'解決できるのに進まない理由'}</h3><p class="k">手段は？</p><p>${esc(F.ok)}</p><p class="k">止めているもの</p><div class="tags">${F.gate.length?F.gate.map(g=>`<span class="tag" style="color:#fff;background:${FAMS[FAM(g)][1]}55">${esc(g)}</span>`).join(''):'<span class="tag">障害は取り除かれつつある</span>'}</div><p style="margin-top:8px">${esc(F.gt)}</p></div>
+   <h3>止まっている流れ</h3>${FLOWS.filter(f=>F.fl[f]).map(f=>`<div class="row" style="cursor:default"><b>${f}</b><span style="text-align:right">${esc(F.fl[f])}</span></div>`).join('')}
+   <h3>利害関係者</h3><table class="lt stack"><thead><tr><th style="padding:6px">関係者</th><th style="padding:6px">立場</th><th style="padding:6px">思惑</th></tr></thead><tbody>${F.st.map(([a,b,c])=>`<tr><td data-l="関係者"><b>${esc(a)}</b></td><td data-l="立場">${esc(b)}</td><td data-l="思惑">${esc(c)}</td></tr>`).join('')}</tbody></table>
+   <h3>関係する法と条約</h3>${F.law.map(([k,n,d])=>`<div class="lawr"><span class="tag">${esc(k)}</span><b>${esc(n)}</b><p>${esc(d)}</p></div>`).join('')}`}
+$('relX').onclick=closeRel;
+$('rel').addEventListener('mousemove',e=>{const n=e.target.closest('.rn'),f=e.target.closest('.fn');if(n&&relX){const r=FLOW[relX.p].f.find(v=>v[0]===n.dataset.n);showTip(e,`<b>${esc(r[2])}</b><span>${esc(r[1])}・${FAMS[FAM(r[1])][0]}　止める流れ：${r[3].join('・')}</span><br>${esc(r[4])}`)}else if(f&&relX){const t=FLOW[relX.p].fl[f.dataset.f];showTip(e,`<b>${f.dataset.f}の流れ</b><br>${esc(t||'目立った阻害は見つかっていない')}`)}else tip.style.display='none'});
+const relHL=ws=>{const svg=$('rg');svg.classList.toggle('dim',!!ws);svg.querySelectorAll('.rn,.ed').forEach(g=>g.classList.toggle('hl',!!ws&&ws.includes(g.dataset.n)))};
+$('relLv').addEventListener('mouseover',e=>{const b=e.target.closest('.lv');relHL(b?b.dataset.w.split(','):null)});
+$('relLv').addEventListener('mouseleave',()=>relHL(null));
+$('relLv').addEventListener('focusin',e=>{const b=e.target.closest('.lv');relHL(b?b.dataset.w.split(','):null)});
+$('relLv').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b)relHL(b.dataset.w.split(','))});
+$('pBody').addEventListener('click',e=>{if(e.target.closest('#toJP')){openJP();return}const b=e.target.closest('.relb');if(b)openRel(b.dataset.p)});
+$('lab').addEventListener('click',e=>{const b=e.target.closest('.relb');if(b){e.stopPropagation();openRel(b.dataset.p)}},true);
+new ResizeObserver(()=>{if(relOpen())drawRel()}).observe($('rg'));
+
+// ---- 日本の産業（経済規模・働く人・つながり・法律） ----
+// 判例：[事件名, 裁判所と日付, 要旨, 関係する法]
+const JPCASE={
+ dentsu:["電通事件","最高裁 平成12年3月24日","長時間労働で心身の健康を損ない自殺した社員について、会社の損害賠償責任を認めた。","労働基準法・民法"],
+ hitachi:["日立製作所武蔵工場事件","最高裁 平成3年11月28日","36協定と就業規則に定めがあれば、合理的な範囲で残業命令に従う義務があるとした。","労働基準法第36条"],
+ oil:["石油カルテル事件","最高裁 昭和59年2月24日","石油元売り会社による値上げの協定を不当な取引制限と認め、行政指導があっても違法性は消えないとした。","独占禁止法第3条"],
+ benesse:["ベネッセ個人情報流出事件","最高裁 平成29年10月23日","個人情報の流出そのものがプライバシーの侵害にあたりうるとして、損害の有無を審理し直させた。","個人情報保護法"],
+ forest:["森林法共有林事件","最高裁大法廷 昭和62年4月22日","共有の森林の分割を制限した森林法の規定を、財産権を侵害するとして違憲とした。","森林法（旧第186条）"],
+ olympus:["オリンパス事件","最高裁 平成15年4月22日","職務発明の対価が社内規定の額では足りない場合、社員は不足分を会社に請求できるとした。","特許法第35条"],
+ ikata:["伊方原発訴訟","最高裁 平成4年10月29日","原子炉の設置許可は行政の専門的な判断を尊重しつつ、判断の過程に見過ごせない誤りがあれば違法になるとした。","原子炉等規制法"],
+ beppu:["別府マンション事件","最高裁 平成19年7月6日","建物の設計者や施工者は、基本的な安全性を損なう欠陥について、住む人などに不法行為の責任を負うとした。","民法（不法行為）"],
+ kouri:["小売市場距離制限事件","最高裁大法廷 昭和47年11月22日","経済政策のための規制は、著しく不合理なことが明らかな場合に限り違憲になるとして、距離制限を合憲とした。","小売商業調整特別措置法"],
+ pharm:["薬局距離制限事件","最高裁大法廷 昭和50年4月30日","薬局の開設に距離の制限を設けた規定を、職業選択の自由を侵すとして違憲とした。","旧薬事法"],
+ netdrug:["医薬品ネット販売事件","最高裁 平成25年1月11日","一般用医薬品のネット販売を一律に禁じた省令は、法律の委任の範囲を超えて無効とした。","旧薬事法"],
+ tattoo:["タトゥー彫り師事件","最高裁 令和2年9月16日","タトゥーの施術は医行為にあたらず、医師法違反にはならないとした。","医師法第17条"],
+ nhk:["NHK受信料訴訟","最高裁大法廷 平成29年12月6日","受信設備を置いた人に受信契約を義務づける放送法の規定を合憲とした。","放送法第64条"],
+ rokuraku:["ロクラクII事件","最高裁 平成23年1月20日","テレビ番組の録画サービスで、機器を管理する事業者が複製の主体になりうるとした。","著作権法"],
+ kabarai:["過払い金（期限の利益喪失特約）事件","最高裁 平成18年1月13日","利息制限法の上限を超える利息の支払いは事実上強制されたもので、任意の支払いとはいえないとした。過払い金の返還請求が広がった。","旧貸金業規制法・利息制限法"],
+ sublease:["サブリース事件","最高裁 平成15年10月21日","不動産会社が一括で借り上げるサブリース契約にも、借地借家法の賃料の増減額請求が適用されるとした。","借地借家法第32条"],
+ pdp:["松下PDP事件","最高裁 平成21年12月18日","偽装請負の状態でも、受け入れ先と労働者の間に雇用契約が当然に成立するわけではないとした。","労働者派遣法"],
+ horikoshi:["堀越事件","最高裁 平成24年12月7日","公務員の政治的行為の禁止は、職務の中立性を損なうおそれが実質的にあるものに限られるとして、休日のビラ配布を無罪とした。","国家公務員法第102条"],
+ gakute:["旭川学テ事件","最高裁大法廷 昭和51年5月21日","国は必要かつ相当と認められる範囲で、教育の内容を決める権限を持つとした。","教育基本法・学校教育法"]};
+// 分野ごとの法律（e-Govの条文キー）・判例・条約
+const JPLAW={
+ common:{a:["労働基準法第三十二条","労働基準法第三十六条","独占禁止法第三条","個人情報保護法第二十七条"],c:["dentsu","hitachi","oil","benesse"],t:[["WTO協定","関税や貿易のルールを定め、ほぼすべての産業の輸出入に関わる。"],["環太平洋パートナーシップに関する包括的及び先進的な協定（TPP11）","関税の撤廃と、投資・知的財産などのルールを定める。"],["日EU経済連携協定","日本と欧州連合の間の関税とルールを定める。"],["地域的な包括的経済連携協定（RCEP）","中国・韓国・東南アジアなどとの関税とルールを定める。"]]},
+ agri:{a:["農地法第三条"],c:["forest"],t:[["WTO農業協定","農産物の関税と国内補助のルール。コメなどの保護の枠組みを決める。"],["ワシントン条約","絶滅のおそれのある野生生物の国際取引を規制する。"],["中西部太平洋まぐろ類条約","カツオ・マグロの漁獲を国際的に管理する。"]]},
+ mine:{a:["鉱業法第二十一条"],c:[],t:[]},
+ mfg:{a:["特許法第三十五条","医薬品医療機器等法第十四条"],c:["olympus"],t:[["モントリオール議定書","オゾン層を壊すフロン類の製造と使用を規制する。冷媒や化学に影響する。"],["化学兵器禁止条約","軍事転用できる化学物質の製造と輸出入を管理する。"]]},
+ util:{a:["電気事業法第二条の二"],c:["ikata"],t:[["パリ協定","温室効果ガスの削減目標を各国が掲げ、発電の構成に影響する。"],["核兵器不拡散条約","原子力の平和利用と核物質の管理の枠組み。"]]},
+ cons:{a:["建設業法第三条","建築基準法第六条"],c:["beppu"],t:[["WTO政府調達協定","一定額以上の公共工事の入札を外国企業にも開く。"]]},
+ trade:{a:["独占禁止法第三条"],c:["kouri","pharm","netdrug"],t:[]},
+ trans:{a:["道路運送法第四条"],c:[],t:[["国連海洋法条約","船が海や海峡を通る権利を定める。"],["国際民間航空条約（シカゴ条約）","国際航空のルールと安全基準の土台。"]]},
+ hotel:{a:["旅館業法第三条","食品衛生法第五十五条"],c:[],t:[]},
+ ict:{a:["電気通信事業法第四条","著作権法第三十条の四","放送法第六十四条"],c:["nhk","rokuraku"],t:[["ベルヌ条約","著作物を各国で保護する基本の条約。"],["サイバー犯罪に関する条約","コンピュータを使った犯罪の捜査で国どうしが協力する。"]]},
+ fin:{a:["銀行法第十条","金融商品取引法第二十九条"],c:["kabarai"],t:[["バーゼル合意（国際合意）","銀行が持つべき自己資本の水準を定める。条約ではないが、国内の規制のもとになる。"]]},
+ real:{a:["借地借家法第二十八条","宅地建物取引業法第三条"],c:["sublease"],t:[]},
+ pro:{a:["労働者派遣法第四十条の二","弁護士法第七十二条"],c:["pdp"],t:[["民間職業仲介事業所条約（ILO第181号）","人材紹介や派遣などの民間事業を認めつつ、働く人の保護を求める。"]]},
+ gov:{a:["国家公務員法第百二条"],c:["horikoshi"],t:[["国連腐敗防止条約","公務員の贈収賄などの汚職を防ぐための国際協力。"]]},
+ edu:{a:["学校教育法第一条"],c:["gakute"],t:[["子どもの権利条約","子どもが教育を受ける権利などを定める。"]]},
+ health:{a:["医師法第十七条","医薬品医療機器等法第十四条"],c:["pharm","netdrug","tattoo"],t:[["障害者の権利に関する条約","障害のある人の社会参加と、そのための配慮を求める。"]]},
+ other:{a:["風営法第三条"],c:[],t:[]}};
+// つながり（仮）：[a, b, 強さ1-3, 理由]
+const JPLINK=[["mfg","trade",3,"部品と製品の流通"],["mfg","trans",3,"原材料と製品の物流"],["mfg","util",2,"電力とガスを多く使う"],["mfg","pro",2,"研究開発・設計・人材の委託"],["mfg","ict",2,"工場のデジタル化と組込みソフト"],["mfg","mine",1,"原料の採掘"],["agri","mfg",3,"食品加工"],["agri","hotel",2,"食材の供給"],["agri","trade",2,"市場と流通"],["cons","real",3,"開発と建設"],["cons","mfg",2,"セメント・鉄鋼などの資材"],["cons","fin",2,"建設資金と住宅ローン"],["real","fin",3,"不動産への融資と投資"],["fin","ict",2,"金融のデジタル化"],["ict","pro",3,"ソフトウェア開発と広告"],["hotel","trans",2,"観光"],["health","mfg",2,"医薬品と医療機器"],["health","gov",2,"公的な医療保険と介護保険"],["edu","gov",2,"公立の学校"],["edu","ict",1,"教育のデジタル化"],["trade","trans",3,"物流"],["trade","ict",2,"ネット通販"],["util","cons",1,"発電所と送電網の建設"],["other","hotel",1,"観光と娯楽"]];
+const ioPairs=()=>{const I=JP.io,ps=[];for(let i=0;i<I.ids.length;i++)for(let j=i+1;j<I.ids.length;j++)ps.push({a:I.ids[i],b:I.ids[j],ab:I.m[i][j],ba:I.m[j][i],v:I.m[i][j]+I.m[j][i]});return ps.sort((x,y)=>y.v-x.v)};
+const ioWhy=(a,b)=>{const l=JPLINK.find(x=>x[0]===a&&x[1]===b||x[0]===b&&x[1]===a);return l?l[3]:''};
+const tr2=v=>v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2);
+let JP=null,jpSel=['mfg','trade','real','health','ict'],jpCol={},jpFocus='mfg';
+const JPC=["#338ced","#00a888","#e76624","#e24d8b","#9887ef"];
+jpSel.forEach((id,i)=>jpCol[id]=JPC[i]);
+const jpS=id=>JP.sectors.find(s=>s.id===id);
+const jpWAt=(s,y)=>s.w[JP.wy.indexOf(y)];
+const pct=(a,b)=>(b/a-1)*100;
+const fmtP=v=>(v>=0?'+':'')+v.toFixed(0)+'%';
+async function openJP(){setMenu(false);closeSheet();$('jp').classList.add('on');globeSleep();$('jp').scrollTop=0;
+  if(!JP){$('jpBody').innerHTML='<p class="k">読み込み中…</p>';try{JP=await (await fetch('jp.json')).json()}catch(e){$('jpBody').innerHTML='<p class="k">データを読み込めませんでした。</p>';return}}
+  drawJP();$('jpX').focus();S.jp=true;snap()}
+function closeJP(){$('jp').classList.remove('on');globeSleep();tip.style.display='none';S.jp=false;snap()}
+function jpOpen(){return $('jp').classList.contains('on')}
+function lineChart(svg,years,series,unit,dec){const W=svg.clientWidth||560,H=Math.max(240,Math.min(320,W*.55)),m={l:46,r:96,t:24,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const mx=Math.max(1,...series.flatMap(s=>s.v)),step=[1,2,5,10,20,25,50,100,200,250,500,1000].find(s=>mx/s<=6)||1000,top=Math.ceil(mx/step)*step;
+  const X=i=>m.l+i/(years.length-1)*iw,Y=v=>m.t+ih-v/top*ih;let o='';
+  for(let v=0;v<=top;v+=step)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1c2540"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  years.forEach((y,i)=>{if(y%5===0||i===years.length-1&&y%5>1)o+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${y}</text>`});
+  o+=`<text x="${m.l-36}" y="${m.t-12}" style="font-size:11px">（${unit}）</text>`;
+  const ends=series.map(s=>({s,y:Y(s.v.at(-1))})).sort((a,b)=>a.y-b.y);let ly=-99;ends.forEach(e=>{e.ly=Math.max(e.y+4,ly+14);ly=e.ly});
+  series.forEach(s=>{o+=`<path d="${s.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`});
+  ends.forEach(e=>{o+=`<circle cx="${X(years.length-1)}" cy="${e.y}" r="3" fill="${e.s.c}"/><text class="dl" x="${X(years.length-1)+8}" y="${e.ly}">${esc(e.s.short)}</text>`});
+  o+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="#8a97ad" stroke-dasharray="3 3" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(years.length-1,Math.round((px-m.l)/iw*(years.length-1))));const xh=svg.querySelector('.xh');xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');
+    showTip(e,`<b>${years[i]}年</b>`+[...series].sort((a,b)=>b.v[i]-a.v[i]).map(s=>`<br><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.c};margin-right:6px"></i>${esc(s.n)}　${s.v[i].toFixed(dec)} ${unit}`).join(''))};
+  svg.onmouseleave=()=>{tip.style.display='none';const xh=svg.querySelector('.xh');xh&&xh.setAttribute('visibility','hidden')}}
+const shortN=n=>n.replace('・技術、業務支援サービス','・業務支援').replace('サービス','').replace('・郵便業','').replace('卸売・小売業','卸売・小売');
+function drawJP(){const D=JP,ly=D.gy.at(-1),wy=D.wy.at(-1),g02=D.gy.indexOf(2002),T=D.total;
+  const sec=D.sectors.map(s=>({...s,g:s.gdp.at(-1),gc:pct(s.gdp[g02],s.gdp.at(-1)),wk:s.w.at(-1),wc:pct(s.w[0],s.w.at(-1)),pp:s.gdp.at(-1)*1e4/jpWAt(s,ly)}));
+  const up=[...sec].sort((a,b)=>b.gc-a.gc)[0],wup=[...sec].sort((a,b)=>(b.wk-b.w[0])-(a.wk-a.w[0]))[0];
+  $('jpBody').innerHTML=`<div class="tiles">${[["名目GDP（"+ly+"年）",Math.round(T.gdp.at(-1))+"兆円",fmtP(pct(T.gdp[g02],T.gdp.at(-1)))+"（2002年比）"],["就業者（"+wy+"年）",T.w.at(-1).toLocaleString()+"万人",fmtP(pct(T.w[0],T.w.at(-1)))+"（2002年比）"],["最も大きい産業",sec.slice().sort((a,b)=>b.g-a.g)[0].n,Math.round(sec.slice().sort((a,b)=>b.g-a.g)[0].g)+"兆円"],["最も伸びた産業",up.n,fmtP(up.gc)+"（2002→"+ly+"年）"],["働く人が最も増えた産業",wup.n,"+"+(wup.wk-wup.w[0])+"万人（2002→"+wy+"年）"]].map(([a,b,c])=>`<div class="tile"><span>${a}</span><b style="font-size:26px">${esc(b)}</b><small>${esc(c)}</small></div>`).join('')}</div>
+   <div class="card"><h3>見たい産業を選ぶ</h3><p class="k">最大5つまで。図の線と色が切り替わります。</p><div class="jpchips">${sec.map(s=>`<button class="jpc" data-id="${s.id}" aria-pressed="${jpSel.includes(s.id)}">${jpSel.includes(s.id)?`<i style="background:${jpCol[s.id]}"></i>`:''}${esc(s.n)}</button>`).join('')}</div></div>
+   <div class="lgrid" style="margin-top:14px">
+    <div class="card"><h3>経済規模の推移（名目GDP）</h3><p class="k">${D.gy[0]}〜${ly}年。単位は兆円。線に触れると各年の値が出ます。</p><svg class="ch" id="jg1"></svg></div>
+    <div class="card"><h3>働く人の数の推移</h3><p class="k">${D.wy[0]}〜${wy}年の就業者数。単位は万人。</p><svg class="ch" id="jg2"></svg></div>
+    <div class="card"><h3>1人あたりの付加価値（${ly}年）</h3><p class="k">名目GDP÷就業者数。単位は万円。不動産業は持ち家の家賃に相当する額（帰属家賃）を含むため大きく出ます。</p><div id="jg3"></div></div>
+    <div class="card"><h3>産業のつながり</h3><p class="k">円の大きさは経済規模、線の太さは産業どうしの年間の取引額（2020年産業連関表、双方向の合計、上位の組み合わせのみ）。線に触れると向きごとの金額が出ます。押すとその産業の詳しい情報が下に出ます。</p><svg class="ch" id="jg4"></svg></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>産業の一覧</h3><p class="k">行を押すと、その産業の法律・判例・つながりが下に出ます。</p><div class="scroll-x"><table class="lt stack"><thead><tr><th style="padding:6px">産業</th><th style="padding:6px">名目GDP ${ly}年</th><th style="padding:6px">2002年からの増減</th><th style="padding:6px">就業者 ${wy}年</th><th style="padding:6px">2002年からの増減</th><th style="padding:6px">1人あたり付加価値</th></tr></thead><tbody>${sec.slice().sort((a,b)=>b.g-a.g).map(s=>`<tr data-id="${s.id}" style="cursor:pointer"><td data-l="産業"><b>${esc(s.n)}</b></td><td class="n" data-l="名目GDP">${s.g.toFixed(1)}兆円</td><td class="n" data-l="GDPの増減" style="color:${s.gc>=0?'#7fe0c4':'#ff9d8f'}">${fmtP(s.gc)}</td><td class="n" data-l="就業者">${s.wk}万人</td><td class="n" data-l="就業者の増減" style="color:${s.wc>=0?'#7fe0c4':'#ff9d8f'}">${fmtP(s.wc)}</td><td class="n" data-l="1人あたり">${Math.round(s.pp).toLocaleString()}万円</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="card" style="margin-top:14px" id="jpD"></div>
+   <p class="note2">出典：内閣府「2024年度国民経済計算（2020年基準・2008SNA）経済活動別国内総生産（名目、暦年）」、総務省統計局「労働力調査 長期時系列表5(1) 産業（第12・13回改定分類）別就業者（年平均）」。二つの統計は産業の分け方が完全には一致しないため、近い区分どうしを対応させています（例：専門・技術、業務支援サービスには「学術研究，専門・技術サービス業」と「サービス業（他に分類されないもの）」の就業者を合算）。就業者の産業別の合計は、分類不能の産業を除くため総数と一致しません。条文はe-Gov法令API（${new Date().getFullYear()}年取得）から引用し、長いものは冒頭のみ載せています。産業のつながりは総務省「令和2年（2020年）産業連関表 取引基本表（生産者価格評価、統合中分類108部門）」を16産業にまとめたもので、同じ産業の中での取引（製造業どうしなど）は線にしていません。事務用品と分類不明は除いています。つながりの説明文と判例の要旨は、試作のための仮の整理です。</p>`;
+  const ser=(k,ys)=>jpSel.map(id=>{const s=jpS(id);return{n:s.n,short:shortN(s.n),c:jpCol[id],v:s[k]}});
+  lineChart($('jg1'),D.gy,ser('gdp'),'兆円',1);lineChart($('jg2'),D.wy,ser('w'),'万人',0);
+  const pp=sec.filter(s=>s.id!=='mine').sort((a,b)=>b.pp-a.pp),pmx=pp[0].pp;
+  $('jg3').innerHTML=pp.map(s=>`<div class="hb jhb" data-id="${s.id}"><span>${esc(shortN(s.n))}</span><div class="tr" style="width:${s.pp/pmx*100}%"><i style="flex:1;background:${jpCol[s.id]||'#4a5a82'}" data-t="${esc(s.n)}：1人あたり ${Math.round(s.pp).toLocaleString()}万円"></i></div><em>${Math.round(s.pp).toLocaleString()}</em></div>`).join('')+`<p class="k" style="margin-top:6px">鉱業は就業者がごく少ないため除いています。</p>`;
+  drawNet(sec);drawJPD()}
+function drawNet(sec){const svg=$('jg4'),W=svg.clientWidth||480,H=Math.max(320,Math.min(440,W*.85)),cx=W/2,cy=H/2,R=Math.max(80,Math.min(W/2-(W<560?70:100),H/2-44)),gm=Math.max(...sec.map(s=>s.g));
+  const pos={};sec.forEach((s,i)=>{const a=-Math.PI/2+i/sec.length*2*Math.PI;pos[s.id]={x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R,a,r:5+Math.sqrt(s.g/gm)*20}});
+  const P=ioPairs(),vmx=P[0].v,shown=P.filter((p,i)=>i<26||(p.a===jpFocus||p.b===jpFocus)&&P.filter(q=>q.a===jpFocus||q.b===jpFocus).indexOf(p)<5);
+  let o='';shown.slice().reverse().forEach(p=>{const A=pos[p.a],B=pos[p.b],on=p.a===jpFocus||p.b===jpFocus;o+=`<path d="M${A.x} ${A.y}Q${cx+(A.x+B.x-2*cx)*.15} ${cy+(A.y+B.y-2*cy)*.15} ${B.x} ${B.y}" fill="none" stroke="${on?'#ffc94d':'#3a4668'}" stroke-width="${(1+Math.sqrt(p.v/vmx)*9).toFixed(1)}" opacity="${on?.9:.5}" data-t="${esc(jpS(p.a).n+' → '+jpS(p.b).n+'：'+tr2(p.ab)+'兆円\n'+jpS(p.b).n+' → '+jpS(p.a).n+'：'+tr2(p.ba)+'兆円')}"/>`});
+  sec.forEach(s=>{const p=pos[s.id],on=s.id===jpFocus,lx=cx+Math.cos(p.a)*(R+p.r+8),anc=Math.abs(Math.cos(p.a))<.25?'middle':Math.cos(p.a)>0?'start':'end',lyy=cy+Math.sin(p.a)*(R+p.r+10)+4;
+    o+=`<g class="jn" data-id="${s.id}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${on?'#2b2108':'#0e1630'}" stroke="${on?'#ffc94d':jpCol[s.id]||'#6b7aa1'}" stroke-width="${on?3:2}" data-t="${esc(s.n)}：${s.g.toFixed(1)}兆円・${s.wk}万人"/><text class="dl" x="${lx}" y="${lyy}" text-anchor="${anc}">${esc(shortN(s.n))}</text></g>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;svg.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x<2||b.x+b.width>W-2){t.setAttribute('text-anchor','start');t.setAttribute('x',Math.max(2,Math.min(W-2-b.width,b.x)))}})}
+function drawJPD(){const D=JP,s=jpS(jpFocus),L=JPLAW[jpFocus]||{a:[],c:[],t:[]},C=JPLAW.common,ly=D.gy.at(-1),g02=D.gy.indexOf(2002);
+  const art=k=>{const a=D.art[k];return a?`<div class="lawr"><span class="tag">条文</span><b>${esc(a.law)} ${esc(a.art)}${a.cap?'（'+esc(a.cap)+'）':''}</b><p class="cite">${esc(a.text)}</p>${a.items.length?`<p class="k">${a.items.map(esc).join('<br>')}</p>`:''}</div>`:''};
+  const cs=k=>{const c=JPCASE[k];return `<div class="lawr"><span class="tag">判例</span><b>${esc(c[0])}</b><p class="k">${esc(c[1])}・${esc(c[3])}</p><p>${esc(c[2])}</p></div>`};
+  const tr=t=>`<div class="lawr"><span class="tag">条約・国際合意</span><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`;
+  const links=ioPairs().filter(p=>p.a===jpFocus||p.b===jpFocus).slice(0,6),lmx=links.length?links[0].v:1;
+  const sub=jpFocus==='mfg'?`<h3>製造業の内訳（名目GDP、2002年と${ly}年）</h3>`+D.mfgSub.slice().sort((a,b)=>b.gdp.at(-1)-a.gdp.at(-1)).map(m=>{const mx=Math.max(...D.mfgSub.map(x=>Math.max(x.gdp[g02],x.gdp.at(-1))));return `<div class="hb"><span>${esc(m.n)}</span><div><div class="tr" style="width:${m.gdp[g02]/mx*100}%;height:7px;margin-bottom:2px"><i style="flex:1;background:#4a5a82" data-t="${esc(m.n)} 2002年：${m.gdp[g02].toFixed(1)}兆円"></i></div><div class="tr" style="width:${m.gdp.at(-1)/mx*100}%;height:7px"><i style="flex:1;background:#338ced" data-t="${esc(m.n)} ${ly}年：${m.gdp.at(-1).toFixed(1)}兆円"></i></div></div><em>${m.gdp.at(-1).toFixed(1)}</em></div>`}).join('')+`<p class="k">上の細い棒が2002年（灰）、下が${ly}年（青）。単位は兆円。</p>`:'';
+  $('jpD').innerHTML=`<p class="k" style="margin:0">選んでいる産業</p><h3 style="font-size:26px;margin:2px 0 10px">${esc(s.n)}</h3>
+   <div class="jpd"><div><h3>取引の多い産業（${D.io.year}年）</h3><p class="k">産業連関表による年間の取引額。「仕入れ」はこの産業が相手から買った額、「売り」は相手に売った額です。</p>${links.map(p=>{const o=p.a===jpFocus?p.b:p.a,buy=p.a===jpFocus?p.ba:p.ab,sell=p.a===jpFocus?p.ab:p.ba,why=ioWhy(p.a,p.b);return `<div class="row" data-id="${o}"><b>${esc(jpS(o).n)}${why?`<br><span class="k">${esc(why)}</span>`:''}<span class="iob"><i style="width:${buy/lmx*100}%;background:#338ced"></i></span><span class="iob"><i style="width:${sell/lmx*100}%;background:#00a888"></i></span></b><span style="text-align:right;font-variant-numeric:tabular-nums">仕入れ ${tr2(buy)}兆円<br>売り ${tr2(sell)}兆円</span></div>`}).join('')}${sub}</div>
+   <div><h3>この分野に大きく影響する法律と判例</h3>${(L.a.map(art).join('')+L.c.map(cs).join(''))||'<p class="k">収集待ち。</p>'}${L.t.length?`<h3>条約・国際合意</h3>`+L.t.map(tr).join(''):''}
+    <details class="cmn"><summary>すべての産業に共通する法律・判例・条約</summary>${C.a.map(art).join('')+C.c.map(cs).join('')+C.t.map(tr).join('')}</details></div></div>`}
+$('jpX').onclick=closeJP;
+$('jp').addEventListener('click',e=>{const c=e.target.closest('.jpc');if(c){const id=c.dataset.id;if(jpSel.includes(id)){if(jpSel.length>1){jpSel=jpSel.filter(x=>x!==id);delete jpCol[id]}}else if(jpSel.length<5){const used=Object.values(jpCol);jpCol[id]=JPC.find(x=>!used.includes(x));jpSel=[...jpSel,id]}drawJP();return}
+  const n=e.target.closest('.jn,tr[data-id],.row[data-id],.jhb');if(n){jpFocus=n.dataset.id;drawNet(JP.sectors.map(s=>({...s,g:s.gdp.at(-1),wk:s.w.at(-1)})));drawJPD();$('jpD').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('jp').addEventListener('mousemove',e=>{if(e.target.closest('svg.ch[id^="jg"]')&&!e.target.closest('#jg4'))return;const t=e.target.closest('[data-t]');if(t)showTip(e,esc(t.dataset.t).replace(/\n/g,'<br>'));else tip.style.display='none'});
+new ResizeObserver(()=>{if(jpOpen()&&JP)drawJP()}).observe($('jp'));
+
+function openLab(){syncF();$('lab').classList.add('on');globeSleep();setMenu(false);drawLab();$('labX').focus()}
+function closeLab(){$('lab').classList.remove('on');globeSleep();tip.style.display='none'}
+$('labBtn').onclick=openLab;$('labX').onclick=closeLab;
+const labChange=()=>{applyF();drawLab()};
+$('fSph').onchange=e=>{S.lab.sph=e.target.value;S.lab.iso='';syncF();labChange()};
+$('fIso').onchange=e=>{S.lab.iso=e.target.value;labChange()};
+$('fImp').oninput=e=>{S.lab.imp=+e.target.value;$('oImp').textContent=S.lab.imp;labChange()};
+$('fUrg').oninput=e=>{S.lab.urg=+e.target.value;$('oUrg').textContent=S.lab.urg;labChange()};
+$('fReset').onclick=()=>{resetLab();labChange()};
+$('legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g,o=S.lab.off;S.lab.off=o.includes(g)?o.filter(v=>v!==g):[...o,g];b.setAttribute('aria-pressed',!S.lab.off.includes(g));labChange()};
+$('lab').addEventListener('mousemove',e=>{const d=e.target.closest('.dot'),t=e.target.closest('[data-t]');if(d)showTip(e,tipOf(LIST[+d.dataset.i]));else if(t)showTip(e,esc(t.dataset.t));else tip.style.display='none'});
+$('lab').addEventListener('click',e=>{const d=e.target.closest('.dot'),r=e.target.closest('tr[data-k]'),s=e.target.closest('th button');
+  if(s){const k=s.dataset.s;sortD=k===sortK?-sortD:(['imp','urg','inf'].includes(k)?-1:1);sortK=k;drawLab();return}
+  const iso=d?LIST[+d.dataset.i]?.iso:r?.dataset.k;if(iso){const f=feats.find(x=>x.properties.iso===iso);if(f){closeLab();open(f)}}});
+const labRO=new ResizeObserver(()=>{if(labOpen())drawLab()});labRO.observe($('c1'));
+
+// ---- 災害警報（GDACS、1時間ごとに自動収集） ----
+let AL=null,AS=null;
+const cnEv=e=>{if(e.iso3&&feats.find(x=>x.properties.iso===e.iso3))return nm(e.iso3);return (e.country||e.name).replace(/^Earthquake in |^Wildfire in /,'')};
+const ALJ={Red:'赤：大きな被害の見込み',Orange:'橙：中程度の被害の見込み',Green:'緑：被害は小さい見込み'},ALC={Red:'#ff5d5d',Orange:'#ffa64d',Green:'#7bd88f'},ALS={Red:'赤',Orange:'橙',Green:'緑'};
+const jst=t=>{if(!t)return '—';const d=new Date(/Z|[+-]\d\d:?\d\d$/.test(t)?t:t+'Z');return isNaN(d)?t:d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};
+function alertsFor(iso){if(!AL||!iso)return '';const xs=AL.events.filter(e=>e.iso3===iso);if(!xs.length)return '';
+  return '<p class="k" style="margin:0 0 6px">いま出ている災害警報（GDACS）</p>'+xs.map(e=>`<div class="alrt ${e.alert}"><b>${esc(e.typeJa)}・${ALS[e.alert]||''}</b><p>${esc(e.severity)}　${esc(jst(e.from))}</p>${e.url?`<p><a href="${esc(e.url)}" target="_blank" rel="noopener">GDACSの詳細</a></p>`:''}</div>`).join('')}
+function drawAlerts(){const on=AL&&S.alerts!==false;
+  G.pointsData(on?AL.events:[]).pointLat('lat').pointLng('lng').pointColor(e=>ALC[e.alert]||ALC.Green).pointAltitude(e=>e.alert==='Red'?.06:e.alert==='Orange'?.04:.015).pointRadius(e=>e.alert==='Red'?.8:e.alert==='Orange'?.6:.38).pointResolution(6).pointsTransitionDuration(0);
+  const n=AL?AL.events.length:0,top=AL?AL.events.filter(e=>e.alert!=='Green').length:0;$('sAlerts').textContent=AL?n+'件':'—';
+  $('feedA').hidden=!AL;if(!AL)return;$('aTime').textContent=jst(AL.updatedAt)+' 更新';
+  $('feedAlerts').innerHTML=AL.events.slice(0,5).map(e=>`<li data-ev="${esc(e.id)}"><span class="al ${e.alert}">${ALS[e.alert]||''}</span>${esc(e.typeJa)}：${esc(cnEv(e))}<small>${esc(jst(e.from))}</small></li>`).join('')}
+function flyEv(id){const e=AL&&AL.events.find(x=>x.id===id);if(!e)return;G.controls().autoRotate=false;G.pointOfView({lat:e.lat,lng:e.lng,altitude:1.4},900)}
+G.onPointHover(e=>{hoverEv=e;document.body.style.cursor=e?'pointer':''}).onPointClick(e=>{flyEv(e.id);if(e.iso3){const f=feats.find(x=>x.properties.iso===e.iso3);if(f){open(f);return}}showView('alerts')});
+let hoverEv=null;addEventListener('mousemove',e=>{if(!hoverEv)return;const t=$('tip');t.innerHTML=`<b>${esc(hoverEv.typeJa)}・${ALS[hoverEv.alert]||''}</b>　${esc(cnEv(hoverEv))}<i>${esc(hoverEv.severity)}</i>`;t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'});
+$('feedAlerts').onclick=e=>{const li=e.target.closest('li');if(li)flyEv(li.dataset.ev)};
+async function loadAlerts(){try{const b='?t='+Math.floor(Date.now()/6e5);const st=await (await fetch('data/status.json'+b)).json();
+  if(!AL||!AS||st.updatedAt!==AS.updatedAt){AL=await (await fetch('data/gdacs.json'+b)).json()}AS=st;drawAlerts();if(view==='alerts'||view==='log')showView(view);if(sel)render()}catch(e){/* データがない環境（アーティファクトなど）では表示しない */}}
+loadAlerts();setInterval(loadAlerts,10*60*1000);
+const tick=()=>{const d=new Date(),mm=d.getMinutes(),m=(76-mm)%60,s=59-d.getSeconds();const t=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('sNext').textContent=t;const l=$('lNext');if(l)l.textContent=t};
+tick();setInterval(tick,1000);
+
+fetch('countries.json').then(r=>r.json()).then(g=>{
+  feats=g.features.filter(f=>f.properties.iso!=='ATA');
+  G.polygonsData(feats);buildSph();$('load').remove();
+  $('sCount').textContent=feats.length;
+  const keys=Object.keys(ISSUES);$('sIssues').textContent=keys.reduce((a,k)=>a+ISSUES[k].issues.length,0);
+  rings=keys.map(k=>({lat:ISSUES[k].lat,lng:ISSUES[k].lng}));
+  $('feedList').innerHTML=allIssues().sort((a,b)=>(b.imp+b.urg)-(a.imp+a.urg)).slice(0,5).map(x=>`<li data-k="${x.k}"><span class="dot"></span>${esc(nm(x.k))}：${esc(x.p)}</li>`).join('');
+  const boot=d=>{const v=d&&d.view;Object.assign(S,d||{});delete S.view;G.controls().autoRotate=S.rotate;G.polygonCapColor(cap);G.ringsData(ringsFor());applyF();if(v&&VIEWS[v])showView(v);if(S.rel)openRel(S.rel);else if(S.jp)openJP()};window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+  $('feedList').onclick=e=>{const li=e.target.closest('li');if(!li)return;const f=feats.find(x=>x.properties.iso===li.dataset.k);if(f)open(f)};
+}).catch(()=>{$('load').textContent='国境データを読み込めませんでした'});
+addEventListener('resize',()=>G.width(innerWidth).height(innerHeight));
+}
+</script>
+</body>
+</html>
