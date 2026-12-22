@@ -38,7 +38,9 @@ jobs:
           end=$(( $(date +%s) + 330*60 ))
           while :; do
             git pull -q --rebase || true
-            node scripts/fetch-gdacs.mjs || echo "収集に失敗（次の回で再試行）"
+            node scripts/fetch-gdacs.mjs || echo "GDACS の収集に失敗（次の回で再試行）"
+            node scripts/fetch-gdelt.mjs || echo "GDELT の収集に失敗（次の回で再試行）"
+            node scripts/fetch-reliefweb.mjs || echo "ReliefWeb の収集に失敗（次の回で再試行）"
             git add data
             if git diff --cached --quiet; then
               echo "変更なし"

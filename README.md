@@ -7,6 +7,8 @@
 - 流れと障害：ヒト・モノ・カネ・情報の流れを止めている要因を相関図で示します。
 - 日本の産業：公式統計による産業別の経済規模・働く人・取引のつながりと、関係する法律の条文・判例を見られます。
 - 災害警報：GDACS の災害警報を1時間ごとに自動で集め、地球の上に表示します。
+- 世界の報道：GDELT から英語と65言語の報道を1時間ごとに読み、食料・水・エネルギー・避難・物価・検閲・封鎖などの記事を、場所と主題ごとに束ねて青い点で表示します。言語ごとの記事数と、直近24時間の報道の推移を見られます。
+- 人道機関の報告：ReliefWeb（国連OCHA）の最新の報告と、人道機関が追っている災害を国ごとに表示します。
 
 ## ファイル
 
@@ -16,16 +18,23 @@
 | `countries.json` | 国境データ（Natural Earth 1:110m、パブリックドメイン） |
 | `jp.json` | 日本の産業データ（内閣府 国民経済計算、総務省 労働力調査・産業連関表、e-Gov法令API） |
 | `data/gdacs.json` | 自動収集した災害警報 |
-| `data/status.json` | 最後に収集を確かめた時刻と結果 |
-| `scripts/fetch-gdacs.mjs` | 収集スクリプト（Node 18以上、追加パッケージ不要） |
+| `data/status.json` | 災害警報の収集を最後に確かめた時刻と結果 |
+| `data/news.json` | 自動収集した報道の束（直近24時間） |
+| `data/reliefweb.json` | 自動収集した人道機関の報告（直近14日）と進行中の災害 |
+| `scripts/fetch-gdacs.mjs` | 災害警報の収集スクリプト（Node 18以上、追加パッケージ不要。以下同じ） |
+| `scripts/fetch-gdelt.mjs` | 報道の収集スクリプト |
+| `scripts/fetch-reliefweb.mjs` | 人道機関の報告の収集スクリプト |
 | `.github/workflows/collect.yml` | 1時間ごとに収集スクリプトを動かす設定（GitHub Actions） |
 
 ## 自動収集のしくみ
 
-GitHub Actions が毎時17分ごろ `scripts/fetch-gdacs.mjs` を実行し、
-[GDACS](https://www.gdacs.org/)（国連とEUの世界災害警報・調整システム）の公開APIから最新の災害警報を取得します。
+GitHub Actions が毎時17分ごろ、次の3つのスクリプトを実行します。
 変化があれば `data/` を更新してコミットし、GitHub Pages の画面に反映されます。
-登録・APIキー・課金は不要です。
+どれも登録・APIキー・課金は不要です。
+
+- `fetch-gdacs.mjs`：[GDACS](https://www.gdacs.org/)（国連とEUの世界災害警報・調整システム）の公開APIから最新の災害警報を取得します。
+- `fetch-gdelt.mjs`：[GDELT](https://www.gdeltproject.org/) が15分ごとに公開している GKG 2.1（英語版と、65言語を機械翻訳して分析した版）の直近1時間ぶんを読みます。GDELT のテーマ分類で主題を決め（記事の中で主題の語が3回以上出てくるもの）、いちばん多く出てくる地域を場所として、同じ主題・同じ地域の記事を一つの束にまとめます。主題は9つで、それぞれ「ヒト・モノ・カネ・情報」の流れ、または流れを止める障害に対応させています。束ごとに記事数・言語ごとの記事数・論調・1時間ごとの記事数を持ち、記事は言語と媒体が重ならないように4件まで残します。記事の本文は保存しません。仕分けは機械的なので、見当違いの記事が混じります。
+- `fetch-reliefweb.mjs`：[ReliefWeb](https://reliefweb.int/) の RSS から最新の報告と災害の一覧を読みます（API は事前の申請が要るため RSS を使っています）。
 
 GitHub の予約実行は混むと遅れたり飛ばされたりするため、1回の実行の中で「集める→次の毎時17分まで待つ」を約5時間半くり返し、終わる前に次の実行を自分で起動してつなぐ「リレー方式」にしています。3時間ごとの予約実行は、リレーが切れたときに再開するための保険です。止めたいときは、Actions の画面で実行中の回を取り消す（Cancel）と、次は起動されません。
 
@@ -33,11 +42,15 @@ GitHub の予約実行は混むと遅れたり飛ばされたりするため、1
 
 ```
 node scripts/fetch-gdacs.mjs
+node scripts/fetch-gdelt.mjs
+node scripts/fetch-reliefweb.mjs
 ```
 
 ## 出典
 
 - 災害警報：GDACS（Global Disaster Alert and Coordination System）
+- 報道：The GDELT Project
+- 人道機関の報告：ReliefWeb（UN OCHA）。報告の著作権はそれぞれの発行元にあります。
 - 国境：Natural Earth
 - 日本の産業：内閣府「国民経済計算」、総務省統計局「労働力調査」、総務省「産業連関表」、デジタル庁「e-Gov法令検索」
 
