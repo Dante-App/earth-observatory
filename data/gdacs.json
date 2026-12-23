@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T22:17:00.627Z",
+ "updatedAt": "2026-12-23T23:17:01.058Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,38 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1584094",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Vanuatu",
+   "country": "Vanuatu",
+   "iso3": "VUT",
+   "lat": -14.81,
+   "lng": 166.98,
+   "from": "2026-12-23T22:20:51",
+   "to": "2026-12-23T22:20:51",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:86.662km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584094&episodeid=1754159&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584091",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Kermadec Islands, New Zealand",
+   "country": "Kermadec Islands, New Zealand",
+   "iso3": "",
+   "lat": -30.12,
+   "lng": -178.42,
+   "from": "2026-12-23T21:58:43",
+   "to": "2026-12-23T21:58:43",
+   "current": true,
+   "severity": "Magnitude 4.8M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584091&episodeid=1754154&eventtype=EQ"
   },
   {
    "id": "EQ-1584082",
@@ -819,38 +851,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 6431 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034723&episodeid=3&eventtype=WF"
-  },
-  {
-   "id": "WF-1034648",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Sudan",
-   "country": "Central African Republic, Sudan",
-   "iso3": "CAF",
-   "lat": 8.55,
-   "lng": 23.54,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 10446 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034648&episodeid=10&eventtype=WF"
-  },
-  {
-   "id": "WF-1034656",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Nigeria",
-   "country": "Nigeria",
-   "iso3": "NGA",
-   "lat": 7.95,
-   "lng": 6.55,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 10780 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034656&episodeid=6&eventtype=WF"
   },
   {
    "id": "WF-1034533",
