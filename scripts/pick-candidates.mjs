@@ -25,5 +25,7 @@ for (let i = 0; out.length < max && byCat.some(l => l[i]); i++) for (const l of 
 console.log(`# 候補 ${out.length} 件（${news.updatedAt} の収集から）`);
 for (const g of out) {
   console.log(`\n[${g.ids.join(', ')}] ${news.cats.find(k => k.k === g.cat).ja}／${g.iso}／${g.n}件・${g.langs.size}言語${g.done ? '／済' : ''}`);
-  for (const a of g.arts.slice(0, 5)) console.log(`- (${a.lang}) ${(a.title || a.dom).slice(0, 140)} ${a.url}`);
+  // 現地の媒体の記事を先に出す
+  const here = a => a.from && a.from === g.iso;
+  for (const a of [...g.arts.filter(here), ...g.arts.filter(a => !here(a))].slice(0, 5)) console.log(`- (${a.lang}${here(a) ? '・現地' : ''}) ${(a.title || a.dom).slice(0, 140)} ${a.url}`);
 }

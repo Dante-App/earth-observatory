@@ -1,0 +1,78 @@
+# 媒体の国を手で直す一覧。「媒体 国（3文字） # 理由」。国を「-」にすると「不明」のままにし、現地メディアに数えない。
+# 国際放送・国営の対外発信（報じる先の国ではなく、運営する国にする）
+rferl.org USA # 米国の対外放送
+radiofarda.com USA # 米国の対外放送（RFE/RL）
+azatutyun.am USA # 米国の対外放送（RFE/RL）
+europalibera.md USA # 米国の対外放送（RFE/RL）
+svoboda.org USA # 米国の対外放送（RFE/RL）
+azattyqasia.org USA # 米国の対外放送（RFE/RL）
+voanews.com USA # 米国の対外放送
+alhurra.com USA # 米国の対外放送
+hispantv.com IRN # イラン国営の対外放送
+actualidad-rt.com RUS # ロシア国営の対外放送
+trtbalkan.com TUR # トルコ国営の対外放送
+sputnikportal.rs RUS # ロシア国営の対外放送
+sputnik.af RUS # ロシア国営の対外放送
+sputnik-georgia.com RUS # ロシア国営の対外放送
+sputniknews.cn RUS # ロシア国営の対外放送
+sputniknews.africa RUS # ロシア国営の対外放送
+# 国連・国際機関（どの国の媒体でもない）
+undp.org -
+unfpa.org -
+unmissions.org -
+# 国名を名乗る配信サイト。Big News Network の素材を使っていることを 2026-12-23 にページで確認した
+afghanistansun.com -
+cambodiantimes.com -
+haitisun.com -
+iranherald.com -
+iraqsun.com -
+irishsun.com -
+jamaicantimes.com -
+malaysiasun.com -
+sierraleonetimes.com -
+# 同じ作りや名前のサイトで、運営元を確かめられなかったもの
+afghanistannews.net -
+arabherald.com -
+azerbaijannews.net -
+bangladeshsun.com -
+bruneinews.net -
+calcuttanews.net -
+europesun.com -
+indonesianews.net -
+kenyastar.com -
+laosnews.net -
+middleeaststar.com -
+myanmarnews.net -
+nepalnational.com -
+nigeriasun.com -
+northkoreatimes.com -
+philippinetimes.com -
+shanghaisun.com -
+singaporestar.com -
+srilankasource.com -
+sydneysun.com -
+thailandnews.net -
+trinidadtimes.com -
+ugandaonline.net -
+zimbabwestar.com -
+# 2018年の一覧やドメインからの推定が外れていたもの
+cnet.com USA
+skynewsarabia.com ARE
+naharnet.com LBN
+cnnturk.com TUR # Wikidata では米国だが、トルコで作られるトルコ語の放送局
+dailytrust.com NGA
+guineaecuatorialpress.com GNQ
+sermitsiaq.ag GRL
+storm.mg TWN
+aawsat.com - # 報じる国からの推定で、運営国と合わない
+moonofalabama.org -
+eaworldview.com -
+globalarabnetwork.com -
+utharadesam.com -
+shqiperia.com -
+islamidavet.com -
+azamn.com -
+ncr-iran.org -
+iranpressnews.com -
+middle-east-online.com -
+shipandbunker.com -

@@ -7,6 +7,7 @@
 // 登録・APIキー・課金は不要。Node 18 以上で、追加のパッケージなしに動く。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { inflateRawSync } from 'node:zlib';
+import { openOutlets } from './outlets.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = new URL('data/', ROOT);
@@ -17,6 +18,8 @@ const FEEDS = [
 const WINDOW_H = 24;      // 残す時間
 const MAX_CLUSTERS = 120; // 書き出す束の数
 const PER_CAT = 20;       // 1つの主題から書き出す束の上限（英語圏・一つの主題に偏らないように）
+const PER_LAND = 2;       // 1つの主題で、同じ国から書き出す束の上限（州ごとに束が分かれる大きな国に偏らないように）
+const BACK = 12;          // さかのぼって確かめるファイルの数（15分×12＝3時間。翻訳つきのファイルは公開が遅れることがある）
 const MAX_ARTS = 4;       // 1つの束に残す記事の数
 const MIN_HITS = 3;       // 記事の中で主題の語が何回出てきたら、その主題の記事とみなすか
 
@@ -42,7 +45,7 @@ async function get(url, tries = 3) {
       if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
       return Buffer.from(await r.arrayBuffer());
     } catch (e) {
-      if (i >= tries) throw e;
+      if (i >= tries || /HTTP 404/.test(e.message)) throw e;
       await sleep(4000 * i);
     }
   }
@@ -116,12 +119,13 @@ function parse(text, feed) {
     const r = line.split('\t');
     if (r.length < 27) continue;
     const cat = catOf(r[8] || '');
+    const lang = feed === 'en' ? 'eng' : ((/srclc:(\w+)/.exec(r[25] || '') || [])[1] || '');
+    outlets.see(r[3], lang, isoTime(r[1]), !!cat);
     if (!cat) continue;
     const place = placeOf(r[10] || '');
     if (!place) continue;
     const m = /<PAGE_TITLE>(.*?)<\/PAGE_TITLE>/.exec(r[26] || '');
     const title = m ? unent(m[1]).trim().slice(0, 120) : '';
-    const lang = feed === 'en' ? 'eng' : ((/srclc:(\w+)/.exec(r[25] || '') || [])[1] || '');
     out.push({ cat, place, url: r[4], dom: r[3], lang, title, at: isoTime(r[1]), tone: +(r[15] || '0').split(',')[0] || 0 });
   }
   return out;
@@ -134,8 +138,10 @@ const checkedAt = new Date(now).toISOString();
 const hourKey = t => Math.floor(new Date(t).getTime() / 3600e3);
 await mkdir(DATA, { recursive: true });
 const prev = await read('news.json');
+const outlets = await openOutlets();
 const done = new Set(prev?.files || []);
 const clusters = new Map((prev?.clusters || []).map(c => [c.id, c]));
+for (const c of clusters.values()) for (const x of c.arts) x.from = outlets.iso(x.dom) || '?';
 let added = 0, rows = 0;
 const errors = [];
 
@@ -144,15 +150,19 @@ for (const f of FEEDS) {
     const list = (await get(f.last)).toString();
     const m = /\/(\d{14})\.(translation\.)?gkg\.csv\.zip/.exec(list);
     if (!m) throw new Error('最新ファイルが見つかりません');
-    // 最新とその前の3回分（＝約1時間）のうち、まだ読んでいないもの
+    // 最新と、その前の約3時間ぶんのうち、まだ読んでいないもの
     const t0 = Date.UTC(+m[1].slice(0, 4), +m[1].slice(4, 6) - 1, +m[1].slice(6, 8), +m[1].slice(8, 10), +m[1].slice(10, 12));
-    for (let i = 3; i >= 0; i--) {
+    for (let i = BACK - 1; i >= 0; i--) {
       const ts = new Date(t0 - i * 900e3).toISOString().replace(/\D/g, '').slice(0, 14);
       const id = `${f.id}:${ts}`;
       if (done.has(id)) continue;
       const url = `https://data.gdeltproject.org/gdeltv2/${ts}.${f.id === 'tr' ? 'translation.' : ''}gkg.csv.zip`;
       let text;
-      try { text = unzip1(await get(url, 2)).toString('utf8'); } catch (e) { errors.push(`${id}: ${e.message}`); continue; }
+      try { text = unzip1(await get(url, 2)).toString('utf8'); } catch (e) {
+        // まだ公開されていないだけなら次の回で読み直す。3時間たっても読めないものだけを記録する
+        if (!/HTTP 404/.test(e.message) || i === BACK - 1) errors.push(`${id}: ${e.message}`);
+        continue;
+      }
       for (const a of parse(text, f.id)) {
         rows++;
         const id2 = `${a.cat.k}|${a.place.key}`;
@@ -169,13 +179,19 @@ for (const f of FEEDS) {
         if (a.at < c.first) c.first = a.at;
         if (a.at > c.last) c.last = a.at;
         c.langs[a.lang] = (c.langs[a.lang] || 0) + 1;
+        // どの国の媒体が書いたか（わからなければ '?'）
+        const from = outlets.iso(a.dom) || '?', local = !!c.iso && from === c.iso;
+        (c.src ??= {})[from] = (c.src[from] || 0) + 1;
         const h = hourKey(a.at); c.hours[h] = (c.hours[h] || 0) + 1;
         if (!a.title) continue;
-        const art = { title: a.title, url: a.url, dom: a.dom, lang: a.lang, at: a.at };
+        const art = { title: a.title, url: a.url, dom: a.dom, lang: a.lang, at: a.at, from };
         if (c.arts.some(x => x.dom === a.dom)) continue;
         if (c.arts.length < MAX_ARTS) { c.arts.push(art); continue; }
+        // 現地の媒体の記事を、少なくとも1件は残す
+        const locals = c.arts.filter(x => x.from === c.iso);
+        if (local && !locals.length) { c.arts[c.arts.indexOf([...c.arts].sort((p, q) => p.at.localeCompare(q.at))[0])] = art; continue; }
         // いっぱいなら、同じ言語が重なっている中でいちばん古い記事と入れ替える（言語の多様さを優先）
-        const dup = c.arts.filter(x => c.arts.filter(y => y.lang === x.lang).length > 1 || x.lang === a.lang).sort((p, q) => p.at.localeCompare(q.at))[0];
+        const dup = c.arts.filter(x => local || locals.length !== 1 || x !== locals[0]).filter(x => c.arts.filter(y => y.lang === x.lang).length > 1 || x.lang === a.lang).sort((p, q) => p.at.localeCompare(q.at))[0];
         if (dup && (dup.lang !== a.lang || dup.at < a.at)) c.arts[c.arts.indexOf(dup)] = art;
       }
       done.add(id);
@@ -186,7 +202,7 @@ for (const f of FEEDS) {
 }
 
 // 24時間より古いものを落とし、記事の多い束から残す（言語が多いほど少し優先）
-const catN = {};
+const catN = {}, landN = {};
 const since = now - WINDOW_H * 3600e3, h0 = Math.floor(since / 3600e3);
 const kept = [...clusters.values()].filter(c => new Date(c.last).getTime() >= since).map(c => {
   for (const h of Object.keys(c.hours)) if (+h < h0) delete c.hours[h];
@@ -194,10 +210,11 @@ const kept = [...clusters.values()].filter(c => new Date(c.last).getTime() >= si
   return c;
 }).filter(c => c.n >= 2 || c.arts.length)
   .sort((a, b) => b.n * (1 + 0.3 * (Object.keys(b.langs).length - 1)) - a.n * (1 + 0.3 * (Object.keys(a.langs).length - 1)))
-  .filter((c, _, all) => (catN[c.cat] = (catN[c.cat] || 0) + 1) <= PER_CAT)
+  .filter(c => !c.iso || (landN[c.cat + c.iso] = (landN[c.cat + c.iso] || 0) + 1) <= PER_LAND)
+  .filter(c => (catN[c.cat] = (catN[c.cat] || 0) + 1) <= PER_CAT)
   .slice(0, MAX_CLUSTERS);
 
-const files = [...done].sort().slice(-24);
+const files = FEEDS.flatMap(f => [...done].filter(x => x.startsWith(f.id + ':')).sort().slice(-2 * BACK));
 const ok = errors.length === 0 || added > 0;
 await writeFile(new URL('news.json', DATA), JSON.stringify({
   source: 'GDELT Project（GKG 2.1：英語と65言語の機械翻訳）',
@@ -212,5 +229,10 @@ await writeFile(new URL('news.json', DATA), JSON.stringify({
   count: kept.length,
   clusters: kept
 }) + '\n');
+
+let found = 0;
+try { found = await outlets.lookup(); } catch (e) { console.error('Wikidata の照会に失敗（次の回で再試行）: ' + e.message); }
+const os = await outlets.save(checkedAt);
+console.log(`媒体: ${os.total}（新しく ${os.fresh}、国が不明 ${os.unknown}、Wikidata で判明 ${found}）`);
 console.log(`GDELT: 記事 ${added} 件を追加（候補 ${rows} 件）、束 ${kept.length} 件${errors.length ? '、エラー ' + errors.length + ' 件' : ''}`);
 if (errors.length) console.error(errors.join('\n'));

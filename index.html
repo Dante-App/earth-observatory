@@ -79,6 +79,7 @@ ol.hist b{color:var(--acc);margin-right:6px}
 #sheet p{margin:0 0 10px;color:#c5cfdf}
 #shBk{min-height:44px;margin:-10px 0 6px -10px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}#shBk:hover{background:rgba(255,255,255,.07)}
 #sheet.tapback,#sheet.tapback .arow{cursor:pointer}#sheet.tapback .arow:hover b{color:inherit}
+.cbs{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px}.tag.loc{color:#0b0f1a;background:#7bd88f}
 .cbtn{min-height:28px;padding:0 6px;margin-left:-6px;border:0;border-radius:6px;background:none;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
 #shX{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;cursor:pointer}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
@@ -614,7 +615,7 @@ function open(d){sel=d;G.polygonCapColor(cap).polygonAltitude(G.polygonAltitude(
   if(info)G.pointOfView({lat:info.lat,lng:info.lng-12,altitude:1.6},900)}
 function render(){const info=sel&&ISSUES[sel.properties.iso];
   $('t-issue').setAttribute('aria-selected',tab==='issue');$('t-hist').setAttribute('aria-selected',tab==='hist');
-  const AH=tab==='issue'?alertsFor(sel.properties.iso)+anFor(sel.properties.iso)+newsFor(sel.properties.iso):'';
+  const AH=tab==='issue'?alertsFor(sel.properties.iso)+anFor(sel.properties.iso)+newsFor(sel.properties.iso)+omFor(sel.properties.iso):'';
   if(!info){$('pBody').innerHTML=AH+'<div class="empty">この国・地域の課題はまだ整理していません。</div>';return}
   $('pBody').innerHTML=tab==='issue'?AH+
     info.issues.map(x=>`<div class="pair"><div class="p"><span class="k">課題</span><h4>${esc(x.p)}</h4><p>${esc(x.pd)}</p>${x.m?tags(x)+`<p class="out">見通し：${esc(x.o)}</p>`:''}${FLOW[x.p]?`<button class="relb" data-p="${esc(x.p)}">相関図を見る　<b>止めているもの：${esc(gateTxt(FLOW[x.p]))}</b></button>`:''}</div><div class="s"><span class="k">解決の糸口</span><h4>${esc(x.s)}</h4><p>${esc(x.sd)}</p><p class="k" style="margin-top:6px">関連論文：収集待ち</p></div></div>`).join('')
@@ -633,10 +634,11 @@ const IC={
   hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   mission:'<path d="M4 20 20 12 4 4l3 8-3 8z"/><path d="M7 12h6"/>',
   log:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  outlets:'<circle cx="12" cy="18" r="2"/><path d="M12 16V9M8.5 12a5 5 0 0 1 0-7M15.5 12a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-12M18.5 14.5a9 9 0 0 0 0-12"/>',
   analysis:'<path d="M3 7c4 0 4 3 7 3M3 17c4 0 4-3 7-3"/><path d="M10 12h11M18 9l3 3-3 3"/>',
   about:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
-const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
+const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["outlets","現地メディア","どの国の声が届き、どの国が空白か"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
 $('menu').innerHTML=MENU.map(m=>m==='-'?'<hr>':`<button data-v="${m[0]}"><svg viewBox="0 0 24 24">${IC[m[0]]}</svg><span>${m[1]}<small>${m[2]}</small></span></button>`).join('');
 const setMenu=on=>{$('menu').classList.toggle('on',on);$('menuBtn').setAttribute('aria-expanded',on)};
 $('menuBtn').onclick=()=>setMenu(!$('menu').classList.contains('on'));
@@ -690,6 +692,17 @@ const VIEWS={
     <p class="k">最終更新 ${esc(jst(NW.updatedAt))}　／　主題の仕分けは GDELT のテーマ分類による機械的なもので、見当違いの記事が混じることがあります。</p>`
     +NW.cats.map(k=>{const xs=NW.clusters.filter(c=>c.cat===k.k);return xs.length?`<h3>${esc(k.ja)}<span class="k">　流れ：${esc(k.flow)}・${xs.length}件</span></h3>`+xs.slice(0,12).map(ncRow).join(''):''}).join('')
     +`<p class="k" style="margin-top:12px">出典：GDELT Project（https://www.gdeltproject.org/）。見出し・リンク・媒体名・言語だけを保存し、記事の本文は保存していません。</p>`}],
+  outlets:['現地メディア',()=>{if(!OM)return '<p>現地メディアの一覧を読み込めていません。GitHub Pagesで開いたときに表示されます。</p>';
+    const all=feats.map(f=>f.properties).filter(p=>p.pop>=1e5&&OM.countries[p.iso]).map(p=>[p.iso,OM.countries[p.iso]]),zero=all.filter(x=>!x[1].n),few=all.filter(x=>x[1].n&&x[1].n<=3).sort((a,b)=>a[1].n-b[1].n),rest=all.filter(x=>x[1].n>3).sort((a,b)=>b[1].n-a[1].n),sum=all.reduce((t,x)=>t+x[1].n,0);
+    const b=([i,c])=>`<button class="cbtn" data-k2="${esc(i)}">${esc(nm(i))}${c.n?' '+c.n:''}</button>`;
+    return `<p>世界の報道に現れた媒体（ニュースサイト）を、国ごとに集めた一覧です。1時間ごとの収集で新しい媒体が見つかるたびに増えます。国名を押すと、その国の媒体が見られます。</p>
+    <div class="nfacts"><div>見つかった媒体<b>${OM.total.toLocaleString()}</b></div><div>媒体がある国<b>${all.length-zero.length}／${all.length}</b></div><div>国が不明<b>${OM.unknown}</b></div></div>
+    <p class="k">${esc(jst(OM.since))} から収集　／　最終更新 ${esc(jst(OM.updatedAt))}</p>
+    <h3>まだ1つも見つかっていない国（${zero.length}）</h3><p class="k">この国の出来事は、よその国の媒体を通してしか見えていません。その国に媒体がないという意味ではありません。</p><div class="cbs">${zero.map(b).join('')||'なし'}</div>
+    <h3>3つ以下の国（${few.length}）</h3><div class="cbs">${few.map(b).join('')}</div>
+    <h3>媒体の多い国</h3>${rest.slice(0,15).map(([i,c])=>`<div class="arow" data-k2="${esc(i)}"><b>${esc(nm(i))}<br><span class="k">${esc(omLangs(c))}</span></b><span class="tag">${c.n.toLocaleString()}・全体の${Math.round(c.n/sum*100)}%</span></div>`).join('')}
+    <h3>そのほかの国（${Math.max(0,rest.length-15)}）</h3><div class="cbs">${rest.slice(15).map(b).join('')}</div>
+    <p class="k" style="margin-top:12px">国の決め方：国別ドメイン、GDELT が2018年に公開した媒体と国の一覧、Wikidata、手での修正。2018年の一覧からの推定は、Wikidata と照らし合わせられた約500件で約9割が合っていました。媒体の信頼性や、政府との距離は見分けていません。出典：GDELT Project、Wikidata</p>`}],
   relief:['人道機関の報告（ReliefWeb）',()=>{if(!RW)return '<p>ReliefWeb のデータを読み込めていません。GitHub Pagesで開いたときに表示されます。</p>';
     const row=r=>`<div class="arow"><b><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><br><span class="k">${r.iso.map(i=>feats.find(x=>x.properties.iso===i)?`<button class="cbtn" data-k2="${esc(i)}">${esc(nm(i))}</button>`:esc(i)).join('・')||esc(r.countries.join('・'))}${r.src?'・'+esc(r.src):''}・${esc(jst(r.date))}</span></b></div>`;
     return `<p>ReliefWeb（国連人道問題調整事務所 OCHA が運営する人道情報サイト）から1時間ごとに集めた、国連機関・NGO・各国政府の報告と、人道機関が追っている災害です。報告は直近14日ぶんを貯めています。</p><p class="k">見出しを押すと報告のページ、国名を押すとその国のパネルが開きます。それ以外の所を押すと1つ前の画面に戻ります。</p><p class="k">最終更新 ${esc(jst(RW.updatedAt))}</p>
@@ -1023,7 +1036,7 @@ async function loadAlerts(){try{const b='?t='+Math.floor(Date.now()/6e5);const s
 loadAlerts();setInterval(loadAlerts,10*60*1000);
 
 // ---- 世界の報道（GDELT、多言語）と人道機関の報告（ReliefWeb）、1時間ごとに自動収集 ----
-let NW=null,RW=null,AN=null;const NWC='#338ced';
+let NW=null,RW=null,AN=null,OM=null;const NWC='#338ced';
 const LANGJ={eng:'英語',spa:'スペイン語',fra:'フランス語',por:'ポルトガル語',zho:'中国語',rus:'ロシア語',ara:'アラビア語',deu:'ドイツ語',ita:'イタリア語',jpn:'日本語',kor:'韓国語',tur:'トルコ語',ukr:'ウクライナ語',pol:'ポーランド語',nld:'オランダ語',ron:'ルーマニア語',ell:'ギリシャ語',srp:'セルビア語',hrv:'クロアチア語',bos:'ボスニア語',sqi:'アルバニア語',bul:'ブルガリア語',ces:'チェコ語',slk:'スロバキア語',slv:'スロベニア語',hun:'ハンガリー語',ind:'インドネシア語',msa:'マレー語',vie:'ベトナム語',tha:'タイ語',hin:'ヒンディー語',ben:'ベンガル語',urd:'ウルドゥー語',fas:'ペルシャ語',heb:'ヘブライ語',kat:'ジョージア語',hye:'アルメニア語',aze:'アゼルバイジャン語',kaz:'カザフ語',uzb:'ウズベク語',cat:'カタルーニャ語',eus:'バスク語',glg:'ガリシア語',swe:'スウェーデン語',nor:'ノルウェー語',dan:'デンマーク語',fin:'フィンランド語',isl:'アイスランド語',est:'エストニア語',lav:'ラトビア語',lit:'リトアニア語',som:'ソマリ語',swa:'スワヒリ語',amh:'アムハラ語',tam:'タミル語',tel:'テルグ語',mar:'マラーティー語',pan:'パンジャブ語',guj:'グジャラート語',mal:'マラヤーラム語',sin:'シンハラ語',mya:'ビルマ語',khm:'クメール語',lao:'ラオ語',mkd:'マケドニア語',bel:'ベラルーシ語',afr:'アフリカーンス語',tgl:'タガログ語',nep:'ネパール語',pus:'パシュトー語'};
 const langJ=c=>LANGJ[c]||c;
 const catJa=k=>(NW&&NW.cats.find(c=>c.k===k)||{}).ja||k,catFlow=k=>(NW&&NW.cats.find(c=>c.k===k)||{}).flow||'';
@@ -1034,9 +1047,17 @@ function flyNC(id){const c=NW&&NW.clusters.find(x=>x.id===id);if(!c)return;G.con
 function hoursBar(c){const h1=Math.floor(Date.now()/3600e3),xs=Array.from({length:24},(_,i)=>c.hours[h1-23+i]||0),mx=Math.max(1,...xs),W=240,H=40,bw=W/24;
   return `<svg class="nbar" viewBox="0 0 ${W} ${H+14}" width="${W}" height="${H+14}" role="img" aria-label="直近24時間の記事数の推移（最大 ${mx}件／時）">${xs.map((v,i)=>v?`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-Math.max(2,v/mx*H)).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(2,v/mx*H).toFixed(1)}" rx="1.5" fill="${NWC}"><title>${new Date((h1-23+i)*3600e3).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})}台：${v}件</title></rect>`:'').join('')}<line x1="0" x2="${W}" y1="${H+.5}" y2="${H+.5}" stroke="rgba(140,180,255,.3)"/><text x="0" y="${H+12}" font-size="10" fill="#8a97ad">24時間前</text><text x="${W}" y="${H+12}" font-size="10" fill="#8a97ad" text-anchor="end">いま</text></svg>`}
 const langsTxt=c=>Object.entries(c.langs).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`${langJ(l)} ${n}`).join('・');
-const artHtml=a=>`<div class="nart"><span class="tag">${esc(langJ(a.lang))}</span> <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title||a.dom)}</a><br><span class="k">${esc(a.dom)}・${esc(jst(a.at))}</span></div>`;
+const omLangs=c=>Object.entries(c.langs).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([l,n])=>`${langJ(l)} ${n}`).join('・');
+const landJ=i=>OM?.countries[i]?.ja||(feats.find(x=>x.properties.iso===i)?nm(i):i);
+const artHtml=(a,iso)=>`<div class="nart"><span class="tag">${esc(langJ(a.lang))}</span>${iso&&a.from===iso?' <span class="tag loc">現地</span>':''} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title||a.dom)}</a><br><span class="k">${esc(a.dom)}${a.from&&a.from!=='?'&&a.from!==iso?'（'+esc(landJ(a.from))+'の媒体）':''}・${esc(jst(a.at))}</span></div>`;
 const rwHtml=r=>`<div class="nart"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><br><span class="k">${esc(r.src||'')}${r.src?'・':''}${esc(jst(r.date))}</span></div>`;
 const ncRow=c=>`<div class="arow" data-nc="${esc(c.id)}"><b>${esc(ncPlace(c))}<br><span class="k">記事 ${c.n}件・${Object.keys(c.langs).length}言語・最新 ${esc(jst(c.last))}</span></b><span class="tag">${esc(catFlow(c.cat))}</span></div>`;
+// どの国の媒体が書いたか。現地の媒体が書いていなければ、そのことも示す
+function srcTxt(c){const e=Object.entries(c.src||{}).filter(x=>x[0]!=='?').sort((a,b)=>b[1]-a[1]),t=e.reduce((s,x)=>s+x[1],0);if(!t)return '';const l=c.iso?c.src[c.iso]||0:0;
+  return `<h3>どの国の媒体が書いたか</h3><p style="font-size:13px">${c.iso?`<b>現地の媒体 ${l}件</b>（媒体の国がわかった ${t}件中）${l||t<c.n*.8||c.arts.some(a=>a.from===c.iso)?'':'　…　よその国の媒体だけが伝えています'}<br>`:''}${e.slice(0,8).map(([i,n])=>`${esc(landJ(i))} ${n}`).join('・')}${e.length>8?` ほか${e.length-8}か国`:''}</p>`}
+// 国のパネルに出す、その国の媒体
+function omFor(iso){const c=iso&&OM&&OM.countries[iso];if(!c)return '';
+  return `<p class="k" style="margin:10px 0 6px">現地メディア（${c.n}媒体${c.n?'・'+esc(omLangs(c)):''}）</p>`+(c.n?c.top.map(([d,ls,,,h])=>`<div class="nart"><a href="https://${esc(d)}/" target="_blank" rel="noopener">${esc(d)}</a> <span class="k">${esc(ls.map(langJ).join('・'))}${h==='g'?'・国は推定':''}</span></div>`).join(''):'<p style="font-size:13px">まだ見つかっていません。この国の出来事は、よその国の媒体を通して見ています。</p>')+'<div style="height:10px"></div>'}
 function ncView(id){const c=NW&&NW.clusters.find(x=>x.id===id);if(!c)return ['世界の報道','<p>この束は、最新の収集で24時間の枠から外れました。</p>'];
   const rel=RW?RW.reports.filter(r=>c.iso&&r.iso.includes(c.iso)).slice(0,4):[];
   return [`${catJa(c.cat)}：${ncPlace(c)}`,`<p class="k">流れ：${esc(catFlow(c.cat))}　／　GDELT が機械的に仕分けた報道の束です。見当違いの記事が混じることがあります。</p>
@@ -1044,7 +1065,7 @@ function ncView(id){const c=NW&&NW.clusters.find(x=>x.id===id);if(!c)return ['�
     <div class="nfacts"><div>記事<b>${c.n}件</b></div><div>言語<b>${Object.keys(c.langs).length}</b></div><div>論調<b>${toneJ(c.tone)}</b></div></div>
     <h3>報道の推移（直近24時間）</h3>${hoursBar(c)}<p class="k">最初の記事 ${esc(jst(c.first))}　／　最新 ${esc(jst(c.last))}</p>
     <h3>言語ごとの記事数</h3><p style="font-size:13px">${esc(langsTxt(c))}</p>
-    <h3>記事（言語と媒体が重ならないように選んだもの）</h3>${c.arts.map(artHtml).join('')||'<p class="k">見出しのある記事がありません。</p>'}
+    ${srcTxt(c)}<h3>記事（現地の媒体を含め、言語と媒体が重ならないように選んだもの）</h3>${c.arts.map(a=>artHtml(a,c.iso)).join('')||'<p class="k">見出しのある記事がありません。</p>'}
     ${rel.length?`<h3>同じ国についての人道機関の報告（ReliefWeb）</h3>${rel.map(rwHtml).join('')}`:''}
     <p class="k" style="margin-top:12px">見出しは元の言語のまま表示しています。記事の本文は保存していません。出典：GDELT Project（https://www.gdeltproject.org/）</p>
     <button class="btn" data-fly="${esc(c.id)}">地球の上でこの場所へ移動する</button>`]}
@@ -1074,7 +1095,8 @@ async function loadNews(){const b='?t='+Math.floor(Date.now()/6e5);
   try{NW=await (await fetch('data/news.json'+b)).json()}catch(e){}
   try{RW=await (await fetch('data/reliefweb.json'+b)).json()}catch(e){}
   try{const q=await fetch('data/analysis.json'+b);if(q.ok)AN=await q.json()}catch(e){}
-  $('sNews').textContent=NW?NW.clusters.length+'件':'—';drawAlerts();if(view&&(view==='news'||view==='relief'||view==='log'||view==='analysis'||view.startsWith('nc:')||view.startsWith('an:')))showView(view);if(sel)render()}
+  try{const q=await fetch('data/outlet-map.json'+b);if(q.ok)OM=await q.json()}catch(e){}
+  $('sNews').textContent=NW?NW.clusters.length+'件':'—';drawAlerts();if(view&&(view==='news'||view==='relief'||view==='log'||view==='analysis'||view==='outlets'||view.startsWith('nc:')||view.startsWith('an:')))showView(view);if(sel)render()}
 loadNews();setInterval(loadNews,10*60*1000);
 const tick=()=>{const d=new Date(),mm=d.getMinutes(),m=(76-mm)%60,s=59-d.getSeconds();const t=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('sNext').textContent=t;const l=$('lNext');if(l)l.textContent=t};
 tick();setInterval(tick,1000);
