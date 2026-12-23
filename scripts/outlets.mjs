@@ -1,12 +1,13 @@
-// 媒体（ニュースサイト）がどの国のものかを調べ、国ごとの現地メディアの一覧を育てる。fetch-gdelt.mjs から使う。
+// 媒体（ニュースサイト）がどの国のものかを調べ、国ごとの現地メディアの一覧を育てる。fetch-gdelt.mjs と fetch-local.mjs から使う。
 // 国の決め方（上から順に。どれでも決まらなければ「不明」のままにし、記事の内容から推測しない）
-//   h：手で直したもの（scripts/outlet-fix.txt）
+//   h：手で直したもの（scripts/outlet-fix.txt）と、RSS を直接読んでいる現地の媒体（scripts/local-feeds.txt。国外から発信しているものは除く）
 //   t：国別ドメイン（.gh や .com.co など。.tv や .io のように世界中で使われるものは除く）
 //   g：GDELT が 2018年に公開した「媒体と国」の一覧（よく報じる国から推定したもの。scripts/outlet-seed.txt）
 //   w：Wikidata に登録された公式サイトと国（CC0）。g の推定も Wikidata で少しずつ確かめ、見つかればこちらを使う
 // data/outlets.json    … 全部の媒体。1行に1媒体：[国, 決め方, 言語, 初めて見た日, 最後に見た日, 見た日数, 主題の記事を最後に見た日, 主題の記事を見た日数]
 // data/outlet-map.json … 画面用の、国ごとのまとめ
 import { readFile, writeFile } from 'node:fs/promises';
+import { FEEDS } from './local-feeds.mjs';
 
 const ROOT = new URL('../', import.meta.url), DATA = new URL('data/', ROOT);
 const TOP = 8;            // 画面用のまとめに、国ごとに載せる媒体の数
@@ -24,6 +25,7 @@ for (const line of (await readFile(new URL('scripts/outlet-seed.txt', ROOT), 'ut
   for (const d of ds) SEED.set(d, iso);
 }
 const FIX = new Map((await readFile(new URL('scripts/outlet-fix.txt', ROOT), 'utf8')).split('\n').map(l => l.split('#')[0].trim().split(/\s+/)).filter(x => x[1]).map(([d, c]) => [d, c === '-' ? '' : c]));
+for (const f of FEEDS) if (f.kind !== 'x' && !FIX.has(f.dom)) FIX.set(f.dom, f.iso);
 // 国の意味ではほとんど使われないドメインの国は、2018年の一覧にあっても信じない（例：北欧の .nu）
 const ODD = { nu: 'NIU', ag: 'ATG', io: 'IOT', cc: 'CCK', ai: 'AIA', tv: 'TUV', fm: 'FSM', ws: 'WSM', tk: 'TKL' };
 const parents = d => { const p = d.split('.'); return p.slice(0, -1).map((_, i) => p.slice(i).join('.')); };

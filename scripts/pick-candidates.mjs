@@ -18,6 +18,11 @@ for (const c of news.clusters) {
   Object.keys(c.langs).forEach(l => g.langs.add(l));
   groups.set(key, g);
 }
+// 報道の一覧に現れにくい国の、現地メディアの記事（data/local.json）。主題のわかる記事を先に、1つの国につき4件まで
+const local = await read('local.json');
+const lands = Object.entries(local?.countries || {}).map(([iso, xs]) => ({ iso, id: 'local|' + iso, arts: [...xs].sort((a, b) => !!b.cat - !!a.cat).slice(0, 4), n: xs.length }))
+  .filter(l => l.arts.length).sort((a, b) => b.arts.filter(x => x.cat).length - a.arts.filter(x => x.cat).length);
+const kind = Object.fromEntries((local?.feeds || []).map(f => [f.dom, { s: '・国営', x: '・国外発信の可能性' }[f.kind] || '']));
 const byCat = news.cats.map(k => [...groups.values()].filter(g => g.cat === k.k)
   .sort((a, b) => b.n * (1 + .3 * (b.langs.size - 1)) - a.n * (1 + .3 * (a.langs.size - 1))));
 const out = [];
@@ -28,4 +33,9 @@ for (const g of out) {
   // 現地の媒体の記事を先に出す
   const here = a => a.from && a.from === g.iso;
   for (const a of [...g.arts.filter(here), ...g.arts.filter(a => !here(a))].slice(0, 5)) console.log(`- (${a.lang}${here(a) ? '・現地' : ''}) ${(a.title || a.dom).slice(0, 140)} ${a.url}`);
+}
+if (lands.length) console.log(`\n# 報道の一覧に現れにくい国の、現地メディアの記事（${local.checkedAt} に RSS から。よその国の出来事も混じる）`);
+for (const l of lands) {
+  console.log(`\n[${l.id}] ${l.iso}${done.has(l.id) ? '／済' : ''}`);
+  for (const a of l.arts) console.log(`- (${a.lang}${kind[a.dom] || ''}${a.cat ? '・' + (news.cats.find(k => k.k === a.cat)?.ja || a.cat) : ''}) ${a.title.slice(0, 140)} ${a.url}`);
 }
