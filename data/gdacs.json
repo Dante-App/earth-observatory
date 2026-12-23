@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T00:17:00.754Z",
+ "updatedAt": "2026-12-23T05:17:00.370Z",
  "count": 100,
  "events": [
   {
@@ -53,20 +53,20 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=24&eventtype=DR"
   },
   {
-   "id": "DR-1023877",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
-   "country": "Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
-   "iso3": "ABW",
-   "lat": 8.66,
-   "lng": -69.77,
-   "from": "2022-09-21T00:00:00",
-   "to": "2026-12-22T08:37:55",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 1596016 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=18&eventtype=DR"
+   "id": "EQ-1583919",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Argentina",
+   "country": "Argentina",
+   "iso3": "ARG",
+   "lat": -22.37,
+   "lng": -66.17,
+   "from": "2026-12-23T00:05:05",
+   "to": "2026-12-23T00:05:05",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:266.679km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1583919&episodeid=1753998&eventtype=EQ"
   },
   {
    "id": "EQ-1583902",
@@ -661,6 +661,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034707&episodeid=2&eventtype=WF"
   },
   {
+   "id": "WF-1034648",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Central African Republic, Sudan",
+   "country": "Central African Republic, Sudan",
+   "iso3": "CAF",
+   "lat": 8.55,
+   "lng": 23.54,
+   "from": "2026-12-14T00:00:00",
+   "to": "2026-12-22T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 8027 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034648&episodeid=7&eventtype=WF"
+  },
+  {
    "id": "WF-1034533",
    "type": "WF",
    "typeJa": "森林火災",
@@ -851,6 +867,22 @@
    "current": true,
    "severity": "Green impact for forestfire in 5600 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034714&episodeid=2&eventtype=WF"
+  },
+  {
+   "id": "WF-1034720",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in South Sudan",
+   "country": "South Sudan",
+   "iso3": "SSD",
+   "lat": 5.24,
+   "lng": 29.83,
+   "from": "2026-12-13T00:00:00",
+   "to": "2026-12-22T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 12011 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034720&episodeid=1&eventtype=WF"
   },
   {
    "id": "WF-1034466",
@@ -1539,38 +1571,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 676505 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=6&eventtype=DR"
-  },
-  {
-   "id": "DR-1018344",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Angola, Democratic Republic of Congo, Republic of Congo, Cameroon, Gabon, Equatorial Guinea",
-   "country": "Angola, Democratic Republic of Congo, Republic of Congo, Cameroon, Gabon, Equatorial Guinea",
-   "iso3": "AGO",
-   "lat": -0.31,
-   "lng": 10.9,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-22T08:37:47",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 70768 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=32&eventtype=DR"
-  },
-  {
-   "id": "DR-1018332",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "country": "Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "iso3": "AUT",
-   "lat": 47.27,
-   "lng": 6.52,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-22T08:37:34",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 91433 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=31&eventtype=DR"
   },
   {
    "id": "DR-1018431",
