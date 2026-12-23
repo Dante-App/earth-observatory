@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T13:17:00.988Z",
+ "updatedAt": "2026-12-23T14:17:00.861Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1583999",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in North Of Svalbard",
+   "country": "North Of Svalbard",
+   "iso3": "",
+   "lat": 86.01,
+   "lng": 29.36,
+   "from": "2026-12-23T13:06:54",
+   "to": "2026-12-23T13:06:54",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1583999&episodeid=1754055&eventtype=EQ"
+  },
   {
    "id": "EQ-1583994",
    "type": "EQ",
@@ -1011,22 +1027,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 10840 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034678&episodeid=5&eventtype=WF"
-  },
-  {
-   "id": "WF-1034701",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 8.76,
-   "lng": 21.93,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-22T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5181 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034701&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034648",
