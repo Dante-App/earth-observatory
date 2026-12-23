@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T21:17:01.170Z",
+ "updatedAt": "2026-12-23T22:17:00.627Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,22 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1584082",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in United States",
+   "country": "United States",
+   "iso3": "USA",
+   "lat": 51.02,
+   "lng": -176.39,
+   "from": "2026-12-23T20:58:29",
+   "to": "2026-12-23T20:58:29",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:14.4km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584082&episodeid=1754143&eventtype=EQ"
   },
   {
    "id": "EQ-1584066",
@@ -835,22 +851,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 10780 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034656&episodeid=6&eventtype=WF"
-  },
-  {
-   "id": "WF-1034671",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 5.77,
-   "lng": 28.37,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 45929 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034671&episodeid=9&eventtype=WF"
   },
   {
    "id": "WF-1034533",
