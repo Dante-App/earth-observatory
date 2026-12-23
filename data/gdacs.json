@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T12:17:01.025Z",
+ "updatedAt": "2026-12-23T13:17:00.988Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1583994",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Russia",
+   "country": "Russia",
+   "iso3": "RUS",
+   "lat": 59.54,
+   "lng": 143.69,
+   "from": "2026-12-23T12:02:52",
+   "to": "2026-12-23T12:02:52",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1583994&episodeid=1754049&eventtype=EQ"
+  },
   {
    "id": "EQ-1583975",
    "type": "EQ",
@@ -1011,22 +1027,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5181 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034701&episodeid=3&eventtype=WF"
-  },
-  {
-   "id": "WF-1034710",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 6.4,
-   "lng": 23.7,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-22T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 6671 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034710&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034648",
