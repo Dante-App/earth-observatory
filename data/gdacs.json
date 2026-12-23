@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T10:17:00.710Z",
+ "updatedAt": "2026-12-23T11:17:00.444Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1583975",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Chile",
+   "country": "Chile",
+   "iso3": "CHL",
+   "lat": -20.3,
+   "lng": -68.71,
+   "from": "2026-12-23T09:11:12",
+   "to": "2026-12-23T09:11:12",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:122.837km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1583975&episodeid=1754036&eventtype=EQ"
+  },
   {
    "id": "EQ-1583958",
    "type": "EQ",
@@ -1093,22 +1109,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034656&episodeid=5&eventtype=WF"
   },
   {
-   "id": "WF-1034683",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 5.16,
-   "lng": 29.09,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-22T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5806 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034683&episodeid=3&eventtype=WF"
-  },
-  {
    "id": "WF-1034563",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1596,13 +1596,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -7.3,
-   "lng": 110,
+   "lat": -0.58,
+   "lng": 100.61,
    "from": "2026-10-24T01:00:00",
    "to": "2026-12-22T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=142&eventtype=FL"
   }
  ]
 }
