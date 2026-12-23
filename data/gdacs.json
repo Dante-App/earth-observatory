@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-23T09:17:00.300Z",
+ "updatedAt": "2026-12-23T10:17:00.710Z",
  "count": 100,
  "events": [
   {
@@ -476,8 +476,8 @@
    "name": "Flood in Italy",
    "country": "Italy",
    "iso3": "ITA",
-   "lat": 44.11,
-   "lng": 9.96,
+   "lat": 44.4,
+   "lng": 11.25,
    "from": "2026-12-17T01:00:00",
    "to": "2026-12-22T01:00:00",
    "current": true,
@@ -1109,22 +1109,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034683&episodeid=3&eventtype=WF"
   },
   {
-   "id": "WF-1034712",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Senegal",
-   "country": "Senegal",
-   "iso3": "SEN",
-   "lat": 13.13,
-   "lng": -12.53,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-22T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5325 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034712&episodeid=2&eventtype=WF"
-  },
-  {
    "id": "WF-1034563",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1203,22 +1187,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 12196 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034720&episodeid=2&eventtype=WF"
-  },
-  {
-   "id": "WF-1034533",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 7.85,
-   "lng": 24.27,
-   "from": "2026-12-13T00:00:00",
-   "to": "2026-12-22T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 14410 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034533&episodeid=17&eventtype=WF"
   },
   {
    "id": "WF-1034466",
@@ -1347,6 +1315,38 @@
    "current": true,
    "severity": "Green impact for forestfire in 20836 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034604&episodeid=15&eventtype=WF"
+  },
+  {
+   "id": "WF-1034567",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Central African Republic",
+   "country": "Central African Republic",
+   "iso3": "CAF",
+   "lat": 9.27,
+   "lng": 21.35,
+   "from": "2026-12-11T00:00:00",
+   "to": "2026-12-22T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 11204 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034567&episodeid=13&eventtype=WF"
+  },
+  {
+   "id": "WF-1034661",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Nigeria",
+   "country": "Nigeria",
+   "iso3": "NGA",
+   "lat": 8.16,
+   "lng": 6.37,
+   "from": "2026-12-11T00:00:00",
+   "to": "2026-12-22T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 12277 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034661&episodeid=6&eventtype=WF"
   },
   {
    "id": "WF-1034491",
@@ -1596,13 +1596,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -0.58,
-   "lng": 100.61,
+   "lat": -7.3,
+   "lng": 110,
    "from": "2026-10-24T01:00:00",
    "to": "2026-12-22T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=156&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
   }
  ]
 }
