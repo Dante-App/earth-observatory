@@ -11,6 +11,7 @@ const DATA = new URL('../data/', import.meta.url);
 const KEEP_DAYS = 7;      // 残す日数
 const PER_LAND = 24;      // 国ごとに残す記事の数
 const PER_DOM = 10;       // そのうち1つの媒体から残す数（投稿の多い媒体に偏らないように）
+const FLOOR = 2;          // どの媒体からも、まずここまでは残す（投稿の少ない媒体が押し出されないように）
 const PARALLEL = 12;      // 同時に読むサイトの数（1つのサイトには1回に1度だけ）
 const SPAM = /\b(casinos?|1win|1xbet|mostbet|melbet|sportsbook|slot games?|bonus senza deposito|sin dep[oó]sito|free spins)\b/i;
 
@@ -68,6 +69,7 @@ function parse(xml, f, now) {
     let u; try { u = new URL(link, f.url); } catch { continue; }
     // よそのサイトへのリンクや、賭け事の広告（乗っ取りのしるし）は載せない
     if (!/^https?:$/.test(u.protocol) || !(u.hostname === f.dom || u.hostname.endsWith('.' + f.dom)) || !title || SPAM.test(title)) continue;
+    if (f.skip && [...it.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].some(m => text(m[1].replace(/<!\[CDATA\[|\]\]>/g, "")) === f.skip)) continue;   // 世界の話題の欄は除く
     const t = Date.parse(raw(it, 'pubDate') || raw(it, 'published') || raw(it, 'dc:date') || raw(it, 'updated'));
     if (!t) continue;   // 日時のない記事は、新しいかどうかわからないので載せない
     if (t > now + 864e5) continue;
@@ -117,10 +119,11 @@ await Promise.all(Array.from({ length: PARALLEL }, async () => {
 
 const countries = {};
 for (const iso of [...new Set(FEEDS.map(f => f.iso))].sort()) {
-  const per = {}, titles = new Set();
+  const per = {}, titles = new Set(), first = new Set();
   countries[iso] = [...(arts.get(iso)?.values() || [])].filter(a => a.at >= since)
     .sort((a, b) => !!b.cat - !!a.cat || (a.at < b.at ? 1 : a.at > b.at ? -1 : a.url < b.url ? -1 : 1))   // 主題のわかる記事を先に残す
-    .filter(a => { const k = a.dom + a.title; if (titles.has(k)) return false; titles.add(k); return (per[a.dom] = (per[a.dom] || 0) + 1) <= PER_DOM; })
+    .filter(a => { const k = a.dom + a.title; if (titles.has(k)) return false; titles.add(k); per[a.dom] = (per[a.dom] || 0) + 1; if (per[a.dom] <= FLOOR) first.add(a.url); return per[a.dom] <= PER_DOM; })
+    .sort((a, b) => first.has(b.url) - first.has(a.url))   // 並びは保ったまま、媒体ごとの FLOOR 件を前に出す
     .slice(0, PER_LAND).sort((a, b) => a.at < b.at ? 1 : -1);
 }
 const had = new Set(Object.values(prev?.countries || {}).flat().map(a => a.url));

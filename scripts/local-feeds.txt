@@ -1,5 +1,6 @@
 # 報道の一覧（GDELT）に現地の媒体が現れにくい国の、現地メディアの RSS。fetch-local.mjs が1時間ごとに読む。
 # 書き方：国（3文字） 媒体 言語 種類 RSSのURL。種類は「-」印なし、「s」国営・国が持つ媒体、「x」国外から発信している（またはその可能性がある）媒体。
+# URL の後ろに語を書くと、その分類（category）の記事を除く（世界の話題の欄など）。
 # x の媒体は「現地メディア」には数えない。印は確かめられたものだけに付けており、「-」は独立の証明ではない。
 # 足す前に確かめること：RSS が読めるか、最近も更新されているか、乗っ取られていないか、robots.txt が断っていないか。断っているサイトの制限は避けて通らない。
 # 北朝鮮は、読める RSS が見つかっていない。
@@ -39,6 +40,9 @@ GMB gambiana.com eng - https://gambiana.com/feed/
 GNB odemocratagb.com por - https://www.odemocratagb.com/?feed=rss2
 GNB radiobantaba.com por - https://radiobantaba.com/feed/
 GNB capitalnews.gw por - https://www.capitalnews.gw/feed.xml
+GNB ang.gw por s https://ang.gw/feed/ Internacional
+GNB jornalnopintcha.gw por s https://jornalnopintcha.gw/feed/
+GNB e-global.pt por x https://e-global.pt/categoria/noticias/lusofonia/guine-bissau/feed/
 GUY guyanatimesgy.com eng - https://guyanatimesgy.com/feed/
 GUY inewsguyana.com eng - https://inewsguyana.com/feed/
 GUY demerarawaves.com eng - https://demerarawaves.com/feed/
