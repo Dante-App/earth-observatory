@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T21:17:00.708Z",
+ "updatedAt": "2026-12-24T23:17:00.427Z",
  "count": 100,
  "events": [
   {
@@ -403,6 +403,22 @@
    "current": true,
    "severity": "Magnitude 4.5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1583994&episodeid=1754049&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584169",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Of Kermadec Islands",
+   "country": "South Of Kermadec Islands",
+   "iso3": "",
+   "lat": -32.36,
+   "lng": -178.61,
+   "from": "2026-12-23T11:58:46",
+   "to": "2026-12-23T11:58:46",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:45.195km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584169&episodeid=1754312&eventtype=EQ"
   },
   {
    "id": "EQ-1583975",
@@ -979,22 +995,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 6234 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034727&episodeid=3&eventtype=WF"
-  },
-  {
-   "id": "WF-1034644",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 5.72,
-   "lng": 28.64,
-   "from": "2026-12-17T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 18214 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034644&episodeid=11&eventtype=WF"
   },
   {
    "id": "FL-1104326",
