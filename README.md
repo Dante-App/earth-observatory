@@ -28,6 +28,9 @@
 | `data/outlet-map.json` | 国ごとのまとめ（画面用） |
 | `data/local.json` | 現地メディアの RSS から集めた見出し（直近7日、国ごと）と、媒体ごとの読めたかどうか |
 | `data/analysis.json` | 滞りの分析（AI が書いたもの。判定と、くわしく調べた件） |
+| `data/solutions.json` | 解決の実例（課題・手段・結果・論文・関わった企業や機関） |
+| `docs/solutions-guide.md` | 解決の実例を足すときの決まり |
+| `scripts/check-solutions.mjs` | 解決の実例の形と、論文の実在・撤回の有無を確かめる |
 | `data/history/日付.json` | 日ごとの記録（AI が書いた国ごとの要約と、スクリプトが数えた数）。変化や見通しをあとで確かめるために残す |
 | `docs/context-guide.md` | 日ごとの記録の手順と、守ること、データの形 |
 | `scripts/context.mjs` | 日ごとの記録の材料を並べ、形を確かめて保存する |
