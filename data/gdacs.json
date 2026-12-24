@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T12:17:00.873Z",
+ "updatedAt": "2026-12-24T13:17:00.868Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584172",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Of Fiji Islands",
+   "country": "South Of Fiji Islands",
+   "iso3": "",
+   "lat": -25.86,
+   "lng": 179.28,
+   "from": "2026-12-24T12:47:37",
+   "to": "2026-12-24T12:47:37",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:530.803km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584172&episodeid=1754246&eventtype=EQ"
+  },
   {
    "id": "EQ-1584152",
    "type": "EQ",
@@ -1539,22 +1555,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 22477 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034491&episodeid=22&eventtype=WF"
-  },
-  {
-   "id": "WF-1034493",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 5.91,
-   "lng": 28.64,
-   "from": "2026-12-10T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8198 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034493&episodeid=16&eventtype=WF"
   },
   {
    "id": "WF-1034442",
