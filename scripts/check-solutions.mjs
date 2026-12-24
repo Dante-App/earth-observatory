@@ -5,6 +5,7 @@ const j = JSON.parse(await readFile(new URL('../data/solutions.json', import.met
 const FLOWS = ['ヒト', 'モノ', 'カネ', '情報'], NEEDS = ['物質の過剰', '物質の不足', '情報の過剰', '情報の不足'], WALLS = ['構造・資源の壁', '心と文脈の壁', '利害の壁'];
 const CAUSES = ['構造：制度', '構造：文化', '構造：地理', '資源：食糧', '資源：水', '資源：エネルギー', '資源：資本', '資源：人的資本'];
 const KINDS = ['技術・道具', '制度・ルール', '運営・組織', '資金', '教える・伝える', '市場・企業'], EV = ['強い', '中くらい', '意見が分かれる', '効果は小さい'];
+const DESIGN = ['研究のまとめ', '比較実験', '自然実験', '観測と計算', '前後の比較', '一つの例の調査', '現地の観察', '批判・再検討', '学位論文・報告'], STAKE = ['申告では問題なし', '当事者が関わる', '企業の所属あり', '確かめられていない'];
 const str = (v, w) => { if (typeof v !== 'string' || !v.trim()) err.push(w + ' が空'); }, one = (v, l, w) => { if (!l.includes(v)) err.push(`${w}: ${l.join('・')} のどれか（${v}）`); };
 const url = (v, w) => { if (!/^https:\/\/\S+$/.test(v || '')) err.push(w + ' が URL ではない'); };
 const ids = new Set();
@@ -17,7 +18,10 @@ for (const x of j.items) {
   x.means.forEach(m => { one(m.kind, KINDS, x.id + '.means'); str(m.name, x.id + '.means.name'); str(m.how, x.id + '.means.how'); });
   x.results.forEach(r => { str(r.text, x.id + '.results'); url(r.url, x.id + '.results'); });
   x.players.forEach(p => { str(p.name, x.id + '.players'); str(p.role, x.id + '.players'); url(p.url, x.id + '.players'); });
-  x.papers.forEach(p => { if (!/^10\.\S+$/.test(p.doi)) err.push(x.id + ': DOI がおかしい ' + p.doi); str(p.title, x.id + '.papers.title'); str(p.finding, x.id + '.papers.finding'); });
+  x.papers.forEach(p => { if (!/^10\.\S+$/.test(p.doi)) err.push(x.id + ': DOI がおかしい ' + p.doi); str(p.title, x.id + '.papers.title'); str(p.finding, x.id + '.papers.finding');
+    const k = p.quality || {}, w = x.id + '.papers.quality'; one(k.design, DESIGN, w + '.design'); one(k.stake, STAKE, w + '.stake'); str(k.funding, w + '.funding'); str(k.note, w + '.note'); if (k.url) url(k.url, w + '.url');
+    if (k.stake === '申告では問題なし' && !k.url) err.push(w + ': 申告を読んだページの URL が要る'); });
+  if (x.evidence === '強い' && x.papers.every(p => p.quality?.stake === '当事者が関わる')) err.push(x.id + ': 当事者が関わる論文だけでは「強い」にしない');
 }
 const papers = j.items.flatMap(x => x.papers.map(p => ({ ...p, id: x.id })));
 if (!process.argv.includes('--offline')) {

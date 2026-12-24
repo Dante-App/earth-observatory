@@ -29,6 +29,8 @@
 | `data/local.json` | 現地メディアの RSS から集めた見出し（直近7日、国ごと）と、媒体ごとの読めたかどうか |
 | `data/analysis.json` | 滞りの分析（AI が書いたもの。判定と、くわしく調べた件） |
 | `data/solutions.json` | 解決の実例（課題・手段・結果・論文・関わった企業や機関） |
+| `data/paper-metrics.json` | 論文の引用・雑誌・撤回・著者の所属・資金の記録（OpenAlex から） |
+| `scripts/paper-metrics.mjs` | 上の記録を集め直す |
 | `docs/solutions-guide.md` | 解決の実例を足すときの決まり |
 | `scripts/check-solutions.mjs` | 解決の実例の形と、論文の実在・撤回の有無を確かめる |
 | `data/history/日付.json` | 日ごとの記録（AI が書いた国ごとの要約と、スクリプトが数えた数）。変化や見通しをあとで確かめるために残す |

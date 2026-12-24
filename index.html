@@ -668,7 +668,7 @@ const VIEWS={
     +`<p class="k" style="margin-top:12px">試作版の見通しは手書きです。本番では統計の推移と予測研究をもとに、根拠を添えて出します。</p>`],
   issues:['課題一覧',()=>`<p>いま登録されている課題は ${allIssues().length} 件です。押すとその国へ移動します。</p>`+allIssues().map(x=>`<div class="row" data-k="${x.k}"><b>${esc(x.p)}</b><span>${esc(nm(x.k))}</span></div>`).join('')],
   sols:['解決策ライブラリ',()=>`<p>課題と組み合わせて提案している技術・道具・仕組みです。</p>`+allIssues().map(x=>`<div class="row" data-k="${x.k}"><b>${esc(x.s)}</b><span>${esc(x.p)}</span></div>`).join('')],
-  papers:['論文・技術',()=>`${SO?`<p>「解決の実例」に結びつけた論文です。題を押すと論文、実例の名前を押すと、その課題の解き方が開きます。</p><p class="k">論文が実在するかと、撤回されていないかを、OpenAlex（無料の論文の索引）で確かめています。要点はAIが要旨などから書いたもので、本文は読んでいません。</p>`+SO.items.flatMap(x=>x.papers.map(p=>`<div class="nart"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="k">　${p.year}年</span><br>${esc(p.finding)}<div class="cbs"><button class="cbtn" data-so="${esc(x.id)}">${esc(x.title)}</button></div></div>`)).join(''):''}
+  papers:['論文・技術',()=>`${SO?`<p>「解決の実例」に結びつけた論文です。題を押すと論文、実例の名前を押すと、その課題の解き方が開きます。</p><p class="k">論文が実在するかと、撤回されていないかを、OpenAlex（無料の論文の索引）で確かめています。要点はAIが要旨などから書いたもので、本文は一部しか読んでいません。</p>${paperGuide()}<h3>論文（${SO.items.reduce((n,x)=>n+x.papers.length,0)}本）</h3>`+SO.items.flatMap(x=>x.papers.map(p=>`<div class="nart">${paperHtml(p)}<div class="cbs"><button class="cbtn" data-so="${esc(x.id)}">${esc(x.title)}</button></div></div>`)).join(''):''}
     <h3>論文の自動収集（準備中）</h3><p>今後は、次の論文データベースから課題に関係する研究を探し、解決策に結びつける予定です。</p>
     ${[["OpenAlex","2億件を超える学術論文の索引"],["arXiv","工学・物理・計算機科学の最新研究"],["Semantic Scholar","引用関係から重要な論文を探す"],["特許データベース","すでに形になっている技術"]].map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('')}`],
   hist:['歴史年表',()=>Object.entries(ISSUES).map(([k,v])=>`<h3>${esc(nm(k))}</h3>`+v.hist.map(([y,t])=>`<div class="row" data-k="${k}"><b>${esc(t)}</b><span>${esc(y)}</span></div>`).join('')).join('')],
@@ -1045,7 +1045,7 @@ async function loadAlerts(){try{const b='?t='+Math.floor(Date.now()/6e5);const s
 loadAlerts();setInterval(loadAlerts,10*60*1000);
 
 // ---- 世界の報道（GDELT、多言語）と人道機関の報告（ReliefWeb）、1時間ごとに自動収集 ----
-let NW=null,RW=null,AN=null,OM=null,LC=null,SO=null;const NWC='#338ced';
+let NW=null,RW=null,AN=null,OM=null,LC=null,SO=null,PM=null;const NWC='#338ced';
 const LANGJ={eng:'英語',spa:'スペイン語',fra:'フランス語',por:'ポルトガル語',zho:'中国語',rus:'ロシア語',ara:'アラビア語',deu:'ドイツ語',ita:'イタリア語',jpn:'日本語',kor:'韓国語',tur:'トルコ語',ukr:'ウクライナ語',pol:'ポーランド語',nld:'オランダ語',ron:'ルーマニア語',ell:'ギリシャ語',srp:'セルビア語',hrv:'クロアチア語',bos:'ボスニア語',sqi:'アルバニア語',bul:'ブルガリア語',ces:'チェコ語',slk:'スロバキア語',slv:'スロベニア語',hun:'ハンガリー語',ind:'インドネシア語',msa:'マレー語',vie:'ベトナム語',tha:'タイ語',hin:'ヒンディー語',ben:'ベンガル語',urd:'ウルドゥー語',fas:'ペルシャ語',heb:'ヘブライ語',kat:'ジョージア語',hye:'アルメニア語',aze:'アゼルバイジャン語',kaz:'カザフ語',uzb:'ウズベク語',cat:'カタルーニャ語',eus:'バスク語',glg:'ガリシア語',swe:'スウェーデン語',nor:'ノルウェー語',dan:'デンマーク語',fin:'フィンランド語',isl:'アイスランド語',est:'エストニア語',lav:'ラトビア語',lit:'リトアニア語',som:'ソマリ語',swa:'スワヒリ語',amh:'アムハラ語',tam:'タミル語',tel:'テルグ語',mar:'マラーティー語',pan:'パンジャブ語',guj:'グジャラート語',mal:'マラヤーラム語',sin:'シンハラ語',tet:'テトゥン語',tir:'ティグリニャ語',mya:'ビルマ語',khm:'クメール語',lao:'ラオ語',mkd:'マケドニア語',bel:'ベラルーシ語',afr:'アフリカーンス語',tgl:'タガログ語',nep:'ネパール語',pus:'パシュトー語'};
 const langJ=c=>LANGJ[c]||c;
 const catJa=k=>(NW&&NW.cats.find(c=>c.k===k)||{}).ja||k,catFlow=k=>(NW&&NW.cats.find(c=>c.k===k)||{}).flow||'';
@@ -1109,6 +1109,18 @@ function anView(id){const x=AN&&AN.items.find(i=>i.id===id);if(!x)return ['滞�
     ${SO&&soNear(x,SO.items).length?'<h3>似た課題を解いた例</h3><p class="k">止まっている流れと原因の分類が近いものを機械的に選んでいます。同じ手段が効くとは限りません。</p>'+soNear(x,SO.items).map(soRow).join(''):''}
     <h3>次に確かめること</h3><p>${esc(x.next)}</p>
     <button class="btn" data-flyan="${esc(x.id)}">地球の上でこの場所へ移動する</button>${nc?` <button class="btn" data-nc="${esc(nc)}">元の報道の束を見る</button>`:''}`]}
+// 論文の品質：調べ方・資金・利害は AI が資料を読んで書き（solutions.json）、引用・撤回・所属は scripts/paper-metrics.mjs が集める
+const DESIGN={研究のまとめ:'多くの研究を決まった手順で集めて比べたもの。一般に確かさが高いが、集めた研究の質に左右される。',比較実験:'くじ引きなどで分けた人たちを比べたもの。手段の効果かどうかを見分けやすい。',自然実験:'広まった時期や場所の違いを使って比べたもの。ほかの原因が混じる余地が残る。',観測と計算:'測った値を計算の模型に当てはめて推計したもの。前提が変わると結果も変わる。',前後の比較:'同じ場所の前と後を比べたもの。同じ時期のほかの変化と見分けにくい。',一つの例の調査:'一つの場所をくわしく調べたもの。ほかでも同じになるとは言えない。',現地の観察:'人の暮らしや話を深く見たもの。理由はわかるが、効果の大きさは測れない。','批判・再検討':'ほかの研究の方法や解釈を問い直すもの。','学位論文・報告':'雑誌での審査を経ていないか、経過をまとめたもの。'};
+const STAKE={申告では問題なし:'#7bd88f',当事者が関わる:'#f7a14b',企業の所属あり:'#f7a14b',確かめられていない:''};
+function paperHtml(p){const k=p.quality,m=PM&&PM.papers[p.doi],c=STAKE[k.stake],yr=Math.max(1,new Date().getFullYear()-p.year);
+  return `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="k">　${p.year}年${m&&m.venue?'・'+esc(m.venue):''}</span><br>${esc(p.finding)}
+    <div class="tags" style="margin:8px 0 4px"><span class="tag">${esc(k.design)}</span><span class="tag"${c?` style="color:#0b0f1a;background:${c}"`:''}>利害：${esc(k.stake)}</span>${m&&m.retracted?'<span class="tag" style="color:#0b0f1a;background:#ff6b6b">撤回された論文</span>':''}</div>
+    <span class="k">${m?`引用 ${m.cited.toLocaleString()} 回（年に約${Math.round(m.cited/yr).toLocaleString()}回${m.top?'・同じ分野と年の上位'+m.top+'%':''}）<br>`:''}資金：${esc(k.funding)}<br>${esc(k.note)}${srcA(k.url)}</span>`}
+const paperGuide=()=>`<h3>論文の見方</h3><p>引用の多さは「どれだけ参照されたか」で、正しさではありません。批判するための引用も同じ1回に数えられ、新しい論文や小さな分野では少なくなります。そこで、点数を一つにまとめず、次の4つを分けて示します。</p>
+    <div class="steps"><div><b>引用</b>回数と、同じ分野・同じ年の論文の中での位置</div><div><b>調べ方</b>何と何を比べたのか。手段の効果だと言える強さが変わる</div><div><b>資金と利害</b>誰がお金を出し、著者がどこに属しているか</div><div><b>異論</b>別の研究者が問い直しているか。見つかったものは並べて載せる</div></div>
+    <p>薬と医療機器の研究では、作った会社が資金を出した研究のほうが、良い結論になる割合が約1.34倍高いという報告があります（証拠の確かさは低いとされています）。${srcA('https://doi.org/10.1002/14651858.MR000033.pub3')}　資金を受けた研究がすべて誤りという意味ではなく、別の人が確かめたかを見る目印です。</p>
+    <details><summary>調べ方の種類</summary>${Object.entries(DESIGN).map(([a,b])=>`<div class="nart"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</details>
+    <p class="k">「確かめられていない」は、疑わしいという意味ではなく、申告の欄を読めなかったという意味です。申告されていない利害は、この方法では見つけられません。${PM?'引用などは OpenAlex から、'+esc(jst(PM.checkedAt))+' に集めました。':''}</p>`;
 // 解決の実例（data/solutions.json）。形と論文は scripts/check-solutions.mjs で確かめる
 const soRow=x=>`<div class="arow" data-so="${esc(x.id)}"><b>${esc(x.title)}<br><span class="k">${esc(x.place)}・${esc(x.years)}・${esc([...new Set(x.means.map(m=>m.kind))].join('＋'))}</span></b><span class="tag">${esc(x.flows.join('・'))}</span></div>`;
 // 似た滞り：止まっている流れと、過不足・原因・壁の重なりで選ぶ（流れと過不足は必ず重なるものだけ）
@@ -1119,7 +1131,7 @@ function soView(id){const x=SO&&SO.items.find(i=>i.id===id);if(!x)return ['解�
     <h3>解き方の型</h3><p><b>${esc(x.pattern)}</b></p>
     <h3>使った手段</h3>${x.means.map(m=>`<div class="nart"><span class="tag">${esc(m.kind)}</span> <b>${esc(m.name)}</b><br>${esc(m.how)}</div>`).join('')}
     <h3>どうなったか</h3>${x.results.map(r=>`<div class="nart">${esc(r.text)}${srcA(r.url)}</div>`).join('')}<p class="k" style="margin-top:8px">効果の証拠：${esc(x.evidence)}</p>
-    <h3>論文</h3>${x.papers.map(p=>`<div class="nart"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="k">　${p.year}年</span><br>${esc(p.finding)}</div>`).join('')}
+    <h3>論文</h3>${x.papers.map(p=>`<div class="nart">${paperHtml(p)}</div>`).join('')}<p class="k" style="margin-top:8px">論文の見方は、メニューの「論文・技術」にまとめています。</p>
     <h3>関わった企業・機関</h3>${x.players.length?x.players.map(p=>`<div class="nart"><span class="tag">${esc(p.kind)}</span> <b>${esc(p.name)}</b><br>${esc(p.role)}${srcA(p.url)}</div>`).join(''):'<p>資料で役割を確かめられた企業・機関はまだありません。</p>'}
     <h3>残った課題と異論</h3><p>${esc(x.remains)}</p>
     <h3>ほかで使う前に確かめること</h3><p>${esc(x.reuse)}</p>
@@ -1135,6 +1147,7 @@ async function loadNews(){const b='?t='+Math.floor(Date.now()/6e5);
   try{NW=await (await fetch('data/news.json'+b)).json()}catch(e){}
   try{RW=await (await fetch('data/reliefweb.json'+b)).json()}catch(e){}
   try{const q=await fetch('data/analysis.json'+b);if(q.ok)AN=await q.json()}catch(e){}
+  try{const q=await fetch('data/paper-metrics.json'+b);if(q.ok)PM=await q.json()}catch(e){}
   try{const q=await fetch('data/solutions.json'+b);if(q.ok)SO=await q.json()}catch(e){}
   try{const q=await fetch('data/outlet-map.json'+b);if(q.ok)OM=await q.json()}catch(e){}
   try{const q=await fetch('data/local.json'+b);if(q.ok)LC=await q.json()}catch(e){}
