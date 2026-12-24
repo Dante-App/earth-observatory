@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T20:17:00.351Z",
+ "updatedAt": "2026-12-24T21:17:00.708Z",
  "count": 100,
  "events": [
   {
@@ -476,13 +476,13 @@
    "name": "Tropical Cyclone ZITA-26",
    "country": "French Polynesia",
    "iso3": "PYF",
-   "lat": -14.6,
-   "lng": -149,
+   "lat": -14.9,
+   "lng": -148.9,
    "from": "2026-12-22T06:00:00",
-   "to": "2026-12-24T06:00:00",
+   "to": "2026-12-24T18:00:00",
    "current": true,
    "severity": "Tropical Storm (maximum wind speed of 120 km/h)",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1001357&episodeid=5&eventtype=TC"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1001357&episodeid=6&eventtype=TC"
   },
   {
    "id": "WF-1034738",
