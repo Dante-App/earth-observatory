@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T00:17:01.428Z",
+ "updatedAt": "2026-12-24T02:17:00.507Z",
  "count": 100,
  "events": [
   {
@@ -76,13 +76,13 @@
    "name": "Earthquake in Vanuatu",
    "country": "Vanuatu",
    "iso3": "VUT",
-   "lat": -14.81,
-   "lng": 166.98,
-   "from": "2026-12-23T22:20:51",
-   "to": "2026-12-23T22:20:51",
+   "lat": -14.76,
+   "lng": 167.06,
+   "from": "2026-12-23T22:20:50",
+   "to": "2026-12-23T22:20:50",
    "current": true,
-   "severity": "Magnitude 5M, Depth:86.662km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584094&episodeid=1754159&eventtype=EQ"
+   "severity": "Magnitude 5M, Depth:76.413km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584094&episodeid=1754176&eventtype=EQ"
   },
   {
    "id": "EQ-1584091",
