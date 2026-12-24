@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T16:17:01.074Z",
+ "updatedAt": "2026-12-24T17:17:00.416Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584204",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in India",
+   "country": "India",
+   "iso3": "IND",
+   "lat": 32.37,
+   "lng": 76.39,
+   "from": "2026-12-24T16:23:53",
+   "to": "2026-12-24T16:23:53",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584204&episodeid=1754282&eventtype=EQ"
+  },
   {
    "id": "EQ-1584191",
    "type": "EQ",
@@ -1493,38 +1509,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034591&episodeid=8&eventtype=WF"
   },
   {
-   "id": "WF-1034623",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan, Central African Republic",
-   "country": "South Sudan, Central African Republic",
-   "iso3": "SSD",
-   "lat": 6.4,
-   "lng": 26.75,
-   "from": "2026-12-12T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 18086 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034623&episodeid=13&eventtype=WF"
-  },
-  {
-   "id": "WF-1034659",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Chad",
-   "country": "Chad",
-   "iso3": "TCD",
-   "lat": 9.4,
-   "lng": 18.03,
-   "from": "2026-12-12T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 6702 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034659&episodeid=5&eventtype=WF"
-  },
-  {
    "id": "WF-1034547",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1587,6 +1571,22 @@
    "current": true,
    "severity": "Green impact for forestfire in 7083 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034700&episodeid=8&eventtype=WF"
+  },
+  {
+   "id": "WF-1034442",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in South Sudan",
+   "country": "South Sudan",
+   "iso3": "SSD",
+   "lat": 5.68,
+   "lng": 29.45,
+   "from": "2026-12-09T00:00:00",
+   "to": "2026-12-24T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 18862 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034442&episodeid=25&eventtype=WF"
   },
   {
    "id": "FL-1104253",
