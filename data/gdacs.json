@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-24T08:19:08.373Z",
+ "updatedAt": "2026-12-24T09:17:00.974Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584152",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Peru",
+   "country": "Peru",
+   "iso3": "PER",
+   "lat": -10.74,
+   "lng": -73.66,
+   "from": "2026-12-24T07:40:46",
+   "to": "2026-12-24T07:40:46",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:121.268km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584152&episodeid=1754225&eventtype=EQ"
+  },
   {
    "id": "EQ-1584148",
    "type": "EQ",
@@ -908,8 +924,8 @@
    "name": "Flood in Bolivia",
    "country": "Bolivia",
    "iso3": "BOL",
-   "lat": -10.97,
-   "lng": -66.82,
+   "lat": -17.4,
+   "lng": -66.17,
    "from": "2026-12-15T01:00:00",
    "to": "2026-12-23T01:00:00",
    "current": true,
@@ -1397,22 +1413,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034604&episodeid=17&eventtype=WF"
   },
   {
-   "id": "WF-1034661",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Nigeria",
-   "country": "Nigeria",
-   "iso3": "NGA",
-   "lat": 8.16,
-   "lng": 6.37,
-   "from": "2026-12-11T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 12382 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034661&episodeid=8&eventtype=WF"
-  },
-  {
    "id": "WF-1034490",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1596,13 +1596,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -3.19,
-   "lng": 104.02,
+   "lat": -7.3,
+   "lng": 110,
    "from": "2026-10-24T01:00:00",
    "to": "2026-12-24T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=170&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
   }
  ]
 }
