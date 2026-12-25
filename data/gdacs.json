@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T10:17:00.423Z",
+ "updatedAt": "2026-12-25T12:17:00.903Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584307",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Sandwich Islands Region",
+   "country": "South Sandwich Islands Region",
+   "iso3": "",
+   "lat": -56.05,
+   "lng": -27.78,
+   "from": "2026-12-25T11:45:56",
+   "to": "2026-12-25T11:45:56",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:114.591km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584307&episodeid=1754396&eventtype=EQ"
+  },
   {
    "id": "EQ-1584288",
    "type": "EQ",
@@ -773,22 +789,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034735&episodeid=1&eventtype=WF"
   },
   {
-   "id": "WF-1034642",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 6.04,
-   "lng": 28.34,
-   "from": "2026-12-19T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 12539 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034642&episodeid=13&eventtype=WF"
-  },
-  {
    "id": "WF-1034731",
    "type": "WF",
    "typeJa": "森林火災",
@@ -981,6 +981,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=2&eventtype=FL"
   },
   {
+   "id": "WF-1034570",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -29.93,
+   "lng": 131.41,
+   "from": "2026-12-16T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 44760 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=26&eventtype=WF"
+  },
+  {
    "id": "WF-1034647",
    "type": "WF",
    "typeJa": "森林火災",
@@ -995,22 +1011,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 14498 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034647&episodeid=14&eventtype=WF"
-  },
-  {
-   "id": "WF-1034570",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -29.93,
-   "lng": 131.4,
-   "from": "2026-12-16T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 43161 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=25&eventtype=WF"
   },
   {
    "id": "WF-1034677",
@@ -1525,6 +1525,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034661&episodeid=9&eventtype=WF"
   },
   {
+   "id": "WF-1034700",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Brazil",
+   "country": "Brazil",
+   "iso3": "BRA",
+   "lat": 1.56,
+   "lng": -60.57,
+   "from": "2026-12-10T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 7127 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034700&episodeid=10&eventtype=WF"
+  },
+  {
    "id": "WF-1034490",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1539,22 +1555,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 16273 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034490&episodeid=20&eventtype=WF"
-  },
-  {
-   "id": "WF-1034700",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Brazil",
-   "country": "Brazil",
-   "iso3": "BRA",
-   "lat": 1.56,
-   "lng": -60.57,
-   "from": "2026-12-10T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 7093 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034700&episodeid=9&eventtype=WF"
   },
   {
    "id": "WF-1034442",
@@ -1602,7 +1602,7 @@
    "to": "2026-12-25T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=177&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
   }
  ]
 }
