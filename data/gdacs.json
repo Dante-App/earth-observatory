@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T04:17:00.407Z",
+ "updatedAt": "2026-12-25T04:18:07.922Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584274",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Bolivia",
+   "country": "Bolivia",
+   "iso3": "BOL",
+   "lat": -21.67,
+   "lng": -66.68,
+   "from": "2026-12-25T03:29:13",
+   "to": "2026-12-25T03:29:13",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:236.364km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584274&episodeid=1754361&eventtype=EQ"
+  },
   {
    "id": "EQ-1584266",
    "type": "EQ",
@@ -1043,22 +1059,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 12319 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034670&episodeid=8&eventtype=WF"
-  },
-  {
-   "id": "WF-1034693",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 8.33,
-   "lng": 23.64,
-   "from": "2026-12-16T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8189 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034693&episodeid=5&eventtype=WF"
   },
   {
    "id": "FL-1104324",
