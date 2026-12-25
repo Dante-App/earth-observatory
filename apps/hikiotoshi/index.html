@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- connect-src 'none'：このページからは、どこへも通信できない。明細が外へ出ないようにする要なので、ゆるめない -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0f5c50"><meta name="description" content="銀行やカードの明細から、毎月・毎年の引き落としを拾い出して一覧にします。明細は端末の外に出ません。">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="引き落とし">
+<title>引き落としの見える化（試作）</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>引き落としの見える化</h1><span class="proto">試作</span></header>
+<nav aria-label="画面の切り替え"><button data-tab="in">明細</button><button data-tab="list">一覧</button><button data-tab="todo">やること</button></nav>
+<main id="v" tabindex="-1"><noscript><p>JavaScript を使える設定にすると動きます。</p></noscript></main>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values,application/vnd.ms-excel" multiple hidden>
+<div id="say" role="status" aria-live="polite"></div><script type="module" src="app.js"></script></body></html>
