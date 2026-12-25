@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T20:17:00.868Z",
+ "updatedAt": "2026-12-25T21:17:01.149Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 4.9M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584342&episodeid=1754433&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584335",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Kyrgyzstan",
+   "country": "Kyrgyzstan",
+   "iso3": "KGZ",
+   "lat": 39.55,
+   "lng": 73.14,
+   "from": "2026-12-25T14:46:42",
+   "to": "2026-12-25T14:46:42",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584335&episodeid=1754463&eventtype=EQ"
   },
   {
    "id": "EQ-1584307",
@@ -451,22 +467,6 @@
    "current": true,
    "severity": "Magnitude 5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584018&episodeid=1754074&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584022",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in South Of Fiji Islands",
-   "country": "South Of Fiji Islands",
-   "iso3": "",
-   "lat": -26.13,
-   "lng": 178.59,
-   "from": "2026-12-23T13:13:45",
-   "to": "2026-12-23T13:13:45",
-   "current": true,
-   "severity": "Magnitude 4.5M, Depth:649.734km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584022&episodeid=1754079&eventtype=EQ"
   },
   {
    "id": "WF-1034748",
