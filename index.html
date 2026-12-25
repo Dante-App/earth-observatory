@@ -157,6 +157,16 @@ label.opt input{width:20px;height:20px;accent-color:var(--acc)}
 #ltip{position:fixed;z-index:20;pointer-events:none;max-width:300px;padding:10px 12px;border-radius:10px;background:#0c1426;border:1px solid var(--line);font-size:13px;display:none;box-shadow:0 8px 30px #0008}
 #ltip b{display:block;font-size:15px}
 #ltip span{color:var(--dim)}
+.up{color:#5aa5ff}.dn{color:#ff965a}.nw{white-space:nowrap}
+.ecf{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.ecs{display:block;font-size:12px;color:var(--dim);margin:8px 0}.ecs select,.ecs input{display:block;width:100%;min-width:140px;min-height:44px;margin-top:4px;font:16px "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:#0c1426;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.ecch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ecch button,.ecb{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ecch button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,201,77,.16);font-weight:700}.ecb{border-color:var(--acc);font-weight:700;margin:8px 0}
+.ecbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.ecbig div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;font-size:13px;color:#c5cfdf}.ecbig b{display:block;font-size:22px;color:var(--ink)}.ecbig b.up{color:#5aa5ff}.ecbig b.dn{color:#ff965a}.ecbig small{display:block;color:var(--dim)}
+.ec2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px}.hbr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;font-size:14px;border-top:1px solid rgba(140,180,255,.08)}.hbr[data-ec]{cursor:pointer}.hbr[data-ec]:hover span{color:var(--acc)}.hbr small{display:block;font-size:12px;color:var(--dim)}.hbr b{white-space:nowrap}.hbr i{grid-column:1/-1;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.05)}.hbr u,.indr u{position:absolute;top:0;bottom:0;border-radius:3px;min-width:2px}.hbr u.p,.indr u.p{background:#4f9dff}.hbr u.n{background:#f7854a}.hbr s{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#7d89a6}
+.ecl2{display:inline-flex;align-items:center;text-decoration:none}.ecl{width:100%;height:auto;display:block;margin:6px 0}.ecl text{fill:#c5cfdf;font-size:13px}.ecw{overflow-x:auto}.ecw th,.ecw td{padding:6px 8px!important;font-size:13px}
+.indr{display:grid;grid-template-columns:1fr auto auto auto 90px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.indr span{grid-column:1/-1}.indr i{position:relative;height:8px;border-radius:3px;background:rgba(255,255,255,.05)}.indr em{font-style:normal;font-size:13px;color:#c5cfdf;white-space:nowrap}.indr b{white-space:nowrap}.ecsp{width:90px;height:26px}
+@media(max-width:560px){.indr{grid-template-columns:auto auto 1fr 90px}.indr i{grid-column:1/-1}}
+#ecChip{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;min-height:44px;max-width:calc(100vw - 24px);padding:6px 18px;border-radius:22px;border:1px solid var(--acc);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}#ecChip[hidden]{display:none}.ecal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);font-size:13px}
+#menu{max-height:calc(100vh - 96px);overflow:auto}
 table.lt{width:100%;border-collapse:collapse;font-size:14px}
 .lt th{text-align:left;color:var(--dim);font-weight:400;border-bottom:1px solid var(--line);padding:0}
 .lt th button{width:100%;min-height:40px;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 6px}
@@ -570,12 +580,12 @@ const sky=(()=>{const c=document.createElement('canvas');c.width=2048;c.height=1
   for(let i=0;i<2600;i++){const r=Math.random()**3*1.6+.2;x.globalAlpha=Math.random()*.8+.2;x.fillStyle=Math.random()<.1?'#ffd9a8':Math.random()<.2?'#a8c8ff':'#fff';x.beginPath();x.arc(Math.random()*2048,Math.random()*1024,r,0,7);x.fill()}
   return c.toDataURL('image/jpeg',.9)})();
 
-let hover=null,sel=null,pulse=0,tab='issue';
+let fxMap=null,hover=null,sel=null,pulse=0,tab='issue';
 const S={rotate:true,color:true,draft:'',missions:[],filter:null,lab:{sph:'',iso:'',imp:0,urg:0,off:[]}};
 const match=x=>(!S.filter||cls(x)===S.filter||cat(x)===S.filter)&&labOK(x);
 const tags=x=>`<div class="tags"><span class="tag t-${x.m==='物質'?'m':'i'}">${esc(cls(x))}</span><span class="tag">${esc(cat(x))}</span><span class="tag tr">${TR[x.tr][0]} ${esc(TR[x.tr][1])}</span>${x.imp!=null?`<span class="tag">${GEN[x.g].n}</span><span class="tag">重要度 ${x.imp}・緊急度 ${x.urg}・影響力 ${x.inf}</span>`:''}</div>${x.why?`<p class="out">影響が広がる理由：${esc(x.why)}</p>`:''}`;
 const ringsFor=()=>S.color?Object.values(ISSUES).filter(v=>v.issues.some(match)).map(v=>({lat:v.lat,lng:v.lng})):[];
-const cap=d=>{const v=ISSUES[d.properties.iso],has=S.color&&v&&v.issues.some(match);
+const cap=d=>{if(fxMap&&d!==sel){const x=fxMap[d.properties.iso];return x==='base'?'rgba(255,201,77,.9)':fxCol(x??null)}const v=ISSUES[d.properties.iso],has=S.color&&v&&v.issues.some(match);
   if(d===sel)return 'rgba(255,201,77,.55)';
   if(d===hover)return has?'rgba(255,150,120,.55)':'rgba(170,215,255,.42)';
   return has?'rgba(205,120,95,.62)':'rgba(92,128,104,.85)'};
@@ -615,7 +625,7 @@ function open(d){sel=d;G.polygonCapColor(cap).polygonAltitude(G.polygonAltitude(
   if(info)G.pointOfView({lat:info.lat,lng:info.lng-12,altitude:1.6},900)}
 function render(){const info=sel&&ISSUES[sel.properties.iso];
   $('t-issue').setAttribute('aria-selected',tab==='issue');$('t-hist').setAttribute('aria-selected',tab==='hist');
-  const AH=tab==='issue'?alertsFor(sel.properties.iso)+anFor(sel.properties.iso)+soFor(sel.properties.iso)+newsFor(sel.properties.iso)+lcFor(sel.properties.iso)+omFor(sel.properties.iso):'';
+  const AH=tab==='issue'?alertsFor(sel.properties.iso)+anFor(sel.properties.iso)+soFor(sel.properties.iso)+newsFor(sel.properties.iso)+lcFor(sel.properties.iso)+omFor(sel.properties.iso)+ecFor(sel.properties.iso):'';
   if(!info){$('pBody').innerHTML=AH+'<div class="empty">この国・地域の課題はまだ整理していません。</div>';return}
   $('pBody').innerHTML=tab==='issue'?AH+
     info.issues.map(x=>`<div class="pair"><div class="p"><span class="k">課題</span><h4>${esc(x.p)}</h4><p>${esc(x.pd)}</p>${x.m?tags(x)+`<p class="out">見通し：${esc(x.o)}</p>`:''}${FLOW[x.p]?`<button class="relb" data-p="${esc(x.p)}">相関図を見る　<b>止めているもの：${esc(gateTxt(FLOW[x.p]))}</b></button>`:''}</div><div class="s"><span class="k">解決の糸口</span><h4>${esc(x.s)}</h4><p>${esc(x.sd)}</p><p class="k" style="margin-top:6px">関連論文：収集待ち</p></div></div>`).join('')
@@ -635,11 +645,12 @@ const IC={
   mission:'<path d="M4 20 20 12 4 4l3 8-3 8z"/><path d="M7 12h6"/>',
   log:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
   outlets:'<circle cx="12" cy="18" r="2"/><path d="M12 16V9M8.5 12a5 5 0 0 1 0-7M15.5 12a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-12M18.5 14.5a9 9 0 0 0 0-12"/>',
+  'ec-fx':'<path d="M4 8h14l-4-4M20 16H6l4 4"/>','ec-people':'<circle cx="8" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 9h6M18 6l3 3-3 3"/>','ec-wealth':'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','ec-industry':'<path d="M3 20V10l6 4v-4l6 4V4h6v16z"/>','ec-stock':'<path d="M6 4v16M6 8h3v6H3V8zM17 3v18M17 9h3v7h-6V9z"/>',
   solved:'<path d="M4 12l5 5L20 6"/><path d="M4 20h16"/>',
   analysis:'<path d="M3 7c4 0 4 3 7 3M3 17c4 0 4-3 7-3"/><path d="M10 12h11M18 9l3 3-3 3"/>',
   about:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
-const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["outlets","現地メディア","どの国の声が届き、どの国が空白か"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["solved","解決の実例","過去の課題を、何が解いたか"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
+const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["outlets","現地メディア","どの国の声が届き、どの国が空白か"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["ec-fx","通貨の比較","基準の通貨から見て、増えたか減ったか"],["ec-people","人口と人の移動","どこからどこへ、増減と難民"],["ec-wealth","富の量と移動","国の富・送金・投資の出入り"],["ec-industry","産業の価値","産業別に、1年・半期ごと"],["ec-stock","株価の動いた会社","値動きの大きい10社と理由の手がかり"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["solved","解決の実例","過去の課題を、何が解いたか"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
 $('menu').innerHTML=MENU.map(m=>m==='-'?'<hr>':`<button data-v="${m[0]}"><svg viewBox="0 0 24 24">${IC[m[0]]}</svg><span>${m[1]}<small>${m[2]}</small></span></button>`).join('');
 const setMenu=on=>{$('menu').classList.toggle('on',on);$('menuBtn').setAttribute('aria-expanded',on)};
 $('menuBtn').onclick=()=>setMenu(!$('menu').classList.contains('on'));
@@ -1155,6 +1166,153 @@ async function loadNews(){const b='?t='+Math.floor(Date.now()/6e5);
 loadNews();setInterval(loadNews,10*60*1000);
 const tick=()=>{const d=new Date(),mm=d.getMinutes(),m=(76-mm)%60,s=59-d.getSeconds();const t=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('sNext').textContent=t;const l=$('lNext');if(l)l.textContent=t};
 tick();setInterval(tick,1000);
+
+// ---- 経済：通貨・人口と移動・富・産業・株価 ----
+// データは scripts/fetch-fx.mjs（6時間ごと）と scripts/fetch-economy.mjs（7日ごと）が集める。開いたときに読み込む
+const EC=Object.assign({iso:'JPN',base:'JPY',per:'y1',amt:10000,hy:'y',scr:'most_volatile',mkt:'JPN',q:''},(()=>{try{return JSON.parse(localStorage.getItem('ec')||'{}')}catch(e){return {}}})()),ED={};
+const ecKeep=()=>{try{localStorage.setItem('ec',JSON.stringify({...EC,q:''}))}catch(e){}};
+const ecBusy={};
+function ecNeed(...fs){const lack=fs.filter(f=>!ED[f]);if(!lack.length)return null;const key=lack.join();if(ecBusy[key]==='ng')return '<p>データを読み込めませんでした。少し待ってから開き直してください。</p>';
+  if(!ecBusy[key]){ecBusy[key]='on';Promise.all(lack.map(async f=>{const r=await fetch('data/'+f+'.json?t='+Math.floor(Date.now()/36e5));if(!r.ok)throw 0;ED[f]=await r.json()})).then(()=>{delete ecBusy[key]}).catch(()=>{ecBusy[key]='ng';setTimeout(()=>delete ecBusy[key],5000)}).finally(()=>{if(view&&view.startsWith('ec-'))showView(view)})}
+  return '<p class="k">データを読み込んでいます…</p>'}
+const cN=i=>{if(JA_X[i])return JA_X[i];const n=ED.nations&&ED.nations[i];try{return n&&dn?dn.of(n[0]):nm(i)}catch(e){return nm(i)}};
+const dnc=(()=>{try{return new Intl.DisplayNames('ja',{type:'currency'})}catch(e){return null}})();
+const CUR_X={SLE:'シエラレオネ・レオネ',XCG:'カリブ・ギルダー',ZWG:'ジンバブエ・ゴールド',VES:'ベネズエラ・ボリバル',MRU:'モーリタニア・ウギア',STN:'サントメ・ドブラ',SSP:'南スーダン・ポンド'};
+const curN=c=>{if(CUR_X[c])return CUR_X[c];let n;try{n=dnc&&dnc.of(c)}catch(e){}return n&&n!==c?n:(ED.fx.rates[c]||{}).en||c};
+const ecPct=(v,d=1)=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d)+'%';
+const num=v=>{const a=Math.abs(v);return a>=1000?Math.round(v).toLocaleString():a>=100?v.toFixed(1):a>=1?v.toFixed(2):a?v.toPrecision(3):'0'};
+const man=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e8?(a/1e8).toFixed(2)+'億':a>=1e4?(a/1e4).toFixed(a>=1e6?0:1)+'万':Math.round(a).toLocaleString())+'人'};
+const usd=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e12?(a/1e12).toFixed(a>=1e13?0:1)+'兆':a>=1e8?Math.round(a/1e8).toLocaleString()+'億':a>=1e4?Math.round(a/1e4).toLocaleString()+'万':Math.round(a).toLocaleString())+'ドル'};
+const ud=(v,z=.05)=>v>z?'<span class="up">▲</span>':v<-z?'<span class="dn">▼</span>':'<span class="k">＝</span>';
+const chips=(k,xs)=>`<div class="ecch" role="group">${xs.map(([v,t])=>`<button data-ec="${k}" data-v="${v}" aria-pressed="${EC[k]===v}">${esc(t)}</button>`).join('')}</div>`;
+const isoSel=(k,has)=>`<label class="ecs">国・地域<select data-ecs="${k}">${Object.keys(ED.nations).filter(has).map(i=>[i,cN(i)]).sort((a,b)=>a[1].localeCompare(b[1],'ja')).map(([i,n])=>`<option value="${i}"${EC[k]===i?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+// 横棒。rows=[名前,値,表示,小さい字,国コード]。正は右へ青、負は左へ橙
+const hbar=(rows,mx)=>{mx=mx||Math.max(...rows.map(r=>Math.abs(r[1])),1e-9);const neg=rows.some(r=>r[1]<0),pos=rows.some(r=>r[1]>0),both=neg&&pos;return `<div class="ecbars">${rows.map(r=>{const w=Math.min(100,Math.abs(r[1])/mx*100)*(both?.5:1);return `<div class="hbr"${r[4]?` data-ec="iso" data-v="${r[4]}" role="button" tabindex="0"`:''}><span>${esc(r[0])}${r[3]?`<small>${esc(r[3])}</small>`:''}</span><b>${r[2]}</b><i><u class="${r[1]<0?'n':'p'}" style="width:${w.toFixed(1)}%;${both?(r[1]<0?`right:50%`:`left:50%`):'left:0'}"></u>${both?'<s></s>':''}</i></div>`}).join('')}</div>`};
+// 折れ線。xs=年, ys=値
+const line=(xs,ys,f)=>{const p=ys.map((v,i)=>[i,v]).filter(a=>a[1]!=null);if(p.length<2)return '';const W=560,H=150,L=8,R=8,t=24,b=22,v=p.map(a=>a[1]),lo=Math.min(...v),hi=Math.max(...v),X=i=>L+i/(xs.length-1)*(W-L-R),Y=y=>t+(hi===lo?.5:(hi-y)/(hi-lo))*(H-t-b),e=p[p.length-1];
+  return `<svg class="ecl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(xs[0]+'から'+xs[xs.length-1]+'までの推移')}"><line x1="${L}" x2="${W-R}" y1="${H-b}" y2="${H-b}" stroke="#2a3350"/><path d="M${p.map(a=>X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('L')}" fill="none" stroke="#4f9dff" stroke-width="2"/>${p.map(a=>`<g><circle cx="${X(a[0]).toFixed(1)}" cy="${Y(a[1]).toFixed(1)}" r="${a===e?4:2.5}" fill="#4f9dff"/><rect x="${(X(a[0])-W/xs.length/2).toFixed(1)}" y="0" width="${(W/xs.length).toFixed(1)}" height="${H}" fill="transparent"><title>${esc(xs[a[0]])}：${esc(f(a[1]))}</title></rect></g>`).join('')}<text x="${L}" y="14">${esc(f(p[0][1]))}</text><text x="${W-R}" y="14" text-anchor="end">${esc(f(e[1]))}</text><text x="${X(p[0][0]).toFixed(1)}" y="${H-5}">${esc(xs[p[0][0]])}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${esc(xs[e[0]])}</text></svg>`};
+const ecNav=c=>`<div class="ecch">${[['ec-people','人口と移動'],['ec-wealth','富'],['ec-industry','産業'],['ec-stock','株価'],['ec-fx','通貨']].filter(x=>x[0]!==c).map(([v,t])=>`<button data-go="${v}">${t}を見る</button>`).join('')}</div>`;
+
+// 通貨 ---------------------------------------------------------------
+const PER=[['m1','1か月'],['m6','6か月'],['y1','1年'],['y3','3年'],['y5','5年'],['y10','10年']];
+// 基準 b で見た、通貨 c の値打ちの変化（%）。from〜to の2時点。'now' はいま
+const fxChg=(c,b,from,to='now')=>{const R=ED.fx.rates,x=R[c],y=R[b];if(!x||!y||!x[from]||!y[from]||!x[to]||!y[to])return null;const d=ED.fx.dates,odd=z=>z.note&&d[from]<z.noteFrom&&(to==='now'||d[to]>=z.noteFrom);if(odd(x)||odd(y))return null;return ((y[to]/x[to])/(y[from]/x[from])-1)*100};
+const curOf=()=>{if(ED.curOf)return ED.curOf;const o={};for(const [i,n] of Object.entries(ED.nations))if(feats.some(f=>f.properties.iso===i))(o[n[1]]??=[]).push(i);return ED.curOf=o};
+function fxView(){const w=ecNeed('fx','nations');if(w)return w;const F=ED.fx,R=F.rates,b=EC.base in R?EC.base:'JPY',pn=PER.find(p=>p[0]===EC.per)[1],by=curOf();
+  const ok=Object.keys(R).filter(c=>c!==b),rows=ok.map(c=>[c,fxChg(c,b,EC.per)]).filter(r=>r[1]!=null).sort((a,z)=>z[1]-a[1]),up=rows.filter(r=>r[1]>.5),dw=rows.filter(r=>r[1]<-.5),no=ok.filter(c=>!rows.some(r=>r[0]===c));
+  const at=c=>(by[c]||[]).slice(0,3).map(cN).join('、')+((by[c]||[]).length>3?` ほか${by[c].length-3}か国`:''),amt=Math.max(1,EC.amt||0),out=v=>num(amt*(1+v/100));
+  const mx=Math.max(...[...up.slice(0,10),...dw.slice(-10)].map(r=>Math.abs(r[1])),1),row=r=>[curN(r[0]),r[1],`${ud(r[1],.5)} ${ecPct(r[1])}`,`${num(amt)} → ${out(r[1])}`];
+  // 「前に上がった通貨は、次も上がるか」を手元の値で数える
+  const pr=ok.map(c=>[fxChg(c,b,'y3','y1'),fxChg(c,b,'y1')]).filter(r=>r[0]!=null&&r[1]!=null),A=pr.filter(r=>r[0]>.5),B=pr.filter(r=>r[0]<-.5),sh=a=>a.length?Math.round(a.filter(r=>r[1]>.5).length/a.length*100):null;
+  const curs=Object.keys(R).map(c=>[c,curN(c)]).sort((x,y)=>x[1].localeCompare(y[1],'ja')),top=['JPY','USD','EUR','GBP','CNY'];
+  return `<p>選んだ通貨を基準に、ほかの通貨の値打ちがどれだけ変わったかを比べます。「${pn}前に買って、いままで持っていたら」どうなったかの実績です。</p>
+    <div class="ecf"><label class="ecs">基準にする通貨<select data-ecs="base">${[...top.map(c=>[c,curN(c)]),...curs.filter(x=>!top.includes(x[0]))].map(([c,n])=>`<option value="${c}"${c===b?' selected':''}>${esc(n)}（${c}）</option>`).join('')}</select></label>
+    <label class="ecs">買った額<input data-ecs="amt" type="number" min="1" inputmode="numeric" value="${amt}"></label></div>${chips('per',PER)}
+    <div class="ecbig"><div><b class="up">▲ ${up.length}</b>値上がりした通貨<small>買っていたら増えていた</small></div><div><b class="dn">▼ ${dw.length}</b>値下がりした通貨<small>買っていたら減っていた</small></div><div><b>＝ ${rows.length-up.length-dw.length}</b>ほぼ同じ<small>±0.5%以内</small></div></div>
+    <button class="ecb" data-go="fxmap">地球に色で表示する</button>
+    <div class="ec2"><div><h3>増えていた通貨</h3>${up.length?hbar(up.slice(0,10).map(row),mx):'<p class="k">ありません</p>'}</div><div><h3>減っていた通貨</h3>${dw.length?hbar(dw.slice(-10).reverse().map(row),mx):'<p class="k">ありません</p>'}</div></div>
+    <h3>これから増える通貨は、わかるのか</h3><p>確かに当てる方法はありません。手元の値で「前の2年に上がった通貨は、次の1年も上がったか」を数えると、次のとおりでした（${esc(curN(b))}基準）。</p>
+    <div class="ecbig"><div><b>${sh(A)==null?'—':sh(A)+'%'}</b>前に上がった${A.length}通貨のうち、続けて上がった割合</div><div><b>${sh(B)==null?'—':sh(B)+'%'}</b>前に下がった${B.length}通貨のうち、次は上がった割合</div></div>
+    <p class="k">1回の期間だけを数えた値で、別の期間では変わります。このページは過去の実績を見るもので、売り買いを勧めるものではありません。</p>
+    <details><summary>すべての通貨（${rows.length}）を表で見る</summary><div class="ecw"><table class="lt"><thead><tr><th>通貨</th><th>いまの値段</th>${PER.map(p=>`<th>${p[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(([c])=>`<tr><td><b>${esc(curN(c))}</b><br><span class="k">${c}　${esc(at(c))}</span></td><td>${num(R[b].now/R[c].now)}</td>${PER.map(p=>{const v=fxChg(c,b,p[0]);return `<td class="nw">${v==null?'—':ud(v,.5)+' '+ecPct(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="k">「いまの値段」は、その通貨1単位を買うのに要る${esc(curN(b))}の額。</p></details>
+    ${no.length?`<p class="k">比べられなかった通貨：${no.map(c=>esc(curN(c))+(R[c].note?`（${esc(R[c].note)}）`:'')).join('、')}</p>`:''}
+    <p class="k">含まれていないもの：両替の手数料、預けたときの利息、物価の上昇。利息の高い国の通貨は、値下がりしても利息で補われることがあります。公式の値が市場の値と違う国や、外国人が自由に買えない通貨もあります。</p>
+    <p class="k">出典：<a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a>（各国の中央銀行などの公表値）。${esc(jst(F.fetchedAt))} に取得</p>${ecNav('ec-fx')}`}
+const fxCol=v=>v==null?'rgba(70,78,96,.85)':Math.abs(v)<=.5?'rgba(150,158,176,.85)':v>0?`rgba(${v>10?'46,134,255':v>3?'84,150,232':'120,160,210'},.9)`:`rgba(${v<-30?'214,72,30':v<-10?'232,112,60':'214,150,115'},.9)`;
+function fxOnGlobe(){const m={};for(const [i,n] of Object.entries(ED.nations))m[i]=n[1]===EC.base?'base':fxChg(n[1],EC.base,EC.per);fxMap=m;closeSheet();closeP();G.polygonCapColor(cap);ecChip(`${curN(EC.base)}基準・${PER.find(p=>p[0]===EC.per)[1]}　<span class="up">■</span>増えた　<span class="dn">■</span>減った　灰＝同じか不明　黄＝基準　×`)}
+let ecArcs=false;
+function ecChip(h){let c=$('ecChip');if(!c){c=document.createElement('button');c.id='ecChip';document.body.append(c);c.onclick=()=>{fxMap=null;if(ecArcs){G.arcsData([]);ecArcs=false}G.polygonCapColor(cap);c.hidden=true}}c.innerHTML=h;c.hidden=false}
+
+// 人口と移動 -----------------------------------------------------------
+const lastY=o=>{const k=Object.keys(o||{}).sort().pop();return k?[k,o[k]]:null};
+function peopleView(){const w=ecNeed('people','migration','nations');if(w)return w;const P=ED.people.c,M=ED.migration,i=EC.iso,c=P[i]||{},ys=Object.keys(c.pop||{}).sort(),n=ys.length;
+  const real=k=>feats.some(f=>f.properties.iso===k);
+  let h=`<p>どの国の人口が増え、減っているか。人がどこからどこへ移ったかを見ます。</p>${isoSel('iso',k=>P[k]&&P[k].pop)}`;
+  if(n){const a=c.pop[ys[0]],z=c.pop[ys[n-1]],nt=lastY(c.net),nat=c.birth&&c.death?(c.birth[1]-c.death[1])/1000*z:null;
+    h+=`<h3>${esc(cN(i))}の人口</h3><div class="ecbig"><div><b>${man(z)}</b>${ys[n-1]}年の人口</div><div><b>${ud((z/a-1)*100)} ${ecPct((z/a-1)*100)}</b>${ys[0]}年からの増減</div></div>${line(ys,ys.map(y=>c.pop[y]),man)}
+    <h3>増減の中身（1年分のおよその数）</h3>${hbar([...(nat!=null?[['生まれた人 − 亡くなった人',nat,man(nat),c.birth[0]+'年の率から計算']]:[]),...(nt?[['入ってきた人 − 出ていった人',nt[1],man(nt[1]),nt[0]+'年']]:[])])}
+    <p class="k">いちばん新しい年の移動の数は、推計や見込みを含みます。</p>`}
+  const inn=M.pairs.filter(p=>p[1]===i),out=M.pairs.filter(p=>p[0]===i),ch=p=>p[2]>=1000?`${ecPct((p[4]/p[2]-1)*100,0)}（2015年から）`:'2015年はごくわずか';
+  const tb=(xs,k)=>xs.length?hbar(xs.slice(0,8).map(p=>[cN(p[k]),p[4],man(p[4]),ch(p),p[k]])):'<p class="k">1,000人以上の組がありません</p>';
+  h+=`${inn.length||out.length?'<button class="ecb" data-go="arcs">人の移動を地球に線で表示する</button>':''}<div class="ec2"><div><h3>この国に住む人の生まれた国</h3>${tb(inn,0)}</div><div><h3>この国で生まれた人が住む国</h3>${tb(out,1)}</div></div><p class="k">2024年の時点で住んでいる人の数で、その年に移った人の数ではありません。国名を押すと、その国に切り替わります。</p>`;
+  const rf=M.refs.filter(r=>r[0]===i),rt=M.refs.filter(r=>r[1]===i),rh=(xs,k)=>hbar(xs.slice(0,6).map(r=>[cN(r[k]),r[2],man(r[2]),'',r[k]]));
+  if(rf.length||rt.length)h+=`<h3>難民・庇護を求める人（${M.refYear}年）</h3><div class="ec2">${rf.length?`<div><p class="k">この国から逃れた先</p>${rh(rf,1)}</div>`:''}${rt.length?`<div><p class="k">この国に逃れてきた人の出身</p>${rh(rt,0)}</div>`:''}</div>`;
+  const G2=Object.entries(P).filter(([k,o])=>real(k)&&o.pop).map(([k,o])=>{const y=Object.keys(o.pop).sort(),a=o.pop[y[0]],z=o.pop[y[y.length-1]];return [k,(z/a-1)*100,z]}).filter(r=>r[2]>=1e6).sort((a,b)=>b[1]-a[1]),N=Object.entries(P).filter(([k,o])=>real(k)&&lastY(o.net)).map(([k,o])=>[k,...lastY(o.net)]).sort((a,b)=>b[2]-a[2]);
+  const g=r=>[cN(r[0]),r[1],ecPct(r[1]),man(r[2]),r[0]],q=r=>[cN(r[0]),r[2],man(r[2]),r[1]+'年',r[0]];
+  h+=`<h3>世界で見ると</h3><div class="ec2"><div><p class="k">10年で人口が増えた国（100万人以上の国）</p>${hbar(G2.slice(0,8).map(g))}</div><div><p class="k">10年で人口が減った国</p>${hbar(G2.slice(-8).reverse().map(g))}</div><div><p class="k">入ってくる人が多い国（1年の差し引き）</p>${hbar(N.slice(0,8).map(q))}</div><div><p class="k">出ていく人が多い国（1年の差し引き）</p>${hbar(N.slice(-8).reverse().map(q))}</div></div>
+    <p class="k">人の移動の太い道（2024年に住んでいる数）</p>${hbar(M.pairs.slice(0,10).map(p=>[cN(p[0])+' → '+cN(p[1]),p[4],man(p[4]),ch(p),p[1]]))}
+    <p class="k">出典：世界銀行（CC BY 4.0）、<a href="https://www.un.org/development/desa/pd/content/international-migrant-stock" target="_blank" rel="noopener">国連人口部 International Migrant Stock 2024</a>（CC BY 3.0 IGO）、<a href="https://www.unhcr.org/refugee-statistics/" target="_blank" rel="noopener">UNHCR</a>。国連の移民の数には難民も含まれます。</p>${ecNav('ec-people')}`;return h}
+function arcsOnGlobe(){const N=ED.nations,i=EC.iso,xs=[...ED.migration.pairs.filter(p=>p[1]===i).slice(0,12),...ED.migration.pairs.filter(p=>p[0]===i).slice(0,12)].filter(p=>N[p[0]]&&N[p[1]]),mx=Math.max(...xs.map(p=>p[4]));fxMap=null;closeSheet();closeP();ecArcs=true;
+  G.arcsData(xs).arcStartLat(p=>N[p[0]][2]).arcStartLng(p=>N[p[0]][3]).arcEndLat(p=>N[p[1]][2]).arcEndLng(p=>N[p[1]][3]).arcColor(p=>p[1]===i?['rgba(79,157,255,.25)','#4f9dff']:['rgba(255,150,90,.25)','#ff965a']).arcStroke(p=>.25+1.1*Math.sqrt(p[4]/mx)).arcAltitudeAutoScale(.4).arcLabel(p=>`<div class="ecal">${esc(cN(p[0]))} → ${esc(cN(p[1]))}<br><b>${man(p[4])}</b></div>`).arcDashLength(.5).arcDashGap(.15).arcDashAnimateTime(3500);
+  G.controls().autoRotate=false;G.pointOfView({lat:N[i][2],lng:N[i][3],altitude:2.3},900);G.polygonCapColor(cap);ecChip(`${esc(cN(i))}　<span class="up">━</span>入ってきた人　<span class="dn">━</span>出ていった人　×`)}
+
+// 富 -----------------------------------------------------------------
+function wealthView(){const w=ecNeed('people','nations');if(w)return w;const P=ED.people.c,i=EC.iso,c=P[i]||{},W=c.wealth,ys=Object.keys(W||{}).sort(),real=k=>feats.some(f=>f.properties.iso===k);
+  const FL=[['remIn','国外で働く人からの送金（入る）',1],['remOut','国外への送金（出る）',-1],['fdiIn','国外からの直接投資（入る）',1],['fdiOut','国外への直接投資（出る）',-1]],fl=FL.filter(f=>c[f[0]]).map(([k,t,s])=>[t,c[k][1]*s,usd(c[k][1]*s),c[k][0]+'年']);
+  const rk=(k,n=10)=>Object.entries(P).filter(([j,o])=>real(j)&&o[k]).map(([j,o])=>{const l=Array.isArray(o[k])?o[k]:lastY(o[k]);return [cN(j),l[1],usd(l[1]),l[0]+'年',j]}).sort((a,b)=>b[1]-a[1]),W1=rk('wealth'),W2=rk('wealthPc'),R1=rk('remIn'),R2=rk('remOut'),C1=rk('cab');
+  return `<p>国の富の総量と、国の境をこえて動くお金を見ます。</p>${isoSel('iso',k=>P[k]&&(P[k].wealth||P[k].cab||P[k].remIn))}
+    <h3>${esc(cN(i))}の富の総量</h3>${ys.length?`<div class="ecbig"><div><b>${usd(W[ys[ys.length-1]])}</b>${ys[ys.length-1]}年の国の富</div><div><b>${ud((W[ys[ys.length-1]]/W[ys[0]]-1)*100)} ${ecPct((W[ys[ys.length-1]]/W[ys[0]]-1)*100,0)}</b>${ys[0]}年から</div>${c.wealthPc?`<div><b>${usd(lastY(c.wealthPc)[1])}</b>1人あたり</div>`:''}</div>${line(ys,ys.map(y=>W[y]),usd)}<p class="k">建物・道路・機械、土地や資源、働く人が将来生み出す収入、国外の資産から借金を引いた分を足した推計。お金持ちの預金の合計ではありません。物価の影響を除いた2019年のドルで、いまのところ2020年が最新です。</p>`:'<p class="k">この国の推計はありません。</p>'}
+    <h3>1年に動いたお金</h3>${c.cab?`<div class="ecbig"><div><b>${ud(c.cab[1])} ${usd(c.cab[1])}</b>国外との取引の差し引き（経常収支・${c.cab[0]}年）<small>${c.cab[1]>=0?'国外から多く受け取った':'国外へ多く支払った'}</small></div></div>`:''}${fl.length?hbar(fl):''}<p class="k">右（青）は国に入ったお金、左（橙）は国から出たお金。投資の向きが逆に出るのは、引き上げた額のほうが多かった年です。</p>
+    <h3>世界で見ると</h3><div class="ec2"><div><p class="k">富の総量が大きい国</p>${hbar(W1.slice(0,10))}</div><div><p class="k">1人あたりの富が大きい国</p>${hbar(W2.slice(0,10))}</div><div><p class="k">国外との取引で多く受け取った国</p>${hbar(C1.slice(0,10))}</div><div><p class="k">多く支払った国</p>${hbar(C1.slice(-10).reverse())}</div><div><p class="k">送金を多く受け取る国</p>${hbar(R1.slice(0,10))}</div><div><p class="k">送金が多く出ていく国</p>${hbar(R2.slice(0,10))}</div></div>
+    <p class="k">「どの国からどの国へ」の富の移動は、登録なしで使える最新の統計がなく、国ごとの出入りだけを示しています。会社が税の軽い国に利益を移すお金の動きは、直接投資の数字を大きく見せることがあります。</p>
+    <p class="k">出典：<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界銀行</a>（World Development Indicators、Wealth Accounts、CC BY 4.0）</p>${ecNav('ec-wealth')}`}
+
+// 産業 ----------------------------------------------------------------
+const YS=['農林漁業','鉱業・電気・水道','製造業','建設','商業・飲食・宿泊','運輸・通信','そのほかのサービス'];
+const HS=[['A','農林漁業'],['BTE','鉱工業・電気・水道'],['C','└ うち製造業'],['F','建設'],['GTI','商業・運輸・飲食・宿泊'],['J','情報・通信'],['K','金融・保険'],['L','不動産'],['M_N','専門・事務サービス'],['OTQ','公務・教育・医療'],['RTU','娯楽・そのほか']];
+function indView(){const w=ecNeed('industry','nations');if(w)return w;const I=ED.industry,i=EC.iso,c=I.c[i],half=EC.hy==='h'&&c&&c.h;
+  let h=`<p>どの産業が、どれだけの価値を生み出したか。売上ではなく、仕入れを引いて新しく生み出した分（付加価値）です。</p>${isoSel('iso',k=>I.c[k])}${chips('hy',[['y','1年ごと'],['h','半期ごと']])}`;
+  if(!c)return h+'<p>この国の統計はありません。</p>'+ecNav('ec-industry');
+  if(EC.hy==='h'&&!c.h)h+=`<p class="k">${esc(cN(i))}の半期の値は、公開の統計にないため、1年ごとの値を出しています。半期があるのは${Object.values(I.c).filter(x=>x.h).length}か国です。</p>`;
+  const P=half?c.h.p.map(p=>p.slice(0,4)+(p.endsWith('H1')?'年前半':'年後半')):I.years.map(y=>y+'年'),st=half?2:1,un=half?v=>num(v/(c.h.cur==='JPY'?1000:1))+(c.h.cur==='JPY'?'兆円':'0億 '+c.h.cur):v=>usd(v*1e9);
+  const uh=half&&c.h.cur!=='JPY'?v=>v>=1000?(v/1000).toFixed(v>=1e4?0:1)+'兆 '+c.h.cur:num(v*10)+'億 '+c.h.cur:un;
+  const S=half?HS.filter(s=>c.h.v[s[0]]).map(s=>[s[1],c.h.v[s[0]]]):YS.map((n,k)=>[n,c.y[k]]),T=half?c.h.v._T:c.gdp,L=P.length-1,tot=T[L];
+  const rows=S.map(([n,v])=>{const z=v[L],a=v[L-st];return{n,v,z,g:z!=null&&a?(z/a-1)*100:null,s:z!=null?z/tot*100:null}}),mx=Math.max(...rows.map(r=>r.z||0));
+  const sp=v=>{const p=v.map((y,x)=>[x,y]).filter(a=>a[1]!=null);if(p.length<2)return '';const lo=Math.min(...p.map(a=>a[1])),hi=Math.max(...p.map(a=>a[1])),X=x=>2+x/(v.length-1)*86,Y=y=>22-(hi===lo?.5:(y-lo)/(hi-lo))*18;return `<svg class="ecsp" viewBox="0 0 90 26" aria-hidden="true"><path d="M${p.map(a=>X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('L')}" fill="none" stroke="#4f9dff" stroke-width="2"/><circle cx="${X(p[p.length-1][0])}" cy="${Y(p[p.length-1][1])}" r="3" fill="#4f9dff"/></svg>`};
+  h+=`<h3>${esc(cN(i))}　${P[L]}</h3><div class="ecbig"><div><b>${uh(tot)}</b>${half?'全産業の付加価値':'国内総生産（GDP）'}</div><div><b>${ud((T[L]/T[L-st]-1)*100)} ${ecPct((T[L]/T[L-st]-1)*100)}</b>${half?'前の年の同じ半期から':'前の年から'}</div></div>
+    <div class="ind">${rows.map(r=>`<div class="indr"><span>${esc(r.n)}</span><i><u class="p" style="width:${((r.z||0)/mx*100).toFixed(1)}%"></u></i><b>${r.z==null?'—':uh(r.z)}</b><em>${r.s==null?'':r.s.toFixed(1)+'%'}</em><em>${r.g==null?'':ud(r.g)+' '+ecPct(r.g)}</em>${sp(r.v)}</div>`).join('')}</div><p class="k">左から、額・全体に占める割合・${half?'前の年の同じ半期':'前の年'}からの変化・${P[0]}からの動き。</p>
+    <details><summary>${half?'半期':'年'}ごとの値を表で見る</summary><div class="ecw"><table class="lt"><thead><tr><th>産業</th>${P.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${[...S,[half?'全産業':'GDP',T]].map(([n,v])=>`<tr><td class="nw"><b>${esc(n)}</b></td>${v.map(x=>`<td class="nw">${x==null?'—':uh(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  h+=half?`<p class="k">その国の通貨で、物価の影響を含んだ額です。季節で上下するので、前の半期ではなく、前の年の同じ半期と比べています。${c.h.adj==='Y'?'この国は季節の影響をならした値です。':''}新しい期は、あとで改定されます。</p>`
+    :`<p class="k">ドルに直した額なので、通貨が安くなると、中身が同じでも減って見えます（日本の近年の減り方には円安が含まれます）。その国の通貨での動きは「半期ごと」で見られます。産業の合計とGDPは、税などの分だけずれます。</p>`;
+  return h+`<p class="k">出典：<a href="https://unstats.un.org/unsd/snaama/" target="_blank" rel="noopener">国連統計部 National Accounts</a>（1年ごと）、<a href="https://data-explorer.oecd.org/" target="_blank" rel="noopener">OECD Quarterly National Accounts</a>（四半期を2つ足して半期に）</p>${i==='JPN'?'<button class="ecb" data-go="jp">日本の産業をくわしく見る</button>':''}${ecNav('ec-industry')}`}
+
+// 株価 ----------------------------------------------------------------
+// 株価は取引所の許可なく配れないので、こちらでは保存せず、TradingView が配っている無料の埋め込み部品を、押されたときだけ読み込む
+const MK={USA:'america',CHN:'china',IND:'india',DEU:'germany',CAN:'canada',AUS:'australia',BRA:'brazil',TWN:'taiwan',IDN:'indonesia',VNM:'vietnam',LKA:'srilanka',ITA:'italy',ESP:'spain',CHE:'switzerland',DNK:'denmark',FIN:'finland',ISL:'iceland',POL:'poland',CZE:'czech',HUN:'hungary',ROU:'romania',GRC:'greece',TUR:'turkey',AUT:'austria',ISR:'israel',ARE:'uae',KWT:'kuwait',EGY:'egypt',MAR:'morocco',ARG:'argentina',CHL:'chile',COL:'colombia',MEX:'mexico'};
+// 取引所の決まりで埋め込みでは出せない国は、同社の順位のページへ案内する（指定しても米国株に置き換わってしまうため。2026-12-25に1か国ずつ確認）
+const ML={JPN:'japan',GBR:'united-kingdom',FRA:'france',PRT:'portugal',HKG:'hong-kong',KOR:'korea',NOR:'norway',ZAF:'south-africa',SAU:'ksa',PER:'peru',MYS:'malaysia',PHL:'philippines',SGP:'singapore',THA:'thailand',NZL:'new-zealand',PAK:'pakistan',BEL:'belgium',BGD:'bangladesh',SWE:'sweden',NLD:'netherlands',KEN:'kenya',QAT:'qatar',NGA:'nigeria',BHR:'bahrain'},hasMk=k=>!!(MK[k]||ML[k]);
+const SCR=[['most_volatile','値動きが大きい'],['top_gainers','値上がり'],['top_losers','値下がり']];
+function stockView(){const w=ecNeed('fx','nations');if(w)return w;const i=hasMk(EC.mkt)?EC.mkt:'JPN',cu=ED.nations[i][1],vs=cu==='USD'?'EUR':'USD',m=fxChg(cu,vs,'m1'),ns=NW?NW.clusters.filter(c=>c.iso===i).slice(0,6):[];
+  return `<p>選んだ国で、きょう値動きの大きい会社を上から10社ほど表示し、動いた理由の手がかりを探します。</p>${isoSel('mkt',hasMk)}${chips('scr',SCR)}
+    ${ML[i]?`<a class="ecb ecl2" href="https://jp.tradingview.com/markets/stocks-${ML[i]}/market-movers-${{most_volatile:'most-volatile',top_gainers:'gainers',top_losers:'losers'}[EC.scr]}/" target="_blank" rel="noopener">${esc(cN(i))}の「${SCR.find(x=>x[0]===EC.scr)[1]}」会社の順位を開く（TradingView）</a><p class="k">${esc(cN(i))}の株価は、取引所の決まりで、このページの中には表示できません。別の画面で順位が開きます。</p>`:`<div id="tvBox"><button class="ecb" data-go="tv">${esc(cN(i))}の一覧を表示する</button><p class="k">押すと、TradingView（株価の情報を配る会社）の部品を読み込みます。そのとき、あなたの接続の情報が同社に渡ります。</p></div>`}
+    <p class="k">値動きの大きい順では、取引の少ない小さな会社や、値段がとても安い株が上に来やすくなります。一覧に出る「買い」「売り」は同社の自動計算で、このサイトの意見ではありません。</p>
+    <h3>動いた理由の手がかり</h3><p>一覧で気になった会社の名前を入れると、その会社の報道を探せます。証券コードではなく社名で、英語の社名も試すと見つかりやすくなります。</p>
+    <div class="ecf"><label class="ecs" style="flex:1">会社の名前<input data-ecs="q" type="text" maxlength="60" value="${esc(EC.q)}" placeholder="例：Toyota"></label><button class="ecb" data-go="why">報道を探す</button></div><div id="whyBox"></div>
+    <h3>${esc(cN(i))}全体で起きていること</h3>${m==null?'':`<div class="ecbig"><div><b>${ud(m,.5)} ${ecPct(m)}</b>${esc(curN(cu))}の1か月の動き（${esc(curN(vs))}に対して）<small>${Math.abs(m)<1?'大きな動きはありません':m<0?'通貨安は、輸出する会社に追い風、輸入に頼る会社に向かい風になりやすい':'通貨高は、輸入に頼る会社に追い風、輸出する会社に向かい風になりやすい'}</small></div></div>`}
+    ${ns.length?ns.map(c=>`<div class="arow" data-nc="${esc(c.id)}"><b>${esc(catJa(c.cat))}<br><span class="k">${esc(ncPlace(c))}・記事 ${c.n}件</span></b><span class="tag">${esc(catFlow(c.cat))}</span></div>`).join(''):'<p class="k">直近24時間の報道の束はありません。</p>'}
+    <details><summary>株価が大きく動く、よくある理由</summary><div class="nart"><b>会社の中のこと</b><br>決算、業績予想の変更、新製品や薬の承認、不祥事、買収や合併、増資（株が増えて1株の値打ちが薄まる）</div><div class="nart"><b>外から来ること</b><br>金利、為替、原材料の値段、規制や関税、災害、同じ業界の会社の発表</div><div class="nart"><b>中身とは別の、見かけの動き</b><br>株式分割や併合、取引が少なく少しの売り買いで動いた、短期の売買の集中</div></details>
+    <p class="k">報道と値動きが同じ日に重なっても、それが原因とは限りません。このページは売り買いを勧めるものではありません。株価は遅れて表示されることがあります。</p>${ecNav('ec-stock')}`}
+function loadTv(){const i=EC.mkt,b=$('tvBox');if(!b||!MK[i])return;b.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget" style="height:528px"></div></div><div class="k" style="padding:6px 0 10px"><a href="https://jp.tradingview.com/" rel="noopener nofollow" target="_blank">株価の提供：TradingView</a></div>';
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-screener.js';s.async=true;s.onerror=()=>{b.innerHTML='<p>株価の部品を読み込めませんでした。広告を止める機能が止めていることがあります。</p>'};
+  s.textContent=JSON.stringify({width:'100%',height:528,defaultColumn:'overview',defaultScreen:EC.scr,market:MK[i],showToolbar:false,colorTheme:'dark',isTransparent:false,locale:'ja'});b.firstChild.append(s)}
+async function loadWhy(){const b=$('whyBox'),q=EC.q.replace(/["()]/g,' ').trim();if(!b)return;if(q.length<2){b.innerHTML='<p class="k">2文字以上で入れてください。</p>';return}
+  const g=(l,x,w)=>'https://news.google.com/search?q='+encodeURIComponent(q+' '+w)+'&hl='+l+'&gl='+x,seen=new Set(),low=q.toLowerCase();
+  const art=(u,t,d,at)=>`<div class="nart"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><br><span class="k">${esc(d||'')}${at?'・'+esc(jst(at)):''}</span></div>`,ok=x=>x&&x.title&&/^https?:/.test(x.url)&&!seen.has(x.title)&&seen.add(x.title);
+  // 1. ニュース検索へのリンク（いつでも開ける） 2. 手元に集めた記事 3. GDELT の検索（混み合うと断られるので、補助）
+  const own=[...(NW?NW.clusters.flatMap(c=>c.arts||[]):[]),...(LC?Object.values(LC.countries||{}).flatMap(c=>Array.isArray(c)?c:c.items||[]):[])].filter(x=>x.title&&x.title.toLowerCase().includes(low)&&ok(x)).slice(0,8);
+  b.innerHTML=`<div class="ecch"><a class="ecb ecl2" href="${esc(g('ja','JP','株価'))}" target="_blank" rel="noopener">日本語のニュースで探す</a><a class="ecb ecl2" href="${esc(g('en','US','shares'))}" target="_blank" rel="noopener">英語のニュースで探す</a></div>${own.length?'<p class="k">この観測室が集めた記事</p>'+own.map(x=>art(x.url,x.title,x.domain||x.dom)).join(''):''}<div id="whyG"><p class="k">世界の報道も探しています…（10秒ほどかかることがあります）</p></div>`;
+  const d=$('whyG');try{const r=await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent('"'+q+'"')}&mode=artlist&maxrecords=40&timespan=7d&sort=hybridrel&format=json`,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;const j=JSON.parse(await r.text()),xs=(j.articles||[]).filter(ok).slice(0,12);
+    d.innerHTML=xs.length?'<p class="k">直近7日の世界の報道（GDELT）</p>'+xs.map(x=>art(x.url,x.title,x.domain,(x.seendate||'').replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/,'$1-$2-$3T$4:$5:$6Z'))).join(''):'<p class="k">直近7日の世界の報道には、見つかりませんでした。</p>'}
+  catch(e){d.innerHTML='<p class="k">世界の報道の検索（GDELT）は、いま混み合っていて使えません。上のニュース検索をお使いください。</p>'}}
+
+Object.assign(VIEWS,{'ec-fx':['通貨の比較',fxView],'ec-people':['人口と人の移動',peopleView],'ec-wealth':['富の量と移動',wealthView],'ec-industry':['産業が生み出した価値',indView],'ec-stock':['株価の動いた会社',stockView]});
+const ecClick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;if(v==='fxmap')fxOnGlobe();else if(v==='arcs')arcsOnGlobe();else if(v==='tv')loadTv();else if(v==='why')loadWhy();else{if(g.dataset.iso){EC.iso=g.dataset.iso;if(hasMk(EC.iso))EC.mkt=EC.iso;ecKeep()}else if(v==='ec-stock'&&hasMk(EC.iso)&&view!=='ec-stock')EC.mkt=EC.iso;showView(v)}return}
+  const c=e.target.closest('[data-ec]');if(c&&!e.target.closest('a')){EC[c.dataset.ec]=c.dataset.v;ecKeep();showView(view);if(c.dataset.ec==='scr')loadTv();if(c.classList.contains('hbr'))$('sheet').scrollTop=0}};
+$('shB').addEventListener('click',ecClick);$('pBody').addEventListener('click',ecClick);
+$('shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.ecs==='q')loadWhy();else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hbr')){e.preventDefault();e.target.click()}});
+$('shB').addEventListener('change',e=>{const k=e.target.dataset.ecs;if(!k||k==='q')return;EC[k]=k==='amt'?Math.min(1e12,Math.max(1,+e.target.value||10000)):e.target.value;ecKeep();showView(view)});
+$('shB').addEventListener('input',e=>{if(e.target.dataset.ecs==='q')EC.q=e.target.value});
+const ecFor=i=>i?`<p class="k" style="margin:4px 0 6px">この国の経済</p><div class="ecch">${[['ec-people','人口と移動'],['ec-wealth','富'],['ec-industry','産業'],...(hasMk(i)?[['ec-stock','株価']]:[])].map(([v,t])=>`<button data-go="${v}" data-iso="${i}">${t}</button>`).join('')}</div>`:'';
 
 fetch('countries.json').then(r=>r.json()).then(g=>{
   feats=g.features.filter(f=>f.properties.iso!=='ATA');

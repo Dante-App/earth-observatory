@@ -28,6 +28,11 @@
 | `data/outlet-map.json` | 国ごとのまとめ（画面用） |
 | `data/local.json` | 現地メディアの RSS から集めた見出し（直近7日、国ごと）と、媒体ごとの読めたかどうか |
 | `data/analysis.json` | 滞りの分析（AI が書いたもの。判定と、くわしく調べた件） |
+| `data/fx.json` | 約150の通貨のレート（いまと、1か月〜10年前） |
+| `data/people.json` | 国ごとの人口・移動の差し引き・送金・投資・国の富 |
+| `data/migration.json` | どこで生まれた人がどこに住むか、難民の出身と行き先 |
+| `data/industry.json` | 産業ごとの付加価値（1年ごと・半期ごと） |
+| `data/nations.json` | 国の略号・通貨・位置（mledoze/countries、ODbL） |
 | `data/solutions.json` | 解決の実例（課題・手段・結果・論文・関わった企業や機関） |
 | `data/paper-metrics.json` | 論文の引用・雑誌・撤回・著者の所属・資金の記録（OpenAlex から） |
 | `scripts/paper-metrics.mjs` | 上の記録を集め直す |
@@ -47,6 +52,10 @@
 | `scripts/country-codes.json` | 国別ドメインと国コードの対応（Wikidata） |
 | `scripts/fetch-reliefweb.mjs` | 人道機関の報告の収集スクリプト |
 | `scripts/fetch-local.mjs` | 現地メディアの RSS の収集スクリプト |
+| `scripts/fetch-fx.mjs` | 通貨のレートの収集（Frankfurter、6時間ごと） |
+| `scripts/fetch-economy.mjs` | 人口・移動・富・産業の収集（世界銀行、国連、UNHCR、OECD、7日ごと） |
+| `scripts/xlsx.mjs` | 国連の表（.xlsx）を読む道具 |
+| `scripts/countries.json` | 国の番号と通貨の対応表（収集用） |
 | `scripts/local-feeds.txt` | 直接読む現地メディアの一覧。足すときは確かめることを守って1行足す |
 | `scripts/local-feeds.mjs` | 上の一覧を読む部品 |
 | `.github/workflows/collect.yml` | 1時間ごとに収集スクリプトを動かす設定（GitHub Actions） |
@@ -62,6 +71,9 @@ GitHub Actions が毎時17分ごろ、次の4つのスクリプトを実行し�
 - `outlets.mjs`：媒体の国は、手での修正、国別ドメイン、GDELT の2018年の一覧、Wikidata の順に調べます。2018年の一覧は「よく報じる国」からの推定なので、毎回100媒体ずつ Wikidata で確かめ、違っていれば直します。どれでもわからなければ「不明」のままにします。媒体の信頼性は判定しません。
 - `fetch-reliefweb.mjs`：[ReliefWeb](https://reliefweb.int/) の RSS から最新の報告と災害の一覧を読みます（API は事前の申請が要るため RSS を使っています）。
 - `fetch-local.mjs`：`local-feeds.txt` の現地メディアの RSS を、1媒体につき1時間に1回だけ読みます。読み取りを断っているサイト（`robots.txt` や接続の拒否）は載せていません。国ごとに24件、1つの媒体から10件まで残します（投稿の少ない媒体も、2件までは先に残します）。主題は、英語・フランス語・スペイン語・ポルトガル語の見出しの語から大まかに付けます。国営の媒体と、国外から発信している可能性のある媒体には印を付け、後者は現地メディアの数に入れません。北朝鮮は読める RSS が見つかっていません。
+- `fetch-fx.mjs`：通貨の単位を切り下げた国（シリアなど）は、前の値を新しい単位に直してから比べます。公表されるレートの種類が変わった通貨（イラン）は、その日をまたぐ比較をしません。
+- `fetch-economy.mjs`：どれかの統計が読めないときや、件数が少なすぎるときは、前の値を残します。
+- 株価は、取引所の許可なく配れないため保存していません。画面では TradingView の無料の埋め込み部品（33か国）か、同社の順位のページへのリンク（24か国）を使います。部品は、押されたときだけ読み込みます。
 
 GitHub の予約実行は混むと遅れたり飛ばされたりするため、1回の実行の中で「集める→次の毎時17分まで待つ」を約5時間半くり返し、終わる前に次の実行を自分で起動してつなぐ「リレー方式」にしています。3時間ごとの予約実行は、リレーが切れたときに再開するための保険です。止めたいときは、Actions の画面で実行中の回を取り消す（Cancel）と、次は起動されません。
 

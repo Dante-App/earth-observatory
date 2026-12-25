@@ -42,6 +42,8 @@ jobs:
             node scripts/fetch-gdelt.mjs || echo "GDELT の収集に失敗（次の回で再試行）"
             node scripts/fetch-reliefweb.mjs || echo "ReliefWeb の収集に失敗（次の回で再試行）"
             node scripts/fetch-local.mjs || echo "現地メディアの RSS の収集に失敗（次の回で再試行）"
+            node scripts/fetch-fx.mjs || echo "通貨の収集に失敗（次の回で再試行）"               # 6時間ごと
+            node scripts/fetch-economy.mjs || echo "人口・富・産業の収集に失敗（次の回で再試行）"   # 7日ごと
             git add data
             if git diff --cached --quiet; then
               echo "変更なし"
