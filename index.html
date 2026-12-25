@@ -161,6 +161,7 @@ label.opt input{width:20px;height:20px;accent-color:var(--acc)}
 .ecf{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.ecs{display:block;font-size:12px;color:var(--dim);margin:8px 0}.ecs select,.ecs input{display:block;width:100%;min-width:140px;min-height:44px;margin-top:4px;font:16px "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:#0c1426;border:1px solid var(--line);border-radius:8px;padding:0 10px}
 .ecch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ecch button,.ecb{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.ecch button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,201,77,.16);font-weight:700}.ecb{border-color:var(--acc);font-weight:700;margin:8px 0}
 .ecbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.ecbig div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;font-size:13px;color:#c5cfdf}.ecbig b{display:block;font-size:22px;color:var(--ink)}.ecbig b.up{color:#5aa5ff}.ecbig b.dn{color:#ff965a}.ecbig small{display:block;color:var(--dim)}
+.gtg{display:inline-block;font-size:12px;padding:1px 8px;margin:4px 4px 0 0;border-radius:6px;border:1px solid rgba(140,180,255,.25);color:var(--ink)}.gs1{border-color:#4f9dff}.gs2{border-style:dashed;border-color:#4f9dff}.gs3{border-style:dotted;border-color:#ffc94d}.gs4{border-color:#e08a4a}.gi summary{line-height:1.6}.gsd{border-left:3px solid #4f9dff;padding:4px 0 4px 12px;margin:8px 0;line-height:1.7}.gsd .gtg{margin-left:8px}
 .ec2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px}.hbr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;font-size:14px;border-top:1px solid rgba(140,180,255,.08)}.hbr[data-ec]{cursor:pointer}.hbr[data-ec]:hover span{color:var(--acc)}.hbr small{display:block;font-size:12px;color:var(--dim)}.hbr b{white-space:nowrap}.hbr i{grid-column:1/-1;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.05)}.hbr u,.indr u{position:absolute;top:0;bottom:0;border-radius:3px;min-width:2px}.hbr u.p,.indr u.p{background:#4f9dff}.hbr u.n{background:#f7854a}.hbr s{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#7d89a6}
 .ecl2{display:inline-flex;align-items:center;text-decoration:none}.ecl{width:100%;height:auto;display:block;margin:6px 0}.ecl text{fill:#c5cfdf;font-size:13px}.ecw{overflow-x:auto}.ecw th,.ecw td{padding:6px 8px!important;font-size:13px}
 .indr{display:grid;grid-template-columns:1fr auto auto auto 90px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.indr span{grid-column:1/-1}.indr i{position:relative;height:8px;border-radius:3px;background:rgba(255,255,255,.05)}.indr em{font-style:normal;font-size:13px;color:#c5cfdf;white-space:nowrap}.indr b{white-space:nowrap}.ecsp{width:90px;height:26px}
@@ -645,12 +646,12 @@ const IC={
   mission:'<path d="M4 20 20 12 4 4l3 8-3 8z"/><path d="M7 12h6"/>',
   log:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
   outlets:'<circle cx="12" cy="18" r="2"/><path d="M12 16V9M8.5 12a5 5 0 0 1 0-7M15.5 12a5 5 0 0 0 0-7M5.5 14.5a9 9 0 0 1 0-12M18.5 14.5a9 9 0 0 0 0-12"/>',
-  'ec-fx':'<path d="M4 8h14l-4-4M20 16H6l4 4"/>','ec-people':'<circle cx="8" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 9h6M18 6l3 3-3 3"/>','ec-wealth':'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','ec-industry':'<path d="M3 20V10l6 4v-4l6 4V4h6v16z"/>','ec-stock':'<path d="M6 4v16M6 8h3v6H3V8zM17 3v18M17 9h3v7h-6V9z"/>',
+  'ec-gap':'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>','ec-fx':'<path d="M4 8h14l-4-4M20 16H6l4 4"/>','ec-people':'<circle cx="8" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 9h6M18 6l3 3-3 3"/>','ec-wealth':'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','ec-industry':'<path d="M3 20V10l6 4v-4l6 4V4h6v16z"/>','ec-stock':'<path d="M6 4v16M6 8h3v6H3V8zM17 3v18M17 9h3v7h-6V9z"/>',
   solved:'<path d="M4 12l5 5L20 6"/><path d="M4 20h16"/>',
   analysis:'<path d="M3 7c4 0 4 3 7 3M3 17c4 0 4-3 7-3"/><path d="M10 12h11M18 9l3 3-3 3"/>',
   about:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
-const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["outlets","現地メディア","どの国の声が届き、どの国が空白か"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["ec-fx","通貨の比較","基準の通貨から見て、増えたか減ったか"],["ec-people","人口と人の移動","どこからどこへ、増減と難民"],["ec-wealth","富の量と移動","国の富・送金・投資の出入り"],["ec-industry","産業の価値","産業別に、1年・半期ごと"],["ec-stock","株価の動いた会社","値動きの大きい10社と理由の手がかり"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["solved","解決の実例","過去の課題を、何が解いたか"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
+const MENU=[["lab","分析室","重要度・緊急度・影響力で見る"],["issues","課題一覧","登録済みの課題を国ごとに"],["frame","問題の地図","物質と情報の過不足で見る"],["flow","流れと障害","何が問題を止めているか・相関図"],["jp","日本の産業","経済規模・働く人・つながり・法律"],["alerts","災害警報","GDACSから1時間ごとに自動収集"],["analysis","滞りの分析","報道から滞りを見つけ、枠組みと式で読む"],["news","世界の報道","多言語の報道を出来事ごとに束ねて"],["outlets","現地メディア","どの国の声が届き、どの国が空白か"],["relief","人道機関の報告","ReliefWebの報告と進行中の災害"],["ec-gap","よその国との違い","商品とサービスの差・要因・起業の種"],["ec-fx","通貨の比較","基準の通貨から見て、増えたか減ったか"],["ec-people","人口と人の移動","どこからどこへ、増減と難民"],["ec-wealth","富の量と移動","国の富・送金・投資の出入り"],["ec-industry","産業の価値","産業別に、1年・半期ごと"],["ec-stock","株価の動いた会社","値動きの大きい10社と理由の手がかり"],["law","法と条約","関係する条約・法律"],["future","これからの見通し","大きくなる・小さくなる・生じうる"],["solved","解決の実例","過去の課題を、何が解いたか"],["sols","解決策ライブラリ","技術・道具・仕組み"],["papers","論文・技術","解決の糸口になる研究"],["hist","歴史年表","国と地域の歩み"],"-",["mission","指令を出す","解いてほしい問題を伝える"],["log","収集の記録","1時間ごとの収集状況"],"-",["about","このサービスについて","なぜ作るのか"],["settings","表示の設定","自転・色分け"]];
 $('menu').innerHTML=MENU.map(m=>m==='-'?'<hr>':`<button data-v="${m[0]}"><svg viewBox="0 0 24 24">${IC[m[0]]}</svg><span>${m[1]}<small>${m[2]}</small></span></button>`).join('');
 const setMenu=on=>{$('menu').classList.toggle('on',on);$('menuBtn').setAttribute('aria-expanded',on)};
 $('menuBtn').onclick=()=>setMenu(!$('menu').classList.contains('on'));
@@ -1169,7 +1170,7 @@ tick();setInterval(tick,1000);
 
 // ---- 経済：通貨・人口と移動・富・産業・株価 ----
 // データは scripts/fetch-fx.mjs（6時間ごと）と scripts/fetch-economy.mjs（7日ごと）が集める。開いたときに読み込む
-const EC=Object.assign({iso:'JPN',base:'JPY',per:'y1',amt:10000,hy:'y',scr:'most_volatile',mkt:'JPN',q:''},(()=>{try{return JSON.parse(localStorage.getItem('ec')||'{}')}catch(e){return {}}})()),ED={};
+const EC=Object.assign({iso:'JPN',base:'JPY',per:'y1',amt:10000,hy:'y',scr:'most_volatile',mkt:'JPN',q:'',gax:'JPN',gvs:'',gtab:'item'},(()=>{try{return JSON.parse(localStorage.getItem('ec')||'{}')}catch(e){return {}}})()),ED={};
 const ecKeep=()=>{try{localStorage.setItem('ec',JSON.stringify({...EC,q:''}))}catch(e){}};
 const ecBusy={};
 function ecNeed(...fs){const lack=fs.filter(f=>!ED[f]);if(!lack.length)return null;const key=lack.join();if(ecBusy[key]==='ng')return '<p>データを読み込めませんでした。少し待ってから開き直してください。</p>';
@@ -1305,14 +1306,53 @@ async function loadWhy(){const b=$('whyBox'),q=EC.q.replace(/["()]/g,' ').trim()
     d.innerHTML=xs.length?'<p class="k">直近7日の世界の報道（GDELT）</p>'+xs.map(x=>art(x.url,x.title,x.domain,(x.seendate||'').replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/,'$1-$2-$3T$4:$5:$6Z'))).join(''):'<p class="k">直近7日の世界の報道には、見つかりませんでした。</p>'}
   catch(e){d.innerHTML='<p class="k">世界の報道の検索（GDELT）は、いま混み合っていて使えません。上のニュース検索をお使いください。</p>'}}
 
-Object.assign(VIEWS,{'ec-fx':['通貨の比較',fxView],'ec-people':['人口と人の移動',peopleView],'ec-wealth':['富の量と移動',wealthView],'ec-industry':['産業が生み出した価値',indView],'ec-stock':['株価の動いた会社',stockView]});
-const ecClick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;if(v==='fxmap')fxOnGlobe();else if(v==='arcs')arcsOnGlobe();else if(v==='tv')loadTv();else if(v==='why')loadWhy();else{if(g.dataset.iso){EC.iso=g.dataset.iso;if(hasMk(EC.iso))EC.mkt=EC.iso;ecKeep()}else if(v==='ec-stock'&&hasMk(EC.iso)&&view!=='ec-stock')EC.mkt=EC.iso;showView(v)}return}
+// よその国との違い（商品・サービス） ---------------------------------------
+const GST={'ある':'gs1','一部だけ':'gs2','これから':'gs3','ない':'gs4'},GDG=['電子空間だけで解ける','一部は解ける','現物や制度が要る'];
+const gMed=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(s[(n-1)>>1]+s[n>>1])/2:null};
+const gSel=(k,t,has,first)=>`<label class="ecs">${t}<select data-ecs="${k}">${first?`<option value="">${first}</option>`:''}${Object.keys(ED.nations).filter(has).map(i=>[i,cN(i)]).sort((a,b)=>a[1].localeCompare(b[1],'ja')).map(([i,n])=>`<option value="${i}"${EC[k]===i?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+const gTag=(i,s)=>`<span class="gtg ${GST[s.v]}">${esc(cN(i))}：${esc(s.v)}</span>`;
+const gSrc=x=>`<p class="k">出典：${x.sources.map((s,n)=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${n+1}. ${esc(new URL(s.url).hostname.replace(/^www\./,''))}</a>${s.read?'':'（要約だけで確認）'}`).join('、')}</p>`;
+const gSeed=x=>{const s=x.seed;return `<div class="gsd"><b>種：${esc(s.idea)}</b><span class="gtg ${['gs1','gs2','gs4'][GDG.indexOf(s.digital)]}">${esc(s.digital)}</span><br><span class="k">最初に確かめること：</span>${esc(s.first)}<br><span class="k">壁：</span>${esc(s.wall)}</div>`};
+const gItem=(x,ax,vs)=>{const me=x.status[ax],o=Object.entries(x.status).filter(([i])=>i!==ax).sort((a,b)=>(b[0]===vs)-(a[0]===vs));
+  return `<details class="gi"><summary><b>${esc(x.title)}</b> <span class="k">${esc(x.kind)}・${esc(x.field)}</span><br>${me?gTag(ax,me):''}${o.slice(0,4).map(([i,s])=>gTag(i,s)).join('')}${o.length>4?`<span class="k"> ほか${o.length-4}か国</span>`:''}</summary>
+    <p>${esc(x.what)}</p>${x.closed?`<p><b>差が縮まった例：</b>${esc(x.closed)}</p>`:''}
+    ${[...(me?[[ax,me]]:[]),...o].filter(([,s])=>s.note).map(([i,s])=>`<div class="nart"><b>${esc(cN(i))}（${esc(s.v)}）</b><br>${esc(s.note)}</div>`).join('')}${x.more?`<p class="k">${esc(x.more)}</p>`:''}
+    <h4>違いが生まれた要因</h4>${x.causes.map(c=>`<div class="nart"><span class="tag">${esc(c.kind)}</span> ${esc(c.text)}<br><span class="k">${esc(c.sure)}${c.src!=null&&x.sources[c.src]?`（出典${c.src+1}）`:''}</span></div>`).join('')}
+    <h4>起業の種</h4>${gSeed(x)}${gSrc(x)}</details>`};
+const gGrp=(t,xs,ax,vs,none)=>`<h3>${t}<span class="k">　${xs.length}件</span></h3>${xs.map(x=>gItem(x,ax,vs)).join('')||`<p class="k">${none}</p>`}`;
+function gItems(ax,vs){const A=ED.gaps.items,n=esc(cN(ax)),v=x=>x.status[ax]&&x.status[ax].v,live=A.filter(x=>!x.closed);
+  const both=vs?live.filter(x=>x.status[ax]&&x.status[vs]&&v(x)!==x.status[vs].v):[],rest=live.filter(x=>!both.includes(x));
+  return `${vs?gGrp(`${n}と${esc(cN(vs))}で違う`,both,ax,vs,'この2か国の違いとして調べ終えた物は、まだありません。「数字で見る違い」では比べられます。'):''}
+    ${gGrp(`${n}にある`,rest.filter(x=>v(x)==='ある'),ax,vs,'調べ終えた物は、まだありません。')}
+    ${gGrp(`${n}にない・一部だけ・これから`,rest.filter(x=>v(x)&&v(x)!=='ある'),ax,vs,'調べ終えた物は、まだありません。')}
+    ${gGrp('最近、差が縮まった',A.filter(x=>x.closed&&v(x)),ax,vs,'調べ終えた物は、まだありません。')}
+    <details><summary>${n}にあるかを、まだ調べていない物（${A.filter(x=>!v(x)).length}件）</summary>${A.filter(x=>!v(x)).map(x=>gItem(x,ax,vs)).join('')}</details>
+    <p class="k">1件ずつ資料に当たって調べた${A.length}件です。日本を中心に選んだので、ほかの国を軸にすると「まだ調べていない」が多くなります。</p>`}
+const gPl=()=>{if(ED.gpl)return ED.gpl;const P=ED.places,me=P.kinds.map((_,k)=>gMed(Object.values(P.c).map(c=>c.v[k]/c.n)));return ED.gpl=me};
+function gNums(ax,vs){const H=ED.habits,P=ED.places,n=esc(cN(ax)),on=vs?esc(cN(vs)):'世界の真ん中の国',h=H.c[ax],o=vs&&H.c[vs];let r='';
+  const rows=h?H.q.map(([,t],k)=>{const a=h[k],b=vs?(o&&o[k]):[gMed(Object.values(H.c).map(c=>c[k]&&c[k][0]).filter(z=>z!=null))];return a&&b?[t,a[0]-b[0],`${a[0].toFixed(0)}%<span class="k"> / ${b[0].toFixed(0)}%</span>`,`${a[1]}年${vs&&b[1]!==a[1]?`（相手は${b[1]}年）`:''}`]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]):[];
+  r+=`<h3>お金とネットの使い方</h3><p class="k">15歳以上の人のうち、何%がそうしているか。左が${n}、右が${on}。棒は差で、右（青）は${n}のほうが多く、左（橙）は少ない。</p>${rows.length?hbar(rows):'<p class="k">この組み合わせの調査はありません。</p>'}`;
+  const p=P.c[ax],q=vs?P.c[vs]:null,M=gPl();r+=`<h3>町にある店と設備</h3>`;
+  if(!p||(vs&&!q))return r+`<p class="k">${p?esc(cN(vs)):n}は、地図の書き込みが少なく比べられません。</p>`+gNote();
+  const pm=v=>v*1e4>=10?Math.round(v*1e4).toLocaleString():(v*1e4).toFixed(1),L=P.kinds.map(([,t],k)=>{const a=p.v[k]/p.n,b=vs?q.v[k]/q.n:M[k];return{t,a,b,c:p.v[k],oc:vs?q.v[k]:null}}),e=.00002,rt=x=>(x.a+e)/(x.b+e);
+  const hi=L.filter(x=>x.c>=20&&x.a>=.0003&&rt(x)>=2).sort((a,b)=>rt(b)-rt(a)).slice(0,12),lo=L.filter(x=>x.b>=.0008&&rt(x)<=.5).sort((a,b)=>rt(a)-rt(b)).slice(0,12);
+  const li=(xs,up)=>xs.map(x=>{const k=up?rt(x):1/rt(x);return `<div class="hbr"><span>${esc(x.t)}<small>1万か所のうち ${pm(x.a)} / ${pm(x.b)}</small></span><b>${x.a===0||x.b===0?(up?'相手にほぼない':'ほぼない'):(k>=10?Math.round(k):k.toFixed(1))+(up?'倍':'分の1')}</b></div>`}).join('')||'<p class="k">大きな違いはありません。</p>';
+  return r+`<p class="k">地図に書き込まれた店と設備1万か所のうち、何か所あるか。左が${n}、右が${on}。</p><div class="ec2"><div><h4>${n}に目立って多い</h4>${li(hi,1)}</div><div><h4>${n}では目立って少ない</h4>${li(lo,0)}</div></div>${[ax,vs].filter(i=>i&&P.c[i].with>1).map(i=>`<p class="k">${esc(cN(i))}の店と設備は、${Object.keys(P.c).filter(j=>P.c[j].n===P.c[i].n&&P.c[j].with>1).map(j=>esc(cN(j))).join('・')}をまとめた数です。</p>`).join('')}`+gNote()}
+const gNote=()=>`<p class="k">店と設備は、有志が作る地図（OpenStreetMap）の数です。書き込む人の多さや分け方の癖が国ごとに違うので、「少ない」は「書き込まれていないだけ」のことがあります。手がかりとして使い、決める前に別の資料で確かめてください。日本語名は近い物に当てはめています（例：居酒屋はパブに含まれます）。</p>
+  <p class="k">出典：<a href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener">世界銀行 Global Findex</a>（高所得国では聞かれていない問いがあります）、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（<a href="https://taginfo.geofabrik.de/" target="_blank" rel="noopener">Geofabrik taginfo</a>、${esc(ED.places.fetchedAt.slice(0,10))}）</p>`;
+function gSeeds(ax){const A=ED.gaps.items;return `<p>違いの一つひとつから考えた、事業の種です。Claude が考えた案で、<b>同じ事業をする会社があるか、払う人がいるかは、まだ調べていません</b>。</p>${GDG.map(d=>{const xs=A.filter(x=>x.seed.digital===d);return xs.length?`<h3>${d}<span class="k">　${xs.length}件</span></h3>${xs.map(x=>`<div class="nart"><span class="k">もとの違い：${esc(x.title)}</span>${gSeed(x)}</div>`).join('')}`:''}).join('')}`}
+function gapView(){const w=ecNeed('gaps','habits','places','nations');if(w)return w;const has=i=>!!(ED.habits.c[i]||ED.places.c[i]||ED.gaps.items.some(x=>x.status[i])),ax=has(EC.gax)?EC.gax:'JPN',vs=EC.gvs&&EC.gvs!==ax&&has(EC.gvs)?EC.gvs:'';EC.gax=ax;EC.gvs=vs;
+  return `<p>軸にする国を選ぶと、ほかの国との商品・サービスの違いと、その要因が見えます。</p><div class="ecf">${gSel('gax','軸にする国',has)}${gSel('gvs','くらべる国',i=>has(i)&&i!==ax,'世界全体')}</div>
+    ${chips('gtab',[['item','違いと要因'],['num','数字で見る違い'],['seed','起業の種']])}${EC.gtab==='num'?gNums(ax,vs):EC.gtab==='seed'?gSeeds(ax):gItems(ax,vs)}`}
+
+Object.assign(VIEWS,{'ec-gap':['よその国との違い',gapView],'ec-fx':['通貨の比較',fxView],'ec-people':['人口と人の移動',peopleView],'ec-wealth':['富の量と移動',wealthView],'ec-industry':['産業が生み出した価値',indView],'ec-stock':['株価の動いた会社',stockView]});
+const ecClick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;if(v==='fxmap')fxOnGlobe();else if(v==='arcs')arcsOnGlobe();else if(v==='tv')loadTv();else if(v==='why')loadWhy();else{if(g.dataset.iso){EC.iso=EC.gax=g.dataset.iso;if(hasMk(EC.iso))EC.mkt=EC.iso;ecKeep()}else if(v==='ec-stock'&&hasMk(EC.iso)&&view!=='ec-stock')EC.mkt=EC.iso;showView(v)}return}
   const c=e.target.closest('[data-ec]');if(c&&!e.target.closest('a')){EC[c.dataset.ec]=c.dataset.v;ecKeep();showView(view);if(c.dataset.ec==='scr')loadTv();if(c.classList.contains('hbr'))$('sheet').scrollTop=0}};
 $('shB').addEventListener('click',ecClick);$('pBody').addEventListener('click',ecClick);
 $('shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.ecs==='q')loadWhy();else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hbr')){e.preventDefault();e.target.click()}});
 $('shB').addEventListener('change',e=>{const k=e.target.dataset.ecs;if(!k||k==='q')return;EC[k]=k==='amt'?Math.min(1e12,Math.max(1,+e.target.value||10000)):e.target.value;ecKeep();showView(view)});
 $('shB').addEventListener('input',e=>{if(e.target.dataset.ecs==='q')EC.q=e.target.value});
-const ecFor=i=>i?`<p class="k" style="margin:4px 0 6px">この国の経済</p><div class="ecch">${[['ec-people','人口と移動'],['ec-wealth','富'],['ec-industry','産業'],...(hasMk(i)?[['ec-stock','株価']]:[])].map(([v,t])=>`<button data-go="${v}" data-iso="${i}">${t}</button>`).join('')}</div>`:'';
+const ecFor=i=>i?`<p class="k" style="margin:4px 0 6px">この国の経済</p><div class="ecch">${[['ec-gap','よその国との違い'],['ec-people','人口と移動'],['ec-wealth','富'],['ec-industry','産業'],...(hasMk(i)?[['ec-stock','株価']]:[])].map(([v,t])=>`<button data-go="${v}" data-iso="${i}">${t}</button>`).join('')}</div>`:'';
 
 fetch('countries.json').then(r=>r.json()).then(g=>{
   feats=g.features.filter(f=>f.properties.iso!=='ATA');

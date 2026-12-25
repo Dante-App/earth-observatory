@@ -32,11 +32,16 @@
 | `data/people.json` | 国ごとの人口・移動の差し引き・送金・投資・国の富 |
 | `data/migration.json` | どこで生まれた人がどこに住むか、難民の出身と行き先 |
 | `data/industry.json` | 産業ごとの付加価値（1年ごと・半期ごと） |
+| `data/gaps.json` | 商品・サービスの違いと要因、起業の種（1件ずつ調べたもの） |
+| `data/habits.json` | お金とネットの使い方（世界銀行 Global Findex） |
+| `data/places.json` | 町の店と設備の数（© OpenStreetMap contributors、ODbL） |
 | `data/nations.json` | 国の略号・通貨・位置（mledoze/countries、ODbL） |
 | `data/solutions.json` | 解決の実例（課題・手段・結果・論文・関わった企業や機関） |
 | `data/paper-metrics.json` | 論文の引用・雑誌・撤回・著者の所属・資金の記録（OpenAlex から） |
 | `scripts/paper-metrics.mjs` | 上の記録を集め直す |
 | `docs/solutions-guide.md` | 解決の実例を足すときの決まり |
+| `docs/gaps-guide.md` | よその国との違いを足すときの決まり |
+| `docs/free-services.md` | 登録して使う無料サービスの候補と条件 |
 | `scripts/check-solutions.mjs` | 解決の実例の形と、論文の実在・撤回の有無を確かめる |
 | `data/history/日付.json` | 日ごとの記録（AI が書いた国ごとの要約と、スクリプトが数えた数）。変化や見通しをあとで確かめるために残す |
 | `docs/context-guide.md` | 日ごとの記録の手順と、守ること、データの形 |
@@ -54,6 +59,8 @@
 | `scripts/fetch-local.mjs` | 現地メディアの RSS の収集スクリプト |
 | `scripts/fetch-fx.mjs` | 通貨のレートの収集（Frankfurter、6時間ごと） |
 | `scripts/fetch-economy.mjs` | 人口・移動・富・産業の収集（世界銀行、国連、UNHCR、OECD、7日ごと） |
+| `scripts/fetch-habits.mjs`、`scripts/fetch-places.mjs` | よその国との違いの数字を集める（手で、年に数回） |
+| `scripts/check-gaps.mjs` | よその国との違いの点検 |
 | `scripts/xlsx.mjs` | 国連の表（.xlsx）を読む道具 |
 | `scripts/countries.json` | 国の番号と通貨の対応表（収集用） |
 | `scripts/local-feeds.txt` | 直接読む現地メディアの一覧。足すときは確かめることを守って1行足す |

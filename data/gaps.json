@@ -1,0 +1,1064 @@
+{
+ "updatedAt": "2026-12-25T01:10:43.729Z",
+ "model": "claude-opus-5-6",
+ "items": [
+  {
+   "id": "vending",
+   "title": "街じゅうにある飲み物の自動販売機",
+   "kind": "商品",
+   "field": "小売",
+   "what": "屋外の道ばたでも、昼も夜も冷たい物と温かい物を買える。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "2025年末で飲料の機械が約218万台。2014年以降、総数は減り続けている"
+    }
+   },
+   "causes": [
+    {
+     "kind": "習慣・考え方",
+     "text": "盗みや壊される心配が少なく、屋外に置ける",
+     "sure": "よく言われる説",
+     "src": 0
+    },
+    {
+     "kind": "お金・採算",
+     "text": "人を雇うより安く売れる。ただし近年は原材料・電気・輸送の値上がりで採算が悪化している",
+     "sure": "資料あり",
+     "src": 1
+    }
+   ],
+   "seed": {
+    "idea": "売れ行きと電気代から、残す機械・移す機械・補充の順番を決める道具",
+    "digital": "一部は解ける",
+    "first": "自販機を数十台もつ小さな会社1社に、いまの決め方を聞く",
+    "wall": "大手は自前の仕組みを持つ。中小が払える額か"
+   },
+   "sources": [
+    {
+     "url": "https://www.popsci.com/science/japan-vending-machines/",
+     "read": true
+    },
+    {
+     "url": "https://nlab.itmedia.co.jp/cont/articles/4136796/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "washlet",
+   "title": "お湯で洗う便座",
+   "kind": "商品",
+   "field": "住まい",
+   "what": "電気で温めた水で洗う便座。家庭にも駅にもある。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "業界団体によると8割を超える家庭にある"
+    },
+    "USA": {
+     "v": "一部だけ",
+     "note": "売れ行きは伸びているが、日本ほどは広がっていない"
+    }
+   },
+   "causes": [
+    {
+     "kind": "設備・技術",
+     "text": "便器の近くにコンセントが要り、古い家では電気工事になる",
+     "sure": "よく言われる説",
+     "src": 1
+    },
+    {
+     "kind": "習慣・考え方",
+     "text": "使ったことがないと良さが伝わりにくい。洗う便座への先入観もある",
+     "sure": "よく言われる説",
+     "src": 1
+    }
+   ],
+   "seed": {
+    "idea": "便器の写真と寸法から、付けられる機種と工事の要否を答える案内",
+    "digital": "電子空間だけで解ける",
+    "first": "国別に、便器の形とコンセントの決まりを集めて表にする",
+    "wall": "付かなかったときの責任。メーカーの機種表が使えるか"
+   },
+   "sources": [
+    {
+     "url": "https://www.taipeitimes.com/News/biz/archives/2022/09/05/2003784750",
+     "read": true
+    },
+    {
+     "url": "https://www.thisoldhouse.com/bathrooms/22949163/understanding-bidets",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "kei",
+   "title": "軽自動車",
+   "kind": "商品",
+   "field": "移動",
+   "what": "長さ・幅・排気量（660cc以下）の枠に収めると、税や保険が安くなる小さな車。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "枠の中で作ると税と保険が安い"
+    },
+    "USA": {
+     "v": "ない",
+     "note": "新車は安全と排ガスの基準に合わず売られていない（古い車の輸入はある）"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "日本だけの規格と税の優遇があり、その枠に合わせて作られている",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "お金・採算",
+     "text": "日本の外では小さく特殊すぎて、利益が出にくい",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "法律・制度",
+     "text": "米国の安全・排ガスの基準を満たさない",
+     "sure": "資料あり",
+     "src": 1
+    }
+   ],
+   "seed": {
+    "idea": "軽トラックを輸入したい人に、州や国ごとの登録の可否と必要書類を答える案内",
+    "digital": "電子空間だけで解ける",
+    "first": "米国の5州で、登録できるかを役所の公式ページで確かめる",
+    "wall": "決まりがよく変わる。更新を続けられるか"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kei_car",
+     "read": true
+    },
+    {
+     "url": "https://www.jdpower.com/cars/shopping-guides/what-is-a-kei-truck",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "takkyubin",
+   "title": "時間帯を選べて、冷蔵・冷凍でも届く宅配",
+   "kind": "サービス",
+   "field": "物流",
+   "what": "個人が1箱から、届く時間帯と温度を選んで送れる。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "冷蔵・冷凍の宅配は1980年代の終わりに全国へ"
+    },
+    "SGP": {
+     "v": "一部だけ",
+     "note": "日本の会社が進出（2012年の政府広報の時点）"
+    },
+    "MYS": {
+     "v": "一部だけ",
+     "note": "日本の会社が進出（2012年の政府広報の時点）"
+    },
+    "HKG": {
+     "v": "一部だけ",
+     "note": "日本の会社が進出（2012年の政府広報の時点）"
+    }
+   },
+   "causes": [
+    {
+     "kind": "業界のしくみ",
+     "text": "1社が始めた品質の競争が、業界の当たり前になった",
+     "sure": "推測",
+     "src": null
+    },
+    {
+     "kind": "法律・制度",
+     "text": "保冷の宅配には長く国際的な基準がなかった。2020年に国際規格（ISO 23412）ができた",
+     "sure": "資料あり",
+     "src": 0
+    }
+   ],
+   "seed": {
+    "idea": "海外の小さな配送会社が、保冷の国際規格に沿って記録を残せる簡単な点検表",
+    "digital": "一部は解ける",
+    "first": "規格の要求のうち、記録だけで済む項目を洗い出す",
+    "wall": "規格の本文は有料。車と箱の温度は現物の問題"
+   },
+   "sources": [
+    {
+     "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/COCN_Yamato.pdf",
+     "read": false
+    },
+    {
+     "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201202/201202_05.html",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "konbini-pay",
+   "title": "コンビニで公共料金や通販の代金を払う",
+   "kind": "サービス",
+   "field": "お金",
+   "what": "カードも口座も使わず、紙や番号を見せて現金で払える。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "1回30万円まで。通販・公共料金・税で長く使われてきた"
+    }
+   },
+   "causes": [
+    {
+     "kind": "習慣・考え方",
+     "text": "現金で払いたい人が多く、近くに店がある",
+     "sure": "よく言われる説",
+     "src": 0
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "店のレジと請求する会社をつなぐ仕組みが早くからあった",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "紙の払込票が届く家庭向けに、期限を写真で読み取り、払い忘れを防ぐ道具",
+    "digital": "電子空間だけで解ける",
+    "first": "自分の家に届く払込票10枚で、期限と金額を正しく読めるか試す",
+    "wall": "個人情報を端末の外に出さない作りにできるか"
+   },
+   "sources": [
+    {
+     "url": "https://stripe.com/en-fr/resources/more/konbini-payments-japan",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "mch",
+   "title": "母子健康手帳",
+   "kind": "サービス",
+   "field": "医療",
+   "what": "妊娠から子どもの予防接種まで、1冊を親が持ち歩く。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": ""
+    },
+    "IDN": {
+     "v": "ある",
+     "note": "1993年から日本と協力し、2004年の大臣令で全国へ"
+    }
+   },
+   "more": "約50か国に広がっている（JICA、2024年）。国ごとの一覧は確かめられていない。",
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "国の制度として全員に配る国と、病院ごとの記録に任せる国がある",
+     "sure": "推測",
+     "src": null
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "インドネシアなど、日本の協力で導入した国がある",
+     "sure": "資料あり",
+     "src": 0
+    }
+   ],
+   "seed": {
+    "idea": "海外から来た親子の予防接種の記録を、日本の手帳の形に並べ直して、足りない接種を医師に見せる紙を作る",
+    "digital": "電子空間だけで解ける",
+    "first": "5か国の接種の予定表（公開資料）と日本の予定表を並べる",
+    "wall": "接種の判断は医師が行う。道具は並べ替えまでにとどめる"
+   },
+   "sources": [
+    {
+     "url": "https://www.jica.go.jp/english/information/topics/2023/p20240215_01.html",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "furusato",
+   "title": "ふるさと納税",
+   "kind": "サービス",
+   "field": "行政",
+   "what": "住んでいない自治体に寄付すると、税が軽くなり、お礼の品が届く。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "2025年度の受入額は約1兆3314億円。募集にかかった費用はその47.9%"
+    },
+    "KOR": {
+     "v": "ある",
+     "note": "「故郷愛寄付制」。2025年は1515億ウォンで、始まった2023年の約2.3倍"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "税の控除を法律で決めた国にしか成り立たない",
+     "sure": "資料あり",
+     "src": 1
+    },
+    {
+     "kind": "地理・災害",
+     "text": "都市に人と税が集まり、地方が細る悩みを両国とも抱える",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "お礼の品ではなく、寄付の使い道と結果から自治体を選べる比較",
+    "digital": "電子空間だけで解ける",
+    "first": "10の自治体で、使い道と結果が公開されているかを調べる",
+    "wall": "品で選ぶ人が多い。結果の公開は自治体でばらつく"
+   },
+   "sources": [
+    {
+     "url": "https://limo.media/articles/-/141010",
+     "read": true
+    },
+    {
+     "url": "https://www.asiae.co.kr/en/article/2026010215154860826",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "pix",
+   "title": "国の中央銀行がつくった、すぐ届いて無料の送金",
+   "kind": "サービス",
+   "field": "お金",
+   "what": "電話番号やQRコードで、どの銀行の相手にも数秒で届く。",
+   "status": {
+    "BRA": {
+     "v": "ある",
+     "note": "「Pix」。中央銀行の決まりで、個人が送るときの手数料は原則禁止"
+    },
+    "IND": {
+     "v": "ある",
+     "note": "「UPI」。2025年に2283億件"
+    },
+    "JPN": {
+     "v": "一部だけ",
+     "note": "銀行間の「ことら」は1回10万円まで。無料の銀行が多いが、手数料は各社が決める"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "ブラジルは大手の銀行に参加を義務づけ、個人の手数料を禁じた",
+     "sure": "資料あり",
+     "src": 3
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "日本は銀行ごと・決済会社ごとに仕組みが分かれて広がった",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "自分の銀行と相手の銀行を選ぶと、いちばん安い送り方を答える早見表",
+    "digital": "電子空間だけで解ける",
+    "first": "主な10行の手数料を公式ページから集める",
+    "wall": "手数料の改定を追い続けられるか"
+   },
+   "sources": [
+    {
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_19.pdf",
+     "read": false
+    },
+    {
+     "url": "https://www.cotra.ne.jp/p2pservice/",
+     "read": true
+    },
+    {
+     "url": "https://www.dlocal.com/blog/paymentpedia/pix-and-upi-the-same-real-time-payment-universe-14000-km-apart/",
+     "read": false
+    },
+    {
+     "url": "https://www.cfodive.com/news/federal-reserve-real-time-payments-fednow-brazil-india/716861/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "mobilemoney",
+   "title": "銀行口座なしで使える、電話のお金",
+   "kind": "サービス",
+   "field": "お金",
+   "what": "町の店で現金を電話に入れ、電話番号あてに送り、別の店で引き出す。",
+   "status": {
+    "KEN": {
+     "v": "ある",
+     "note": "15歳以上の87.5%が利用（2024年）"
+    },
+    "JPN": {
+     "v": "ない",
+     "note": "15歳以上の98.5%が口座を持ち、同じ仕組みの必要が小さい"
+    }
+   },
+   "more": "利用率は下の「数字で見る違い」で108か国を比べられる（高所得国の多くは調べられていない）。",
+   "causes": [
+    {
+     "kind": "設備・技術",
+     "text": "銀行の支店は少ないが、携帯電話は先に行き渡っていた",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "お金・採算",
+     "text": "口座を持つ人が少ない国ほど、代わりの道が求められた",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "日本で働く人が母国の電話のお金へ送るとき、着く額で送金会社を比べる表",
+    "digital": "電子空間だけで解ける",
+    "first": "世界銀行の送金手数料の公開データで、日本発の国を数える",
+    "wall": "送金そのものには登録が要る。比べるだけにとどめる"
+   },
+   "sources": [
+    {
+     "url": "https://doi.org/10.1126/science.aah5309",
+     "read": false
+    },
+    {
+     "url": "https://api.worldbank.org/v2/sources/28/country/KEN;JPN/series/account.t.d/time/YR2024/data?format=json",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "rideshare",
+   "title": "自家用車の運転手をアプリで呼ぶ",
+   "kind": "サービス",
+   "field": "移動",
+   "what": "会社に属さない一般の人が、自分の車で客を運ぶ。",
+   "status": {
+    "USA": {
+     "v": "ある",
+     "note": ""
+    },
+    "JPN": {
+     "v": "一部だけ",
+     "note": "2024年4月から、タクシー会社の管理の下でだけ可能。2025年3月末で130地域・7,927台"
+    },
+    "DNK": {
+     "v": "ない",
+     "note": "2017年、座席の感知器と料金メーターの義務化でUberが撤退（その後の状況は未確認）"
+    },
+    "HUN": {
+     "v": "一部だけ",
+     "note": "2024年にUberが再開。タクシー会社と組む形"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "日本では道路運送法の許可が要り、いまは同法78条3号の特例として認められている",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "安全と運転手の待遇を守りたい側と、足りない移動手段を増やしたい側の対立が続く",
+     "sure": "資料あり",
+     "src": 0
+    }
+   ],
+   "seed": {
+    "idea": "交通の空白地で、病院・買い物の行き先と時間が近い人をまとめ、既存のタクシーやバスに頼む相乗りの調整",
+    "digital": "一部は解ける",
+    "first": "1つの町で、1週間の外出の予定を20人に聞く",
+    "wall": "運賃を受け取ると許可が要る。自治体・タクシー会社と組む"
+   },
+   "sources": [
+    {
+     "url": "https://www.newscoda.com/articles/japan-rideshare-full-liberalization-debate-2026/",
+     "read": true
+    },
+    {
+     "url": "https://wwwtb.mlit.go.jp/chugoku/00001_02068.html",
+     "read": false
+    },
+    {
+     "url": "https://dailypassport.com/places-uber-banned-unavailable-why/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "robotaxi",
+   "title": "運転手のいないタクシー",
+   "kind": "サービス",
+   "field": "移動",
+   "what": "客だけが乗り、車が自分で走る有料のサービス。",
+   "status": {
+    "USA": {
+     "v": "ある",
+     "note": "Waymoが15都市で7,000台超（2026年12月）"
+    },
+    "ARE": {
+     "v": "ある",
+     "note": "アブダビで2025年11月から無人の営業"
+    },
+    "CHN": {
+     "v": "ある",
+     "note": "複数の会社が大都市で営業を広げている"
+    },
+    "JPN": {
+     "v": "これから",
+     "note": "東京で2027年の開始を目指す（会社の予定）"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "無人で営業してよいかを、国や市が1つずつ認めている",
+     "sure": "資料あり",
+     "src": 2
+    },
+    {
+     "kind": "お金・採算",
+     "text": "大きな資金と、大量の走行データが要る",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "無人の車に1人で乗れない人（足や目が不自由な人）が、乗り降りで困る点を集めて会社に渡す",
+    "digital": "一部は解ける",
+    "first": "先に始まった都市の利用者の声を、公開の投稿から100件集める",
+    "wall": "車の開発は大資本の領域。周りの困りごとに絞る"
+   },
+   "sources": [
+    {
+     "url": "https://finance.yahoo.com/technology/ai/articles/waymo-now-over-7-000-095506216.html",
+     "read": true
+    },
+    {
+     "url": "https://japan.co.jp/e/reports/tokyo-waymo-go-nihon-kotsu-driverless-taxi-2027.html",
+     "read": true
+    },
+    {
+     "url": "https://www.automotiveworld.com/news/weride-expands-into-denmark-amid-rapid-european-push/",
+     "read": true
+    },
+    {
+     "url": "https://www.chinaservicesinfo.com/s/202602/05/WS699d6570498e23165e06d97a/major-autonomous-driving-players-surpass-1-000-unit-robotaxi-fleet.html",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "title": "容器を返すとお金が戻る仕組み",
+   "kind": "サービス",
+   "field": "環境",
+   "what": "飲み物の値段に預かり金を足し、空き容器を店の機械に返すと戻る。",
+   "status": {
+    "DEU": {
+     "v": "ある",
+     "note": "2003年から。返る割合は98%（2025年の資料）"
+    },
+    "EST": {
+     "v": "ある",
+     "note": "2005年から。2025年の回収は89%"
+    },
+    "FIN": {
+     "v": "ある",
+     "note": "2025年はペットボトルの90%が戻った"
+    },
+    "LTU": {
+     "v": "ある",
+     "note": "始めて2年で34%から92%へ"
+    },
+    "AUT": {
+     "v": "ある",
+     "note": "2025年に開始。1本0.25ユーロ"
+    },
+    "FRA": {
+     "v": "ない",
+     "note": "2026年9月、政府が全国での義務化をやめた"
+    },
+    "BEL": {
+     "v": "ない",
+     "note": "一度は約束されたが、決まっていない"
+    },
+    "JPN": {
+     "v": "ない",
+     "note": "全国の制度はない。自治体の分別回収で、ペットボトルの85.1%を再生（2024年度）"
+    }
+   },
+   "more": "2025年12月時点で、60の国・州・地域にある。",
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "日本は法律で、自治体が集めて企業が再生の費用を持つ形を選んだ",
+     "sure": "推測",
+     "src": null
+    },
+    {
+     "kind": "お金・採算",
+     "text": "すでに高い割合で再生できていて、新しい機械の費用に見合いにくい",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "祭りや競技場だけで使う、容器の預かり金の記録と返金",
+    "digital": "一部は解ける",
+    "first": "1つの催しで、カップの回収率と手間を数える",
+    "wall": "容器を受け取る人手と洗い場は現物の問題"
+   },
+   "sources": [
+    {
+     "url": "https://sensoneo.com/various-models-deposit-refund-scheme/",
+     "read": true
+    },
+    {
+     "url": "https://www.packagingeurope.com/reloop-reports-88-average-drs-return-rate-in-europe/",
+     "read": true
+    },
+    {
+     "url": "https://www.jetro.go.jp/biz/areareports/special/2026/0303/03b4d3baccbceb66.html",
+     "read": true
+    },
+    {
+     "url": "https://www.reloopplatform.org/wp-content/uploads/2025/11/20251124_Regional-snapshot-of-DRS-performance_Mini-FactSheet_vFinal.pdf",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "prefilled",
+   "title": "税務署が先に書いてくれる申告書",
+   "kind": "サービス",
+   "field": "行政",
+   "what": "収入や控除を役所が集めて記入し、本人は確かめて承認するだけ。",
+   "status": {
+    "DNK": {
+     "v": "ある",
+     "note": "1980年代の終わりに始まった"
+    },
+    "NOR": {
+     "v": "ある",
+     "note": ""
+    },
+    "EST": {
+     "v": "ある",
+     "note": ""
+    },
+    "FIN": {
+     "v": "ある",
+     "note": ""
+    },
+    "ISL": {
+     "v": "ある",
+     "note": ""
+    },
+    "JPN": {
+     "v": "一部だけ",
+     "note": "会社員は年末調整で済む。申告する人向けの自動入力は広げている途中"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "給料や利子を払う側が、税務署へ直接知らせる義務の広さが違う",
+     "sure": "推測",
+     "src": null
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "日本は会社が年末調整で税の計算を引き受け、本人の申告が少ない",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "副業を始めた人が、集める書類と期限を自分用の一覧にする道具",
+    "digital": "電子空間だけで解ける",
+    "first": "国税庁の手引きから、副業の型ごとに要る書類を表にする",
+    "wall": "税額の計算や個別の助言は税理士の仕事。一覧にとどめる"
+   },
+   "sources": [
+    {
+     "url": "https://taxpolicycenter.org/briefing-book/what-are-prepopulated-tax-returns",
+     "read": false
+    },
+    {
+     "url": "https://t4.oecd.org/ctp/administration/36280368.pdf",
+     "read": false
+    },
+    {
+     "url": "https://www.nta.go.jp/english/Report_pdf/2026e_06.pdf",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "tellusonce",
+   "title": "亡くなったことを、一度だけ知らせれば済む窓口",
+   "kind": "サービス",
+   "field": "行政",
+   "what": "死亡の登録でもらう番号を使うと、年金・税・運転免許・旅券などの役所へまとめて伝わる。",
+   "status": {
+    "GBR": {
+     "v": "ある",
+     "note": "「Tell Us Once」。北アイルランドは対象外。銀行などの民間には届かない"
+    },
+    "JPN": {
+     "v": "これから",
+     "note": "死亡の届けのオンライン化を準備中。銀行などの共同の窓口は2028年秋ごろに全国へ（予定）"
+    }
+   },
+   "causes": [
+    {
+     "kind": "業界のしくみ",
+     "text": "日本は手続きの先が多くの役所に分かれ、遺族が全体をつかみにくい",
+     "sure": "資料あり",
+     "src": 1
+    },
+    {
+     "kind": "法律・制度",
+     "text": "死亡診断書を電子で受け渡す仕組みを、いま作っている",
+     "sure": "資料あり",
+     "src": 1
+    }
+   ],
+   "seed": {
+    "idea": "亡くなった人の状況を選ぶと、行き先・期限・持ち物を順に並べる一覧。印刷して家族で分担できる",
+    "digital": "電子空間だけで解ける",
+    "first": "1つの市の公式の案内をもとに試作し、最近経験した人に見てもらう",
+    "wall": "市区町村ごとに違う。個別の相続の相談は専門家へ"
+   },
+   "sources": [
+    {
+     "url": "https://www.gov.uk/after-a-death/organisations-you-need-to-contact-and-tell-us-once",
+     "read": true
+    },
+    {
+     "url": "https://www.digital.go.jp/policies/inheritance_onestop_service",
+     "read": true
+    },
+    {
+     "url": "https://innovatopia.jp/?p=94706",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "ewill",
+   "title": "パソコンで作って正式に残せる遺言",
+   "kind": "サービス",
+   "field": "行政",
+   "what": "手書きや紙にしなくても、法的に有効な遺言になる。",
+   "status": {
+    "USA": {
+     "v": "一部だけ",
+     "note": "一部の州だけ（ネバダ、フロリダなど）"
+    },
+    "JPN": {
+     "v": "これから",
+     "note": "2026年6月に法律が成立。法務局に預ける形で、2029年6月までに始まる。日付は未定"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "本人の意思だと確かめる方法を、法律がどう決めているかの違い",
+     "sure": "資料あり",
+     "src": 0
+    }
+   ],
+   "seed": {
+    "idea": "始まる前に、財産・連絡先・希望を本人の端末の中だけで下書きできる帳面",
+    "digital": "電子空間だけで解ける",
+    "first": "親の世代5人に、書きにくい項目を聞く",
+    "wall": "いまは遺言として効かないと、はっきり示す。文面の助言はしない"
+   },
+   "sources": [
+    {
+     "url": "https://sozokulaw.co.jp/column/digital-yuigon.html",
+     "read": true
+    },
+    {
+     "url": "https://www.willstrustsestates.info/states-that-have-enacted-electronic-wills/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "title": "銀行を替えると、引き落としも自動で移る",
+   "kind": "サービス",
+   "field": "お金",
+   "what": "新しい銀行に頼むと、給料の受け取りと引き落としが7営業日で移る。",
+   "status": {
+    "GBR": {
+     "v": "ある",
+     "note": "2024年に約119万件。99.7%が7営業日以内"
+    }
+   },
+   "more": "日本に同じ全国共通の仕組みがあるかは、調べた範囲では見つからなかった（ないと確かめたわけではない）。",
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "英国は銀行どうしの競争を促すため、共通の仕組みを用意した",
+     "sure": "よく言われる説",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "通帳の明細から引き落とし先を拾い、変更の手続き先と終わった印を並べる一覧",
+    "digital": "電子空間だけで解ける",
+    "first": "自分の明細1年分で、引き落とし先を漏れなく拾えるか試す",
+    "wall": "明細を端末の外に送らない作りにする"
+   },
+   "sources": [
+    {
+     "url": "https://www.wearepay.uk/reports-1-2-million-switches-in-2024/",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "eresidency",
+   "title": "外国に住んだまま会社を作れる電子の身分証",
+   "kind": "サービス",
+   "field": "行政",
+   "what": "国に行かなくても、電子署名で会社の設立から運営までできる。",
+   "status": {
+    "EST": {
+     "v": "ある",
+     "note": "2014年から。14万7千人が取得し、4万5千社ができた"
+    }
+   },
+   "more": "日本の外国人向けの会社設立との細かな違いは、まだ調べていない。",
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "国が、国外の人にも電子の身分証を出すと決めた",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "お金・採算",
+     "text": "人口の少ない国が、外の起業家から税収を得られる",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "日本で会社を作る手順を、外国語で、自分の状況に合わせて順番に示す案内",
+    "digital": "電子空間だけで解ける",
+    "first": "法務局とジェトロの公式の手順を、英語で1枚にする",
+    "wall": "書類の作成代行は資格が要る。案内にとどめる"
+   },
+   "sources": [
+    {
+     "url": "https://www.e-resident.gov.ee/blog/posts/12th-birthday-facts-2026/",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "charity",
+   "title": "寄付の品を売って活動費にする店",
+   "kind": "サービス",
+   "field": "小売",
+   "what": "不要な服や本を寄付でもらい、町の店で売って、福祉などに使う。",
+   "status": {
+    "GBR": {
+     "v": "ある",
+     "note": "約1万店"
+    },
+    "JPN": {
+     "v": "一部だけ",
+     "note": "10団体ほどで100店ほど（2016年の資料）"
+    }
+   },
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "英国には、店への税の軽減と、寄付を増やす税の仕組みがある",
+     "sure": "よく言われる説",
+     "src": 0
+    },
+    {
+     "kind": "業界のしくみ",
+     "text": "日本では、中古品は買い取りの店やフリマのアプリに流れる",
+     "sure": "推測",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "寄付したい品と、いま受け取っている団体を、品目と地域で結ぶ一覧",
+    "digital": "電子空間だけで解ける",
+    "first": "全国の団体の公式ページから、受け取る品目を30件集める",
+    "wall": "受け取りの休止が多い。情報の古さを防げるか"
+   },
+   "sources": [
+    {
+     "url": "https://charityretail.org.uk/charity-shop-stats",
+     "read": false
+    },
+    {
+     "url": "https://www.env.go.jp/content/900532841.pdf",
+     "read": false
+    }
+   ]
+  },
+  {
+   "id": "surplus",
+   "title": "売れ残りを詰め合わせで安く買うアプリ",
+   "kind": "サービス",
+   "field": "食",
+   "what": "閉店前の店の余りを、中身はおまかせで予約して受け取る。",
+   "closed": "2016年にデンマークで始まり、約10年遅れて2026年1月に日本へ来た。",
+   "status": {
+    "DNK": {
+     "v": "ある",
+     "note": "2016年に始まった"
+    },
+    "FRA": {
+     "v": "ある",
+     "note": "2025年だけで約2千万袋"
+    },
+    "USA": {
+     "v": "ある",
+     "note": ""
+    },
+    "AUS": {
+     "v": "ある",
+     "note": ""
+    },
+    "JPN": {
+     "v": "ある",
+     "note": "2026年1月に東京から。大手のコンビニも一部の店で参加"
+    }
+   },
+   "causes": [
+    {
+     "kind": "習慣・考え方",
+     "text": "日本の店は、売れ残りを安く出すと定価で売れなくなると心配する",
+     "sure": "よく言われる説",
+     "src": null
+    },
+    {
+     "kind": "法律・制度",
+     "text": "食品の無駄を減らす国の目標が後押しした",
+     "sure": "推測",
+     "src": 0
+    }
+   ],
+   "seed": {
+    "idea": "大手が来ない地方の町で、直売所や給食の余りを知らせる小さな掲示板",
+    "digital": "一部は解ける",
+    "first": "直売所3軒に、余る品・量・時間を1週間記録してもらう",
+    "wall": "食中毒のときの責任。先に来た大手との違い"
+   },
+   "sources": [
+    {
+     "url": "https://www.freshplaza.com/north-america/article/9806587/too-good-to-go-launches-in-japan-and-confirms-very-good-results-in-france/",
+     "read": true
+    },
+    {
+     "url": "https://resemom.jp/release/prtimes/20261214/239815.html",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "ecp",
+   "title": "処方せんなしで買える緊急避妊薬",
+   "kind": "商品",
+   "field": "医療",
+   "what": "医師の処方がなくても、薬局で薬剤師から買える。",
+   "closed": "日本は2026年2月2日に買えるようになった。",
+   "status": {
+    "JPN": {
+     "v": "ある",
+     "note": "2026年2月から。研修を受けた薬剤師のいる薬局で、対面のみ"
+    },
+    "AUS": {
+     "v": "ある",
+     "note": ""
+    },
+    "AUT": {
+     "v": "ある",
+     "note": ""
+    },
+    "IND": {
+     "v": "ある",
+     "note": ""
+    },
+    "IDN": {
+     "v": "ある",
+     "note": ""
+    },
+    "IRL": {
+     "v": "ある",
+     "note": ""
+    },
+    "ISR": {
+     "v": "ある",
+     "note": ""
+    },
+    "ITA": {
+     "v": "ある",
+     "note": ""
+    },
+    "MEX": {
+     "v": "ある",
+     "note": ""
+    }
+   },
+   "more": "90か国で処方なしで買える（薬剤師の対面が要る国を含む）。",
+   "causes": [
+    {
+     "kind": "法律・制度",
+     "text": "薬を「処方が要る」から「薬局で買える」へ移す審査の進み方の違い",
+     "sure": "資料あり",
+     "src": 0
+    },
+    {
+     "kind": "習慣・考え方",
+     "text": "使いすぎや性教育の遅れへの心配が、議論を長引かせた",
+     "sure": "よく言われる説",
+     "src": null
+    }
+   ],
+   "seed": {
+    "idea": "国の一覧をもとに、いま開いていて在庫を電話で聞ける薬局を近い順に出す案内",
+    "digital": "電子空間だけで解ける",
+    "first": "厚生労働省の一覧の形式と、使ってよい条件を確かめる",
+    "wall": "急ぐ人が使う。古い情報は害になる"
+   },
+   "sources": [
+    {
+     "url": "https://www.ec-ec.org/emergency-contraception-in-the-world/",
+     "read": true
+    },
+    {
+     "url": "https://www.mhlw.go.jp/stf/kinnkyuuhininnyaku.html",
+     "read": true
+    },
+    {
+     "url": "https://www.pref.kumamoto.jp/soshiki/45/266215.html",
+     "read": false
+    }
+   ]
+  }
+ ]
+}
