@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T08:17:00.408Z",
+ "updatedAt": "2026-12-25T10:17:00.423Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584288",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Solomon Islands",
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "lat": -8.98,
+   "lng": 158.15,
+   "from": "2026-12-25T09:16:36",
+   "to": "2026-12-25T09:16:36",
+   "current": true,
+   "severity": "Magnitude 5.1M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584288&episodeid=1754379&eventtype=EQ"
+  },
   {
    "id": "EQ-1584274",
    "type": "EQ",
@@ -563,22 +579,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5149 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034738&episodeid=2&eventtype=WF"
-  },
-  {
-   "id": "WF-1034721",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Argentina",
-   "country": "Argentina",
-   "iso3": "ARG",
-   "lat": -40.48,
-   "lng": -63.43,
-   "from": "2026-12-22T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 6372 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034721&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034739",
