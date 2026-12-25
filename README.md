@@ -41,6 +41,7 @@
 | `scripts/paper-metrics.mjs` | 上の記録を集め直す |
 | `docs/solutions-guide.md` | 解決の実例を足すときの決まり |
 | `docs/gaps-guide.md` | よその国との違いを足すときの決まり |
+| `tools/after-death.html` / `tools/after-death.json` | 試作：身近な人が亡くなった後の手続き一覧（画面／手続きのデータと出典） |
 | `docs/free-services.md` | 登録して使う無料サービスの候補と条件 |
 | `scripts/check-solutions.mjs` | 解決の実例の形と、論文の実在・撤回の有無を確かめる |
 | `data/history/日付.json` | 日ごとの記録（AI が書いた国ごとの要約と、スクリプトが数えた数）。変化や見通しをあとで確かめるために残す |
@@ -61,6 +62,7 @@
 | `scripts/fetch-economy.mjs` | 人口・移動・富・産業の収集（世界銀行、国連、UNHCR、OECD、7日ごと） |
 | `scripts/fetch-habits.mjs`、`scripts/fetch-places.mjs` | よその国との違いの数字を集める（手で、年に数回） |
 | `scripts/check-gaps.mjs` | よその国との違いの点検 |
+| `scripts/check-after-death.mjs` | 亡くなった後の手続き一覧の点検（出典のページと法律の名前も照合） |
 | `scripts/xlsx.mjs` | 国連の表（.xlsx）を読む道具 |
 | `scripts/countries.json` | 国の番号と通貨の対応表（収集用） |
 | `scripts/local-feeds.txt` | 直接読む現地メディアの一覧。足すときは確かめることを守って1行足す |

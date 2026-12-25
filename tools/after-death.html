@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 入力した内容を外へ送れないように、読み込みと送信の先をこのサイトの中だけに限る -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>身近な人が亡くなった後の手続き一覧（試作）</title>
+<style>
+:root{--ink:#1f2933;--dim:#52606d;--line:#d5dbe1;--bg:#f7f6f2;--card:#fff;--acc:#1d4e6b;--warn:#8a3b12;--warnbg:#fdf1e7;--money:#1d6b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}h1{font-size:28px;line-height:1.4;margin:0 0 8px}h2{font-size:21px;margin:40px 0 10px}p{margin:8px 0}a{color:var(--acc)}
+.k{color:var(--dim);font-size:15px}.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.proto{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 16px;border-radius:0 10px 10px 0}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0;min-width:0}fieldset:first-of-type{border-top:0}legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:6px}legend small{display:block;font-weight:400;color:var(--dim);font-size:14px}.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}.opts input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.opts span{display:block;padding:7px 16px;border:1px solid #9aa5b1;border-radius:8px;background:#fff}.opts input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}.opts input:focus-visible+span,button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+.dates{display:flex;flex-wrap:wrap;gap:16px 28px}.dates label{font-weight:600}.dates input{display:block;font:inherit;padding:8px 10px;border:1px solid #9aa5b1;border-radius:8px;margin-top:4px;max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button{font:inherit;padding:10px 20px;border-radius:8px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}button.main{background:var(--acc);color:#fff}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:32px 1fr;gap:4px 10px;break-inside:avoid}.it.warn{border-color:var(--warn);background:var(--warnbg)}.it input[type=checkbox]{width:24px;height:24px;margin:3px 0 0;accent-color:var(--acc)}.it h3{margin:0;font-size:18px;line-height:1.5}.it h3 label{cursor:pointer}.it.done h3{text-decoration:line-through;color:var(--dim)}
+.due{font-weight:700}.due.past{color:var(--warn)}.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:0 8px;margin-left:8px;vertical-align:2px}.tag.m{color:var(--money)}.tag.q{color:var(--dim)}.it dl{margin:6px 0;display:grid;grid-template-columns:5em 1fr;gap:2px 10px;font-size:16px}.it dt{color:var(--dim)}.it dd{margin:0;overflow-wrap:anywhere}.it ul{margin:0;padding-left:1.2em}.who{border:0;border-bottom:1px solid #9aa5b1;font:inherit;background:transparent;width:100%;max-width:16em;padding:2px 4px}
+details{margin:12px 0}summary{cursor:pointer;color:var(--acc)}
+@media(max-width:520px){.it dl{grid-template-columns:1fr}.it dt{font-size:14px;margin-top:4px}h1{font-size:24px}}
+@media print{@page{margin:14mm}body{background:#fff;font-size:10.5pt;line-height:1.5}main{max-width:none;padding:0}.noprint{display:none!important}.it{border-radius:0;border-width:0 0 1px;padding:6px 0;margin:0;background:#fff!important}.it h3{font-size:12pt}.it dl{font-size:10pt;margin:2px 0}h1{font-size:16pt}h2{font-size:13pt;margin:14px 0 4px;break-after:avoid}a{color:inherit;text-decoration:none}.k{font-size:9pt}}
+</style></head><body><main>
+<h1>身近な人が亡くなった後の手続き一覧</h1>
+<p>わかることだけ選ぶと、行き先・期限・持ち物を、急ぐ順に並べます。印刷して、家族で分けて使えます。</p>
+<p class="proto"><b>試作です。</b>国の公式の案内と法律をもとにしていますが、専門家の確認は受けていません。窓口や持ち物は市区町村で違うので、行く前に電話で確かめてください。</p>
+<p class="k noprint">入力した内容は、この端末の外に送りません。名前や番号を入れる必要もありません。</p>
+<p class="k noprint"><a href="../index.html">地球観測室に戻る</a></p>
+<noscript><p>この一覧は、JavaScript を使える設定にすると表示できます。</p></noscript>
+<form class="noprint" id="f" onsubmit="return false"><h2>日付</h2><div class="box"><div class="dates"><label>亡くなった日<input type="date" id="death"></label><label>それを知った日（同じなら空のまま）<input type="date" id="know"></label></div><p class="k">日付がなくても一覧は見られます。</p></div>
+<h2>状況</h2><p class="k">選ばないものは「わからない」として、一覧に残します。</p><div class="box" id="qs"></div>
+<div class="btns"><button type="button" class="main" id="toList">一覧を見る</button><button type="button" id="clear">入力を消す</button></div>
+<label><input type="checkbox" id="keep"> 入力を、この端末に残す（ほかの人と使う端末では選ばない）</label></form>
+<div id="out" tabindex="-1"></div></main>
+<script>
+{const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),KEY='after-death';
+let D,S={a:{},done:{},who:{},death:'',know:''};
+const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+// 日で数える期限は、起算の日も1日目に数える（法律で数え方が分かれるので、早いほうに寄せる）。
+// 月で数える期限は、民法143条のとおり翌日から数え、応当する日の前日＝元の日と同じ日付。月末の翌日は1日なので、満了も月末になる
+const due=(b,[n,u])=>{if(u==='d')return new Date(b.getFullYear(),b.getMonth(),b.getDate()+n-1);const y=b.getFullYear(),m=b.getMonth()+n,end=new Date(y,m+1,0).getDate(),last=b.getDate()===new Date(y,b.getMonth()+1,0).getDate();return new Date(y,m,last?end:Math.min(b.getDate(),end))};
+const fmt=d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`;
+// 'yes'=あてはまる 'maybe'=わからない 'no'=あてはまらない
+const hit=x=>{let r='yes';for(const [k,v] of Object.entries(x.if||{})){const a=S.a[k];if(!a)r='maybe';else if(D.questions.find(q=>q.id===k).type==='pick'?![v].flat().includes(a):a!=='y')return 'no'}return r};
+const save=()=>{try{if($('keep').checked)localStorage.setItem(KEY,JSON.stringify(S));else localStorage.removeItem(KEY)}catch(e){}};
+const NOW=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const NAMES=['まず、1週間ほどのうちに','2週間から1か月のうちに','3か月のうちに','1年のうちに','受け取れるお金（2年〜5年で権利が消えるので、早めに）','それより後でもよいもの'];
+const span=x=>x.when?x.when[0]*(x.when[1]==='d'?1:30.5):null;
+// NAMES の何番目に入れるか。order が5以下のものは最初に、期限のない手続きは order で決める
+const group=x=>{if(x.order<=5)return 0;if(x.money&&(x.when?x.when[0]>=24:x.order>=30))return 4;const n=x.when?span(x):x.order<30?14:x.order<60?93:999,i=[9,14,93,366].findIndex(m=>n<=m);return i<0?5:i};
+const card=x=>{const b=x.when&&parse(x.when[2]==='know'?S.know||S.death:S.death),d=b&&due(b,x.when),past=d&&d<NOW()&&!S.done[x.id],h=hit(x);
+ return `<article class="it${x.warn?' warn':''}${S.done[x.id]?' done':''}"><input type="checkbox" id="c-${x.id}" data-done="${x.id}"${S.done[x.id]?' checked':''}><div><h3><label for="c-${x.id}">${esc(x.title)}</label>${x.money?'<span class="tag m">受け取れるお金</span>':''}${h==='maybe'?'<span class="tag q">あてはまるか確かめる</span>':''}</h3>
+ <dl><dt>期限</dt><dd>${d?`<span class="due${past?' past':''}">${fmt(d)}まで</span>${past?'<br><b>日付を過ぎています。過ぎても受け付ける手続きがあるので、すぐ窓口に聞いてください。</b>':''}<br>`:''}<span${d?' class="k"':''}>${esc(x.limit)}</span></dd><dt>行き先</dt><dd>${esc(x.where)}</dd>${x.bring.length?`<dt>持ち物</dt><dd><ul>${x.bring.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></dd>`:''}${x.note?`<dt>知っておく</dt><dd>${esc(x.note)}</dd>`:''}<dt>担当</dt><dd><input class="who" data-who="${x.id}" aria-label="${esc(x.title)}の担当" maxlength="30" value="${esc(S.who[x.id]||'')}"></dd></dl>
+ ${x.src.length?`<div class="k noprint">根拠：${x.src.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener noreferrer">${esc(s[1])}</a>`).join('、')}</div>`:''}</div></article>`};
+function draw(){const xs=D.items.filter(x=>hit(x)!=='no'),B=NAMES.map(()=>[]);
+ for(const x of xs)B[group(x)].push(x);
+ const key=x=>x.order??span(x);B.forEach(b=>b.sort((a,c)=>key(a)-key(c)));
+ const bad=parse(S.know)&&parse(S.death)&&parse(S.know)<parse(S.death),fut=parse(S.death)&&parse(S.death)>NOW();
+ $('out').innerHTML=`<h2>あなたの一覧（${xs.length}件）</h2>${bad?'<p class="proto">「知った日」が「亡くなった日」より前になっています。日付を確かめてください。</p>':''}${fut?'<p class="proto">「亡くなった日」が今日より先になっています。日付を確かめてください。</p>':''}
+ <p>${parse(S.death)?`亡くなった日：${fmt(parse(S.death))}${S.know&&S.know!==S.death&&parse(S.know)?`、知った日：${fmt(parse(S.know))}`:''}。`:'日付を入れると、期限の日が出ます。'}<span class="k">期限の日は、窓口が休みの日でもずらしていません。日で数える期限は、1日早めに出すことがあります。</span></p>
+ <div class="btns noprint"><button type="button" class="main" id="pr">印刷する</button></div>
+ ${B.map((b,i)=>b.length?`<h2>${NAMES[i]}</h2>${b.map(card).join('')}`:'').join('')}
+ <h2>困ったとき</h2><div class="box"><p>まず、住んでいた市区町村に「亡くなった後の手続きをまとめて案内する窓口はありますか」と聞いてください。窓口を1か所にしている所があります。</p><p>借金や家族の争いは弁護士、登記は司法書士、相続税は税理士、年金は社会保険労務士が専門です。どこに聞けばよいかわからないときは、<a href="https://www.houterasu.or.jp/" target="_blank" rel="noopener noreferrer">法テラス</a>が案内しています。</p></div>
+ <p class="k">制度は ${esc(D.checkedAt)} に確かめたものです。勤め先、団体、地域ごとの手続きは入っていないことがあります。</p>`}
+const quiz=()=>{$('qs').innerHTML=D.questions.map(q=>{const o=q.type==='pick'?q.opt:[['y','はい'],['n','いいえ']];return `<fieldset><legend>${esc(q.q)}${q.hint?`<small>${esc(q.hint)}</small>`:''}</legend><div class="opts">${[...o,['','わからない']].map(([v,t])=>`<label><input type="radio" name="${q.id}" value="${v}"${(S.a[q.id]||'')===v?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>`}).join('');$('death').value=S.death;$('know').value=S.know};
+$('f').addEventListener('change',e=>{const t=e.target;if(t.type==='radio')S.a[t.name]=t.value;else if(t.id==='death'||t.id==='know')S[t.id]=t.value;save();if(t.id!=='keep')draw()});
+$('out').addEventListener('change',e=>{const t=e.target;if(t.dataset.done){S.done[t.dataset.done]=t.checked;save();draw();$('c-'+t.dataset.done).focus()}else if(t.dataset.who){S.who[t.dataset.who]=t.value;save()}});
+$('out').addEventListener('click',e=>{if(e.target.id==='pr')print()});
+$('toList').onclick=()=>{$('out').scrollIntoView();$('out').focus({preventScroll:true})};
+$('clear').onclick=()=>{if(!confirm('入力と、済んだ印と、担当を消します。よいですか？'))return;S={a:{},done:{},who:{},death:'',know:''};$('keep').checked=false;save();quiz();draw()};
+fetch('after-death.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a){S={...S,...s};$('keep').checked=true}}catch(e){}quiz();draw()}).catch(()=>{$('out').innerHTML='<p class="proto">一覧を読み込めませんでした。少し待って、開き直してください。</p>'});
+}
+</script></body></html>
