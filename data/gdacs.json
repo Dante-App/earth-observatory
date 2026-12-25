@@ -1,25 +1,9 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T05:17:00.545Z",
+ "updatedAt": "2026-12-25T07:17:00.815Z",
  "count": 100,
  "events": [
-  {
-   "id": "DR-1018545",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "country": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "iso3": "BRN",
-   "lat": 13.75,
-   "lng": 108,
-   "from": "2026-03-21T00:00:00",
-   "to": "2026-12-23T00:00:00",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 860054 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
-  },
   {
    "id": "EQ-1584274",
    "type": "EQ",
@@ -1587,6 +1571,22 @@
    "current": true,
    "severity": "Green impact for forestfire in 18862 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034442&episodeid=25&eventtype=WF"
+  },
+  {
+   "id": "FL-1104290",
+   "type": "FL",
+   "typeJa": "洪水",
+   "alert": "Green",
+   "name": "Flood in United States",
+   "country": "United States",
+   "iso3": "USA",
+   "lat": 30.61,
+   "lng": -88.19,
+   "from": "2026-11-17T01:00:00",
+   "to": "2026-12-24T01:00:00",
+   "current": true,
+   "severity": "Magnitude 0 ",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=13&eventtype=FL"
   },
   {
    "id": "FL-1104253",
