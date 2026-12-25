@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-25T07:17:00.815Z",
+ "updatedAt": "2026-12-25T08:17:00.408Z",
  "count": 100,
  "events": [
   {
@@ -540,13 +540,13 @@
    "name": "Tropical Cyclone ZITA-26",
    "country": "French Polynesia",
    "iso3": "PYF",
-   "lat": -14.9,
+   "lat": -15.3,
    "lng": -148.9,
    "from": "2026-12-22T06:00:00",
-   "to": "2026-12-24T18:00:00",
+   "to": "2026-12-25T06:00:00",
    "current": true,
    "severity": "Tropical Storm (maximum wind speed of 120 km/h)",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1001357&episodeid=6&eventtype=TC"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1001357&episodeid=7&eventtype=TC"
   },
   {
    "id": "WF-1034738",
@@ -629,6 +629,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034726&episodeid=6&eventtype=WF"
   },
   {
+   "id": "WF-1034740",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Senegal",
+   "country": "Senegal",
+   "iso3": "SEN",
+   "lat": 13.01,
+   "lng": -13.35,
+   "from": "2026-12-20T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5618 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034740&episodeid=2&eventtype=WF"
+  },
+  {
    "id": "WF-1034725",
    "type": "WF",
    "typeJa": "森林火災",
@@ -661,22 +677,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034734&episodeid=1&eventtype=WF"
   },
   {
-   "id": "WF-1034740",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Senegal",
-   "country": "Senegal",
-   "iso3": "SEN",
-   "lat": 13.01,
-   "lng": -13.36,
-   "from": "2026-12-20T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5581 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034740&episodeid=1&eventtype=WF"
-  },
-  {
    "id": "WF-1034717",
    "type": "WF",
    "typeJa": "森林火災",
@@ -705,8 +705,24 @@
    "from": "2026-12-19T00:00:00",
    "to": "2026-12-25T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 6357 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034741&episodeid=2&eventtype=WF"
+   "severity": "Green impact for forestfire in 6395 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034741&episodeid=3&eventtype=WF"
+  },
+  {
+   "id": "WF-1034742",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Côte d'Ivoire",
+   "country": "Côte d'Ivoire",
+   "iso3": "CIV",
+   "lat": 8.8,
+   "lng": -3.65,
+   "from": "2026-12-19T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 6002 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034742&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034688",
@@ -755,22 +771,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 7314 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034735&episodeid=1&eventtype=WF"
-  },
-  {
-   "id": "WF-1034742",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Côte d'Ivoire",
-   "country": "Côte d'Ivoire",
-   "iso3": "CIV",
-   "lat": 8.8,
-   "lng": -3.65,
-   "from": "2026-12-19T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5634 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034742&episodeid=1&eventtype=WF"
   },
   {
    "id": "WF-1034642",
@@ -879,10 +879,10 @@
    "lat": 13.27,
    "lng": -12.84,
    "from": "2026-12-17T00:00:00",
-   "to": "2026-12-24T00:00:00",
+   "to": "2026-12-25T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 16434 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034626&episodeid=13&eventtype=WF"
+   "severity": "Green impact for forestfire in 16842 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034626&episodeid=14&eventtype=WF"
   },
   {
    "id": "WF-1034643",
@@ -1077,6 +1077,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034616&episodeid=20&eventtype=WF"
   },
   {
+   "id": "WF-1034733",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Côte d'Ivoire",
+   "country": "Côte d'Ivoire",
+   "iso3": "CIV",
+   "lat": 9.19,
+   "lng": -4.06,
+   "from": "2026-12-15T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5957 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034733&episodeid=3&eventtype=WF"
+  },
+  {
    "id": "WF-1034745",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1173,22 +1189,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034710&episodeid=5&eventtype=WF"
   },
   {
-   "id": "WF-1034733",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Côte d'Ivoire",
-   "country": "Côte d'Ivoire",
-   "iso3": "CIV",
-   "lat": 9.19,
-   "lng": -4.07,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5076 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034733&episodeid=2&eventtype=WF"
-  },
-  {
    "id": "WF-1034737",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1205,6 +1205,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034737&episodeid=1&eventtype=WF"
   },
   {
+   "id": "WF-1034711",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Ghana",
+   "country": "Ghana",
+   "iso3": "GHA",
+   "lat": 7.4,
+   "lng": -0.54,
+   "from": "2026-12-14T00:00:00",
+   "to": "2026-12-25T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 27233 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034711&episodeid=8&eventtype=WF"
+  },
+  {
    "id": "WF-1034648",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1219,22 +1235,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 10472 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034648&episodeid=11&eventtype=WF"
-  },
-  {
-   "id": "WF-1034711",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Ghana",
-   "country": "Ghana",
-   "iso3": "GHA",
-   "lat": 7.4,
-   "lng": -0.54,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 26901 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034711&episodeid=7&eventtype=WF"
   },
   {
    "id": "WF-1034712",
@@ -1599,10 +1599,10 @@
    "lat": -7.3,
    "lng": 110,
    "from": "2026-10-24T01:00:00",
-   "to": "2026-12-24T01:00:00",
+   "to": "2026-12-25T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=177&eventtype=FL"
   }
  ]
 }
