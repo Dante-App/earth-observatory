@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-26T20:17:01.031Z",
+ "updatedAt": "2026-12-26T22:17:00.862Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,38 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584498",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Sandwich Islands Region",
+   "country": "South Sandwich Islands Region",
+   "iso3": "",
+   "lat": -58.71,
+   "lng": -25.53,
+   "from": "2026-12-26T21:29:20",
+   "to": "2026-12-26T21:29:20",
+   "current": true,
+   "severity": "Magnitude 5.3M, Depth:116.606km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584498&episodeid=1754599&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584496",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": -6.95,
+   "lng": 123.47,
+   "from": "2026-12-26T21:08:37",
+   "to": "2026-12-26T21:08:37",
+   "current": true,
+   "severity": "Magnitude 5.5M, Depth:639.433km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584496&episodeid=1754596&eventtype=EQ"
   },
   {
    "id": "EQ-1584474",
@@ -1459,38 +1491,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
-  },
-  {
-   "id": "DR-1028333",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Algeria",
-   "country": "Algeria",
-   "iso3": "DZA",
-   "lat": 36.42,
-   "lng": 4.48,
-   "from": "2026-08-21T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Minor impact for agricultural drought in 24432 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1028333&episodeid=1&eventtype=DR"
-  },
-  {
-   "id": "DR-1027737",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in New Zealand",
-   "country": "New Zealand",
-   "iso3": "NZL",
-   "lat": -37.71,
-   "lng": 175.18,
-   "from": "2026-07-21T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 18036 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027737&episodeid=6&eventtype=DR"
   },
   {
    "id": "DR-1027491",
