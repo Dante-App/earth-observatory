@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-26T00:17:01.090Z",
+ "updatedAt": "2026-12-26T04:17:00.394Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584407",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Japan",
+   "country": "Japan",
+   "iso3": "JPN",
+   "lat": 31.34,
+   "lng": 131.41,
+   "from": "2026-12-26T01:53:56",
+   "to": "2026-12-26T01:53:56",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:48.744km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584407&episodeid=1754514&eventtype=EQ"
+  },
   {
    "id": "EQ-1584383",
    "type": "EQ",
@@ -451,22 +467,6 @@
    "current": true,
    "severity": "Magnitude 5.3M, Depth:35km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584034&episodeid=1754094&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584031",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Chile",
-   "country": "Chile",
-   "iso3": "CHL",
-   "lat": -27.95,
-   "lng": -70.03,
-   "from": "2026-12-23T15:57:04",
-   "to": "2026-12-23T15:57:04",
-   "current": true,
-   "severity": "Magnitude 4.9M, Depth:89.38km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584031&episodeid=1754092&eventtype=EQ"
   },
   {
    "id": "WF-1034748",
