@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-26T12:17:01.206Z",
+ "updatedAt": "2026-12-26T15:18:07.146Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584474",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Chile",
+   "country": "Chile",
+   "iso3": "CHL",
+   "lat": -26.25,
+   "lng": -70.8,
+   "from": "2026-12-26T14:57:32",
+   "to": "2026-12-26T14:57:32",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:34.676km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584474&episodeid=1754574&eventtype=EQ"
   },
   {
    "id": "EQ-1584448",
@@ -1059,22 +1075,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 12659 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034636&episodeid=13&eventtype=WF"
-  },
-  {
-   "id": "WF-1034696",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Sudan",
-   "country": "Central African Republic, Sudan",
-   "iso3": "CAF",
-   "lat": 8.92,
-   "lng": 23.33,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8687 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034696&episodeid=9&eventtype=WF"
   },
   {
    "id": "WF-1034711",
