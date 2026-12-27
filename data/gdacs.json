@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T03:17:00.744Z",
+ "updatedAt": "2026-12-27T04:17:00.530Z",
  "count": 100,
  "events": [
   {
@@ -21,6 +21,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
   },
   {
+   "id": "EQ-1584544",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Chile",
+   "country": "Chile",
+   "iso3": "CHL",
+   "lat": -19.47,
+   "lng": -69.19,
+   "from": "2026-12-27T03:28:22",
+   "to": "2026-12-27T03:28:22",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:112.964km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584544&episodeid=1754648&eventtype=EQ"
+  },
+  {
    "id": "EQ-1584536",
    "type": "EQ",
    "typeJa": "地震",
@@ -35,6 +51,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:96.612km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584536&episodeid=1754639&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584543",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Russia",
+   "country": "Russia",
+   "iso3": "RUS",
+   "lat": 45.15,
+   "lng": 151.06,
+   "from": "2026-12-26T22:31:30",
+   "to": "2026-12-26T22:31:30",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584543&episodeid=1754646&eventtype=EQ"
   },
   {
    "id": "EQ-1584498",
@@ -1539,38 +1571,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
-  },
-  {
-   "id": "DR-1018344",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "country": "Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "iso3": "AGO",
-   "lat": 2.16,
-   "lng": 12.89,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 425056 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=33&eventtype=DR"
-  },
-  {
-   "id": "DR-1018332",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "country": "Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "iso3": "AUT",
-   "lat": 47.37,
-   "lng": 6.52,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-24T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 99651 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=32&eventtype=DR"
   },
   {
    "id": "DR-1018431",
