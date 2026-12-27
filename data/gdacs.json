@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T13:17:00.651Z",
+ "updatedAt": "2026-12-27T14:17:00.771Z",
  "count": 100,
  "events": [
   {
@@ -21,20 +21,20 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
   },
   {
-   "id": "DR-1018545",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "country": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "iso3": "BRN",
-   "lat": 13.75,
-   "lng": 108,
-   "from": "2026-03-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 860054 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+   "id": "EQ-1584610",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in India",
+   "country": "India",
+   "iso3": "IND",
+   "lat": 32.93,
+   "lng": 76.36,
+   "from": "2026-12-27T12:29:03",
+   "to": "2026-12-27T12:29:03",
+   "current": true,
+   "severity": "Magnitude 4.9M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584610&episodeid=1754726&eventtype=EQ"
   },
   {
    "id": "EQ-1584601",
