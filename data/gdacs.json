@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T05:17:01.253Z",
+ "updatedAt": "2026-12-27T06:17:00.573Z",
  "count": 100,
  "events": [
   {
@@ -147,6 +147,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:96.612km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584536&episodeid=1754639&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584531",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": -7.35,
+   "lng": 127.65,
+   "from": "2026-12-27T01:59:25",
+   "to": "2026-12-27T01:59:25",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584531&episodeid=1754669&eventtype=EQ"
   },
   {
    "id": "EQ-1584543",
@@ -451,22 +467,6 @@
    "current": true,
    "severity": "Magnitude 5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584204&episodeid=1754282&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584220",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Western Indian-Antarctic Ridge",
-   "country": "Western Indian-Antarctic Ridge",
-   "iso3": "",
-   "lat": -49.76,
-   "lng": 125.54,
-   "from": "2026-12-24T15:25:17",
-   "to": "2026-12-24T15:25:17",
-   "current": true,
-   "severity": "Magnitude 4.5M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584220&episodeid=1754302&eventtype=EQ"
   },
   {
    "id": "WF-1034751",
