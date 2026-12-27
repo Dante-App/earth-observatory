@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T08:17:00.740Z",
+ "updatedAt": "2026-12-27T09:17:00.714Z",
  "count": 100,
  "events": [
   {
@@ -83,6 +83,22 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1584581",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Sandwich Islands Region",
+   "country": "South Sandwich Islands Region",
+   "iso3": "",
+   "lat": -60.04,
+   "lng": -27.97,
+   "from": "2026-12-27T08:41:30",
+   "to": "2026-12-27T08:41:30",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:149.949km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584581&episodeid=1754690&eventtype=EQ"
   },
   {
    "id": "EQ-1584556",
@@ -435,22 +451,6 @@
    "current": true,
    "severity": "Magnitude 5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584209&episodeid=1754288&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584206",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Papua New Guinea",
-   "country": "Papua New Guinea",
-   "iso3": "PNG",
-   "lat": -5.52,
-   "lng": 152.2,
-   "from": "2026-12-24T16:59:57",
-   "to": "2026-12-24T16:59:57",
-   "current": true,
-   "severity": "Magnitude 5.1M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584206&episodeid=1754285&eventtype=EQ"
   },
   {
    "id": "WF-1034751",
