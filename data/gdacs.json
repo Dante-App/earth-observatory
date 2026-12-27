@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T22:17:00.950Z",
+ "updatedAt": "2026-12-27T23:17:00.346Z",
  "count": 100,
  "events": [
   {
@@ -21,6 +21,38 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
   },
   {
+   "id": "EQ-1584688",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Afghanistan",
+   "country": "Afghanistan",
+   "iso3": "AFG",
+   "lat": 36.51,
+   "lng": 71.27,
+   "from": "2026-12-27T22:11:39",
+   "to": "2026-12-27T22:11:39",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:232.071km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584688&episodeid=1754815&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584684",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Greece",
+   "country": "Greece",
+   "iso3": "GRC",
+   "lat": 35.63,
+   "lng": 26.58,
+   "from": "2026-12-27T22:04:06",
+   "to": "2026-12-27T22:04:06",
+   "current": true,
+   "severity": "Magnitude 5.3M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584684&episodeid=1754808&eventtype=EQ"
+  },
+  {
    "id": "EQ-1584679",
    "type": "EQ",
    "typeJa": "地震",
@@ -29,12 +61,12 @@
    "country": "Papua New Guinea",
    "iso3": "PNG",
    "lat": -3.5,
-   "lng": 148.99,
+   "lng": 148.9,
    "from": "2026-12-27T21:43:33",
    "to": "2026-12-27T21:43:33",
    "current": true,
    "severity": "Magnitude 5.8M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584679&episodeid=1754801&eventtype=EQ"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584679&episodeid=1754822&eventtype=EQ"
   },
   {
    "id": "EQ-1584678",
@@ -60,13 +92,13 @@
    "name": "Earthquake in Bismarck Sea",
    "country": "Bismarck Sea",
    "iso3": "",
-   "lat": -3.41,
-   "lng": 148.67,
-   "from": "2026-12-27T21:29:20",
-   "to": "2026-12-27T21:29:20",
+   "lat": -3.32,
+   "lng": 148.68,
+   "from": "2026-12-27T21:29:19",
+   "to": "2026-12-27T21:29:19",
    "current": true,
    "severity": "Magnitude 5.8M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584676&episodeid=1754792&eventtype=EQ"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584676&episodeid=1754818&eventtype=EQ"
   },
   {
    "id": "EQ-1584671",
@@ -389,6 +421,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1584407&episodeid=1754514&eventtype=EQ"
   },
   {
+   "id": "EQ-1584512",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": -2.3,
+   "lng": 98.68,
+   "from": "2026-12-26T00:25:22",
+   "to": "2026-12-26T00:25:22",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584512&episodeid=1754809&eventtype=EQ"
+  },
+  {
    "id": "WF-1034762",
    "type": "WF",
    "typeJa": "森林火災",
@@ -451,6 +499,22 @@
    "current": true,
    "severity": "Magnitude 4.5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584335&episodeid=1754463&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584613",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Southwest Indian Ridge",
+   "country": "Southwest Indian Ridge",
+   "iso3": "",
+   "lat": -31.2,
+   "lng": 58.56,
+   "from": "2026-12-25T14:15:09",
+   "to": "2026-12-25T14:15:09",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584613&episodeid=1754811&eventtype=EQ"
   },
   {
    "id": "EQ-1584307",
@@ -1475,70 +1539,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=42&eventtype=FL"
-  },
-  {
-   "id": "DR-1027737",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in New Zealand",
-   "country": "New Zealand",
-   "iso3": "NZL",
-   "lat": -37.71,
-   "lng": 175.18,
-   "from": "2026-07-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 18036 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027737&episodeid=6&eventtype=DR"
-  },
-  {
-   "id": "DR-1027491",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in China, Kazakhstan, Mongolia",
-   "country": "China, Kazakhstan, Mongolia",
-   "iso3": "CHN",
-   "lat": 45.53,
-   "lng": 77.5,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 172733 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027491&episodeid=17&eventtype=DR"
-  },
-  {
-   "id": "DR-1027575",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in India",
-   "country": "India",
-   "iso3": "IND",
-   "lat": 17.54,
-   "lng": 76.84,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 480419 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR"
-  },
-  {
-   "id": "DR-1027462",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "country": "Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "iso3": "BGD",
-   "lat": 26.05,
-   "lng": 97.34,
-   "from": "2026-05-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 709344 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
   },
   {
    "id": "DR-1018344",
