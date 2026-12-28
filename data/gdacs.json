@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T09:17:00.997Z",
+ "updatedAt": "2026-12-28T10:17:00.619Z",
  "count": 100,
  "events": [
   {
@@ -1484,13 +1484,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -7.7,
-   "lng": 112.49,
+   "lat": -7.3,
+   "lng": 110,
    "from": "2026-10-24T01:00:00",
    "to": "2026-12-27T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "no reportlink found"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL"
   },
   {
    "id": "FL-1104167",
