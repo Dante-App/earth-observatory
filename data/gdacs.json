@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T08:17:00.854Z",
+ "updatedAt": "2026-12-28T09:17:00.997Z",
  "count": 100,
  "events": [
   {
@@ -1109,6 +1109,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034645&episodeid=20&eventtype=WF"
   },
   {
+   "id": "WF-1034691",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Central African Republic",
+   "country": "Central African Republic",
+   "iso3": "CAF",
+   "lat": 8.57,
+   "lng": 22.88,
+   "from": "2026-12-17T00:00:00",
+   "to": "2026-12-26T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 13671 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034691&episodeid=9&eventtype=WF"
+  },
+  {
    "id": "WF-1034723",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1155,6 +1171,38 @@
    "current": true,
    "severity": "Green impact for forestfire in 51887 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=33&eventtype=WF"
+  },
+  {
+   "id": "WF-1034647",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Central African Republic, Sudan",
+   "country": "Central African Republic, Sudan",
+   "iso3": "CAF",
+   "lat": 8.44,
+   "lng": 23.51,
+   "from": "2026-12-16T00:00:00",
+   "to": "2026-12-26T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 15924 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034647&episodeid=17&eventtype=WF"
+  },
+  {
+   "id": "WF-1034750",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Nigeria",
+   "country": "Nigeria",
+   "iso3": "NGA",
+   "lat": 12,
+   "lng": 5.64,
+   "from": "2026-12-16T00:00:00",
+   "to": "2026-12-26T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5603 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034750&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034636",
@@ -1436,13 +1484,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -0.13,
-   "lng": 111.1,
+   "lat": -7.7,
+   "lng": 112.49,
    "from": "2026-10-24T01:00:00",
-   "to": "2026-12-26T01:00:00",
+   "to": "2026-12-27T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=178&eventtype=FL"
+   "url": "no reportlink found"
   },
   {
    "id": "FL-1104167",
@@ -1461,38 +1509,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=42&eventtype=FL"
   },
   {
-   "id": "DR-1028333",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Algeria",
-   "country": "Algeria",
-   "iso3": "DZA",
-   "lat": 36.42,
-   "lng": 4.48,
-   "from": "2026-08-21T00:00:00",
-   "to": "2026-12-26T00:00:00",
-   "current": true,
-   "severity": "Minor impact for agricultural drought in 24432 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1028333&episodeid=1&eventtype=DR"
-  },
-  {
-   "id": "DR-1027737",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in New Zealand",
-   "country": "New Zealand",
-   "iso3": "NZL",
-   "lat": -37.71,
-   "lng": 175.18,
-   "from": "2026-07-21T00:00:00",
-   "to": "2026-12-26T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 18036 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027737&episodeid=6&eventtype=DR"
-  },
-  {
    "id": "DR-1027491",
    "type": "DR",
    "typeJa": "干ばつ",
@@ -1507,22 +1523,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 172733 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027491&episodeid=17&eventtype=DR"
-  },
-  {
-   "id": "DR-1027575",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in India",
-   "country": "India",
-   "iso3": "IND",
-   "lat": 17.54,
-   "lng": 76.84,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-26T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 480419 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR"
   },
   {
    "id": "DR-1027462",
