@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-27T23:17:00.346Z",
+ "updatedAt": "2026-12-28T01:17:00.621Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584690",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Greece",
+   "country": "Greece",
+   "iso3": "GRC",
+   "lat": 35.53,
+   "lng": 26.61,
+   "from": "2026-12-27T22:30:36",
+   "to": "2026-12-27T22:30:36",
+   "current": true,
+   "severity": "Magnitude 4.9M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584690&episodeid=1754830&eventtype=EQ"
   },
   {
    "id": "EQ-1584688",
@@ -1555,22 +1571,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 425056 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=33&eventtype=DR"
-  },
-  {
-   "id": "DR-1018332",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "country": "Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
-   "iso3": "AUT",
-   "lat": 47.37,
-   "lng": 6.52,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 99651 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=32&eventtype=DR"
   },
   {
    "id": "DR-1018431",
