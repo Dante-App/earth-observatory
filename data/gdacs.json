@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T16:17:01.174Z",
+ "updatedAt": "2026-12-28T18:17:00.922Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584855",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Afghanistan",
+   "country": "Afghanistan",
+   "iso3": "AFG",
+   "lat": 36.81,
+   "lng": 71.03,
+   "from": "2026-12-28T17:47:07",
+   "to": "2026-12-28T17:47:07",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:92.231km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584855&episodeid=1754995&eventtype=EQ"
   },
   {
    "id": "EQ-1584837",
@@ -979,22 +995,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5345 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034767&episodeid=1&eventtype=WF"
-  },
-  {
-   "id": "WF-1034738",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 7.39,
-   "lng": 26.06,
-   "from": "2026-12-22T00:00:00",
-   "to": "2026-12-26T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5810 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034738&episodeid=5&eventtype=WF"
   },
   {
    "id": "WF-1034775",
