@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T18:17:00.922Z",
+ "updatedAt": "2026-12-28T19:17:01.119Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584865",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": 0.52,
+   "lng": 126.9,
+   "from": "2026-12-28T18:45:33",
+   "to": "2026-12-28T18:45:33",
+   "current": true,
+   "severity": "Magnitude 5.1M, Depth:64.499km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584865&episodeid=1755007&eventtype=EQ"
   },
   {
    "id": "EQ-1584855",
@@ -1139,22 +1155,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5632 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034725&episodeid=5&eventtype=WF"
-  },
-  {
-   "id": "WF-1034734",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan",
-   "country": "South Sudan",
-   "iso3": "SSD",
-   "lat": 6.57,
-   "lng": 27.8,
-   "from": "2026-12-20T00:00:00",
-   "to": "2026-12-26T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5360 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034734&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034717",
