@@ -1,25 +1,9 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T20:17:00.695Z",
+ "updatedAt": "2026-12-28T23:17:00.779Z",
  "count": 100,
  "events": [
-  {
-   "id": "EQ-1584449",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Orange",
-   "name": "Earthquake in China",
-   "country": "China",
-   "iso3": "CHN",
-   "lat": 29.08,
-   "lng": 105.64,
-   "from": "2026-12-26T08:58:07",
-   "to": "2026-12-26T08:58:07",
-   "current": true,
-   "severity": "Magnitude 5.1M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
-  },
   {
    "id": "EQ-1584874",
    "type": "EQ",
@@ -291,6 +275,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:35km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584678&episodeid=1754799&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584771",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Saint Helena, Ascension and Tris",
+   "country": "Saint Helena, Ascension and Tris",
+   "iso3": "SHN",
+   "lat": -8.56,
+   "lng": -13.88,
+   "from": "2026-12-27T21:34:03",
+   "to": "2026-12-27T21:34:03",
+   "current": true,
+   "severity": "Magnitude 4.8M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584771&episodeid=1755034&eventtype=EQ"
   },
   {
    "id": "EQ-1584676",
@@ -1580,13 +1580,13 @@
    "name": "Flood in Brazil",
    "country": "Brazil",
    "iso3": "BRA",
-   "lat": -19.79,
-   "lng": -42.14,
+   "lat": -22.66,
+   "lng": -50.7,
    "from": "2026-10-01T01:00:00",
    "to": "2026-12-27T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=29&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=27&eventtype=FL"
   },
   {
    "id": "FL-1104167",
