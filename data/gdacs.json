@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-28T01:17:00.621Z",
+ "updatedAt": "2026-12-28T02:17:00.493Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584721",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Chagos Archipelago Region",
+   "country": "Chagos Archipelago Region",
+   "iso3": "",
+   "lat": -5.35,
+   "lng": 68.73,
+   "from": "2026-12-28T01:37:14",
+   "to": "2026-12-28T01:37:14",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584721&episodeid=1754851&eventtype=EQ"
   },
   {
    "id": "EQ-1584690",
@@ -1555,22 +1571,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=42&eventtype=FL"
-  },
-  {
-   "id": "DR-1018344",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "country": "Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "iso3": "AGO",
-   "lat": 2.16,
-   "lng": 12.89,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-25T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 425056 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=33&eventtype=DR"
   },
   {
    "id": "DR-1018431",
