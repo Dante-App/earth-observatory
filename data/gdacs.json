@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T08:17:00.793Z",
+ "updatedAt": "2026-12-29T09:17:00.422Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584994",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Colombia",
+   "country": "Colombia",
+   "iso3": "COL",
+   "lat": 6.8,
+   "lng": -72.99,
+   "from": "2026-12-29T08:50:21",
+   "to": "2026-12-29T08:50:21",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:142.952km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584994&episodeid=1755148&eventtype=EQ"
+  },
   {
    "id": "EQ-1584955",
    "type": "EQ",
@@ -547,6 +563,22 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104332&episodeid=1&eventtype=FL"
+  },
+  {
+   "id": "FL-1104340",
+   "type": "FL",
+   "typeJa": "洪水",
+   "alert": "Green",
+   "name": "Flood in Türkiye",
+   "country": "Türkiye",
+   "iso3": "TUR",
+   "lat": 36.93,
+   "lng": 30.73,
+   "from": "2026-12-27T01:00:00",
+   "to": "2026-12-29T01:00:00",
+   "current": true,
+   "severity": "Magnitude 0 ",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104340&episodeid=1&eventtype=FL"
   },
   {
    "id": "WF-1034772",
@@ -1452,13 +1484,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -8.79,
-   "lng": 117.15,
+   "lat": -0.58,
+   "lng": 100.61,
    "from": "2026-10-24T01:00:00",
    "to": "2026-12-29T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=188&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=156&eventtype=FL"
   },
   {
    "id": "FL-1104216",
@@ -1491,38 +1523,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
-  },
-  {
-   "id": "DR-1027491",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in China, Kazakhstan, Mongolia",
-   "country": "China, Kazakhstan, Mongolia",
-   "iso3": "CHN",
-   "lat": 45.53,
-   "lng": 77.5,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 172733 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027491&episodeid=17&eventtype=DR"
-  },
-  {
-   "id": "DR-1027575",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in India",
-   "country": "India",
-   "iso3": "IND",
-   "lat": 17.54,
-   "lng": 76.84,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 480419 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR"
   },
   {
    "id": "DR-1027462",
