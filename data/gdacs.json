@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T00:17:00.771Z",
+ "updatedAt": "2026-12-29T02:17:00.458Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584902",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Southwest Indian Ridge",
+   "country": "Southwest Indian Ridge",
+   "iso3": "",
+   "lat": -31.29,
+   "lng": 58.33,
+   "from": "2026-12-29T01:08:14",
+   "to": "2026-12-29T01:08:14",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584902&episodeid=1755055&eventtype=EQ"
+  },
   {
    "id": "EQ-1584874",
    "type": "EQ",
@@ -531,22 +547,6 @@
    "current": true,
    "severity": "Magnitude 4.6M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584543&episodeid=1754646&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584498",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in South Sandwich Islands Region",
-   "country": "South Sandwich Islands Region",
-   "iso3": "",
-   "lat": -58.71,
-   "lng": -25.53,
-   "from": "2026-12-26T21:29:20",
-   "to": "2026-12-26T21:29:20",
-   "current": true,
-   "severity": "Magnitude 5.3M, Depth:116.606km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584498&episodeid=1754599&eventtype=EQ"
   },
   {
    "id": "WF-1034762",
