@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T12:17:00.319Z",
+ "updatedAt": "2026-12-29T14:17:00.438Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585024",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Tonga",
+   "country": "Tonga",
+   "iso3": "TON",
+   "lat": -21.38,
+   "lng": -174.49,
+   "from": "2026-12-29T13:17:41",
+   "to": "2026-12-29T13:17:41",
+   "current": true,
+   "severity": "Magnitude 5.3M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585024&episodeid=1755182&eventtype=EQ"
+  },
   {
    "id": "EQ-1584998",
    "type": "EQ",
@@ -1363,22 +1379,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 10825 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034714&episodeid=17&eventtype=WF"
-  },
-  {
-   "id": "WF-1034466",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, South Sudan",
-   "country": "Central African Republic, South Sudan",
-   "iso3": "CAF",
-   "lat": 7.44,
-   "lng": 24.83,
-   "from": "2026-12-12T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 48062 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034466&episodeid=38&eventtype=WF"
   },
   {
    "id": "FL-1104305",
