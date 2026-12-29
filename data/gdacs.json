@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T09:17:00.422Z",
+ "updatedAt": "2026-12-29T10:17:00.532Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1584998",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Russia",
+   "country": "Russia",
+   "iso3": "RUS",
+   "lat": 49.21,
+   "lng": 155.59,
+   "from": "2026-12-29T08:59:11",
+   "to": "2026-12-29T08:59:11",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:35km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584998&episodeid=1755154&eventtype=EQ"
+  },
   {
    "id": "EQ-1584994",
    "type": "EQ",
@@ -1523,22 +1539,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
-  },
-  {
-   "id": "DR-1027462",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "country": "Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "iso3": "BGD",
-   "lat": 26.05,
-   "lng": 97.34,
-   "from": "2026-05-21T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 709344 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
   },
   {
    "id": "DR-1018344",
