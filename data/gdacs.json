@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T11:17:00.252Z",
+ "updatedAt": "2026-12-29T12:17:00.319Z",
  "count": 100,
  "events": [
   {
@@ -741,6 +741,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034777&episodeid=2&eventtype=WF"
   },
   {
+   "id": "WF-1034784",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -19.87,
+   "lng": 142.34,
+   "from": "2026-12-25T00:00:00",
+   "to": "2026-12-29T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 8155 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=1&eventtype=WF"
+  },
+  {
    "id": "WF-1034773",
    "type": "WF",
    "typeJa": "森林火災",
@@ -781,12 +797,12 @@
    "country": "Australia",
    "iso3": "AUS",
    "lat": -19.09,
-   "lng": 142.42,
+   "lng": 142.41,
    "from": "2026-12-24T00:00:00",
    "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 10841 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034751&episodeid=11&eventtype=WF"
+   "severity": "Green impact for forestfire in 12544 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034751&episodeid=12&eventtype=WF"
   },
   {
    "id": "WF-1034769",
@@ -833,8 +849,8 @@
    "from": "2026-12-23T00:00:00",
    "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 7972 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034752&episodeid=9&eventtype=WF"
+   "severity": "Green impact for forestfire in 8214 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034752&episodeid=10&eventtype=WF"
   },
   {
    "id": "WF-1034778",
@@ -913,8 +929,24 @@
    "from": "2026-12-22T00:00:00",
    "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 7250 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034753&episodeid=10&eventtype=WF"
+   "severity": "Green impact for forestfire in 7748 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034753&episodeid=11&eventtype=WF"
+  },
+  {
+   "id": "WF-1034760",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -19.29,
+   "lng": 139.01,
+   "from": "2026-12-22T00:00:00",
+   "to": "2026-12-29T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 7491 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=9&eventtype=WF"
   },
   {
    "id": "WF-1034749",
@@ -931,22 +963,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 26366 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034749&episodeid=10&eventtype=WF"
-  },
-  {
-   "id": "WF-1034760",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -19.29,
-   "lng": 139.01,
-   "from": "2026-12-22T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 7168 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=8&eventtype=WF"
   },
   {
    "id": "WF-1034767",
@@ -1025,8 +1041,8 @@
    "from": "2026-12-21T00:00:00",
    "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5618 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=2&eventtype=WF"
+   "severity": "Green impact for forestfire in 5629 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034775",
@@ -1061,38 +1077,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034781&episodeid=1&eventtype=WF"
   },
   {
-   "id": "WF-1034739",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 7.77,
-   "lng": 20.18,
-   "from": "2026-12-21T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 6019 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034739&episodeid=6&eventtype=WF"
-  },
-  {
-   "id": "WF-1034765",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 8.2,
-   "lng": 23.66,
-   "from": "2026-12-21T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5024 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034765&episodeid=1&eventtype=WF"
-  },
-  {
    "id": "WF-1034726",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1107,54 +1091,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 8957 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034726&episodeid=11&eventtype=WF"
-  },
-  {
-   "id": "WF-1034724",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan, Central African Republic",
-   "country": "South Sudan, Central African Republic",
-   "iso3": "SSD",
-   "lat": 6.58,
-   "lng": 26.05,
-   "from": "2026-12-20T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 13481 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034724&episodeid=8&eventtype=WF"
-  },
-  {
-   "id": "WF-1034740",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Senegal",
-   "country": "Senegal",
-   "iso3": "SEN",
-   "lat": 13.01,
-   "lng": -13.35,
-   "from": "2026-12-20T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5778 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034740&episodeid=5&eventtype=WF"
-  },
-  {
-   "id": "WF-1034758",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 8.02,
-   "lng": 19.2,
-   "from": "2026-12-20T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 7092 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034758&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034717",
@@ -1189,22 +1125,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034766&episodeid=2&eventtype=WF"
   },
   {
-   "id": "WF-1034736",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Chad",
-   "country": "Central African Republic, Chad",
-   "iso3": "CAF",
-   "lat": 7.59,
-   "lng": 17.18,
-   "from": "2026-12-18T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 7117 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034736&episodeid=5&eventtype=WF"
-  },
-  {
    "id": "WF-1034644",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1237,22 +1157,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034645&episodeid=21&eventtype=WF"
   },
   {
-   "id": "WF-1034626",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Senegal",
-   "country": "Senegal",
-   "iso3": "SEN",
-   "lat": 13.27,
-   "lng": -12.84,
-   "from": "2026-12-17T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 17937 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034626&episodeid=18&eventtype=WF"
-  },
-  {
    "id": "FL-1104326",
    "type": "FL",
    "typeJa": "洪水",
@@ -1279,10 +1183,10 @@
    "lat": -29.9,
    "lng": 131.43,
    "from": "2026-12-16T00:00:00",
-   "to": "2026-12-28T00:00:00",
+   "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 57776 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=34&eventtype=WF"
+   "severity": "Green impact for forestfire in 57942 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=35&eventtype=WF"
   },
   {
    "id": "WF-1034723",
@@ -1381,22 +1285,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034745&episodeid=9&eventtype=WF"
   },
   {
-   "id": "WF-1034696",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Sudan",
-   "country": "Central African Republic, Sudan",
-   "iso3": "CAF",
-   "lat": 8.92,
-   "lng": 23.33,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-27T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8831 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034696&episodeid=10&eventtype=WF"
-  },
-  {
    "id": "WF-1034711",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1477,6 +1365,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034714&episodeid=17&eventtype=WF"
   },
   {
+   "id": "WF-1034466",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Central African Republic, South Sudan",
+   "country": "Central African Republic, South Sudan",
+   "iso3": "CAF",
+   "lat": 7.44,
+   "lng": 24.83,
+   "from": "2026-12-12T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 48062 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034466&episodeid=38&eventtype=WF"
+  },
+  {
    "id": "FL-1104305",
    "type": "FL",
    "typeJa": "洪水",
@@ -1491,6 +1395,22 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104305&episodeid=11&eventtype=FL"
+  },
+  {
+   "id": "FL-1104290",
+   "type": "FL",
+   "typeJa": "洪水",
+   "alert": "Green",
+   "name": "Flood in United States",
+   "country": "United States",
+   "iso3": "USA",
+   "lat": 38.94,
+   "lng": -77.26,
+   "from": "2026-11-17T01:00:00",
+   "to": "2026-12-30T01:00:00",
+   "current": true,
+   "severity": "Magnitude 0 ",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=22&eventtype=FL"
   },
   {
    "id": "FL-1104253",
@@ -1539,6 +1459,86 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
+  },
+  {
+   "id": "DR-1028333",
+   "type": "DR",
+   "typeJa": "干ばつ",
+   "alert": "Green",
+   "name": "Drought in Algeria",
+   "country": "Algeria",
+   "iso3": "DZA",
+   "lat": 36.42,
+   "lng": 4.48,
+   "from": "2026-08-21T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": true,
+   "severity": "Minor impact for agricultural drought in 24432 km2",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1028333&episodeid=1&eventtype=DR"
+  },
+  {
+   "id": "DR-1027737",
+   "type": "DR",
+   "typeJa": "干ばつ",
+   "alert": "Green",
+   "name": "Drought in New Zealand",
+   "country": "New Zealand",
+   "iso3": "NZL",
+   "lat": -37.71,
+   "lng": 175.18,
+   "from": "2026-07-21T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": false,
+   "severity": "Minor impact for agricultural drought in 18036 km2",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1027737&episodeid=6&eventtype=DR"
+  },
+  {
+   "id": "DR-1027491",
+   "type": "DR",
+   "typeJa": "干ばつ",
+   "alert": "Green",
+   "name": "Drought in China, Kazakhstan, Mongolia",
+   "country": "China, Kazakhstan, Mongolia",
+   "iso3": "CHN",
+   "lat": 45.53,
+   "lng": 77.5,
+   "from": "2026-06-21T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": false,
+   "severity": "Minor impact for agricultural drought in 172733 km2",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1027491&episodeid=17&eventtype=DR"
+  },
+  {
+   "id": "DR-1027575",
+   "type": "DR",
+   "typeJa": "干ばつ",
+   "alert": "Green",
+   "name": "Drought in India",
+   "country": "India",
+   "iso3": "IND",
+   "lat": 17.54,
+   "lng": 76.84,
+   "from": "2026-06-21T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": false,
+   "severity": "Minor impact for agricultural drought in 480419 km2",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR"
+  },
+  {
+   "id": "DR-1027462",
+   "type": "DR",
+   "typeJa": "干ばつ",
+   "alert": "Green",
+   "name": "Drought in Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
+   "country": "Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
+   "iso3": "BGD",
+   "lat": 26.05,
+   "lng": 97.34,
+   "from": "2026-05-21T00:00:00",
+   "to": "2026-12-27T00:00:00",
+   "current": false,
+   "severity": "Minor impact for agricultural drought in 709344 km2",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
   },
   {
    "id": "DR-1018344",
