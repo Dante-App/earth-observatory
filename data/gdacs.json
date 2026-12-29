@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T16:17:00.940Z",
+ "updatedAt": "2026-12-29T17:17:00.429Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585053",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Japan",
+   "country": "Japan",
+   "iso3": "JPN",
+   "lat": 27.42,
+   "lng": 142.87,
+   "from": "2026-12-29T16:03:36",
+   "to": "2026-12-29T16:03:36",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585053&episodeid=1755210&eventtype=EQ"
+  },
   {
    "id": "EQ-1585024",
    "type": "EQ",
@@ -1333,6 +1349,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=3&eventtype=FL"
   },
   {
+   "id": "WF-1034793",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in South Sudan",
+   "country": "South Sudan",
+   "iso3": "SSD",
+   "lat": 9.09,
+   "lng": 30.03,
+   "from": "2026-12-16T00:00:00",
+   "to": "2026-12-29T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 6233 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034793&episodeid=1&eventtype=WF"
+  },
+  {
    "id": "WF-1034723",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1571,38 +1603,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=156&eventtype=FL"
-  },
-  {
-   "id": "FL-1104216",
-   "type": "FL",
-   "typeJa": "洪水",
-   "alert": "Green",
-   "name": "Flood in Brazil",
-   "country": "Brazil",
-   "iso3": "BRA",
-   "lat": -19.79,
-   "lng": -42.14,
-   "from": "2026-10-01T01:00:00",
-   "to": "2026-12-27T01:00:00",
-   "current": true,
-   "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=29&eventtype=FL"
-  },
-  {
-   "id": "FL-1104167",
-   "type": "FL",
-   "typeJa": "洪水",
-   "alert": "Green",
-   "name": "Flood in Ecuador",
-   "country": "Ecuador",
-   "iso3": "ECU",
-   "lat": 0.97,
-   "lng": -79.65,
-   "from": "2026-09-15T01:00:00",
-   "to": "2026-12-27T01:00:00",
-   "current": true,
-   "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
   }
  ]
 }
