@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T17:17:00.429Z",
+ "updatedAt": "2026-12-29T18:17:00.939Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585054",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Solomon Islands",
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "lat": -10.66,
+   "lng": 164.86,
+   "from": "2026-12-29T17:01:53",
+   "to": "2026-12-29T17:01:53",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:77.242km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585054&episodeid=1755212&eventtype=EQ"
+  },
   {
    "id": "EQ-1585053",
    "type": "EQ",
@@ -1331,22 +1347,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 20343 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034644&episodeid=17&eventtype=WF"
-  },
-  {
-   "id": "FL-1104326",
-   "type": "FL",
-   "typeJa": "洪水",
-   "alert": "Green",
-   "name": "Flood in Peru",
-   "country": "Peru",
-   "iso3": "PER",
-   "lat": -4.91,
-   "lng": -80.36,
-   "from": "2026-12-16T01:00:00",
-   "to": "2026-12-27T01:00:00",
-   "current": true,
-   "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=3&eventtype=FL"
   },
   {
    "id": "WF-1034793",
