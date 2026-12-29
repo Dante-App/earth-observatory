@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T10:17:00.532Z",
+ "updatedAt": "2026-12-29T11:17:00.252Z",
  "count": 100,
  "events": [
   {
@@ -1340,13 +1340,13 @@
    "name": "Flood in Bolivia",
    "country": "Bolivia",
    "iso3": "BOL",
-   "lat": -16.99,
-   "lng": -64.95,
+   "lat": -21.53,
+   "lng": -64.73,
    "from": "2026-12-15T01:00:00",
    "to": "2026-12-28T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=6&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=7&eventtype=FL"
   },
   {
    "id": "WF-1034636",
