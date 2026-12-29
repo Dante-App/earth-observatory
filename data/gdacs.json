@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T20:17:00.529Z",
+ "updatedAt": "2026-12-29T21:17:00.510Z",
  "count": 100,
  "events": [
   {
@@ -1477,6 +1477,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034636&episodeid=17&eventtype=WF"
   },
   {
+   "id": "WF-1034744",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Nigeria",
+   "country": "Nigeria",
+   "iso3": "NGA",
+   "lat": 10.96,
+   "lng": 5.7,
+   "from": "2026-12-14T00:00:00",
+   "to": "2026-12-29T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 30951 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034744&episodeid=9&eventtype=WF"
+  },
+  {
    "id": "WF-1034711",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1491,22 +1507,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 29975 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034711&episodeid=15&eventtype=WF"
-  },
-  {
-   "id": "WF-1034744",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Nigeria",
-   "country": "Nigeria",
-   "iso3": "NGA",
-   "lat": 10.96,
-   "lng": 5.7,
-   "from": "2026-12-14T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 30451 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034744&episodeid=8&eventtype=WF"
   },
   {
    "id": "WF-1034714",
