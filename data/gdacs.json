@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T00:17:00.306Z",
+ "updatedAt": "2026-12-30T03:17:00.662Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585110",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Japan",
+   "country": "Japan",
+   "iso3": "JPN",
+   "lat": 40.72,
+   "lng": 140.82,
+   "from": "2026-12-30T02:14:09",
+   "to": "2026-12-30T02:14:09",
+   "current": true,
+   "severity": "Magnitude 5.1M, Depth:10.321km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585110&episodeid=1755271&eventtype=EQ"
+  },
   {
    "id": "EQ-1585087",
    "type": "EQ",
@@ -627,22 +643,6 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:96.612km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584536&episodeid=1754639&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584531",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Indonesia",
-   "country": "Indonesia",
-   "iso3": "IDN",
-   "lat": -7.35,
-   "lng": 127.65,
-   "from": "2026-12-27T01:59:25",
-   "to": "2026-12-27T01:59:25",
-   "current": true,
-   "severity": "Magnitude 4.5M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584531&episodeid=1754669&eventtype=EQ"
   },
   {
    "id": "FL-1104340",
