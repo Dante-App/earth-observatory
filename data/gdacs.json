@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-29T21:17:00.510Z",
+ "updatedAt": "2026-12-30T00:17:00.306Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585087",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Sandwich Islands Region",
+   "country": "South Sandwich Islands Region",
+   "iso3": "",
+   "lat": -60.72,
+   "lng": -25.93,
+   "from": "2026-12-29T23:12:44",
+   "to": "2026-12-29T23:12:44",
+   "current": true,
+   "severity": "Magnitude 4.9M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585087&episodeid=1755246&eventtype=EQ"
+  },
   {
    "id": "EQ-1585054",
    "type": "EQ",
@@ -805,22 +821,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034762&episodeid=4&eventtype=WF"
   },
   {
-   "id": "FL-1104336",
-   "type": "FL",
-   "typeJa": "洪水",
-   "alert": "Green",
-   "name": "Flood in Honduras",
-   "country": "Honduras",
-   "iso3": "HND",
-   "lat": 16.31,
-   "lng": -86.54,
-   "from": "2026-12-25T01:00:00",
-   "to": "2026-12-27T01:00:00",
-   "current": true,
-   "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104336&episodeid=1&eventtype=FL"
-  },
-  {
    "id": "WF-1034790",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1213,12 +1213,12 @@
    "country": "Brazil",
    "iso3": "BRA",
    "lat": -1.64,
-   "lng": -52.63,
+   "lng": -52.62,
    "from": "2026-12-21T00:00:00",
    "to": "2026-12-29T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5629 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=3&eventtype=WF"
+   "severity": "Green impact for forestfire in 6122 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=4&eventtype=WF"
   },
   {
    "id": "WF-1034781",
