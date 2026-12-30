@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T03:17:00.662Z",
+ "updatedAt": "2026-12-30T04:17:01.004Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585119",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in West Chile Rise",
+   "country": "West Chile Rise",
+   "iso3": "",
+   "lat": -40.97,
+   "lng": -86.19,
+   "from": "2026-12-30T03:48:10",
+   "to": "2026-12-30T03:48:10",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585119&episodeid=1755280&eventtype=EQ"
+  },
   {
    "id": "EQ-1585110",
    "type": "EQ",
@@ -627,22 +643,6 @@
    "current": true,
    "severity": "Magnitude 4.7M, Depth:112.964km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584544&episodeid=1754648&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584536",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Indonesia",
-   "country": "Indonesia",
-   "iso3": "IDN",
-   "lat": 5.33,
-   "lng": 126.5,
-   "from": "2026-12-27T02:30:34",
-   "to": "2026-12-27T02:30:34",
-   "current": true,
-   "severity": "Magnitude 5.1M, Depth:96.612km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584536&episodeid=1754639&eventtype=EQ"
   },
   {
    "id": "FL-1104340",
