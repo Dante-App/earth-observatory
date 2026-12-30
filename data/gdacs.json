@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T16:17:00.508Z",
+ "updatedAt": "2026-12-30T19:17:00.422Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585236",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Tonga Islands Region",
+   "country": "Tonga Islands Region",
+   "iso3": "",
+   "lat": -17.58,
+   "lng": -172.1,
+   "from": "2026-12-30T18:23:02",
+   "to": "2026-12-30T18:23:02",
+   "current": true,
+   "severity": "Magnitude 4.8M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585236&episodeid=1755403&eventtype=EQ"
+  },
   {
    "id": "EQ-1585208",
    "type": "EQ",
@@ -1587,22 +1603,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 18036 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027737&episodeid=6&eventtype=DR"
-  },
-  {
-   "id": "DR-1027462",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "country": "Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
-   "iso3": "BGD",
-   "lat": 26.05,
-   "lng": 97.34,
-   "from": "2026-05-21T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 709344 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
   }
  ]
 }
