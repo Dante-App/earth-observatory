@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T12:17:00.642Z",
+ "updatedAt": "2026-12-30T14:17:00.853Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,22 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1585181",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Argentina",
+   "country": "Argentina",
+   "iso3": "ARG",
+   "lat": -23.98,
+   "lng": -66.74,
+   "from": "2026-12-30T13:08:41",
+   "to": "2026-12-30T13:08:41",
+   "current": true,
+   "severity": "Magnitude 6M, Depth:186.875km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585181&episodeid=1755346&eventtype=EQ"
   },
   {
    "id": "EQ-1585125",
@@ -1555,22 +1571,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 99651 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=32&eventtype=DR"
-  },
-  {
-   "id": "DR-1018344",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "country": "Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "iso3": "AGO",
-   "lat": 2.16,
-   "lng": 12.89,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 425056 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=33&eventtype=DR"
   },
   {
    "id": "DR-1018431",
