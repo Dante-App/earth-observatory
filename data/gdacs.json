@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T22:17:00.819Z",
+ "updatedAt": "2026-12-30T23:17:00.248Z",
  "count": 100,
  "events": [
   {
@@ -19,6 +19,22 @@
    "current": true,
    "severity": "Magnitude 4.6M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1585256&episodeid=1755427&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585266",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in México",
+   "country": "México",
+   "iso3": "MEX",
+   "lat": 18.06,
+   "lng": -99.5,
+   "from": "2026-12-30T20:41:46",
+   "to": "2026-12-30T20:41:46",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:72.831km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585266&episodeid=1755439&eventtype=EQ"
   },
   {
    "id": "EQ-1585242",
@@ -236,13 +252,13 @@
    "name": "Earthquake in Tonga",
    "country": "Tonga",
    "iso3": "TON",
-   "lat": -21.38,
-   "lng": -174.49,
-   "from": "2026-12-29T13:17:41",
-   "to": "2026-12-29T13:17:41",
+   "lat": -21.43,
+   "lng": -174.5,
+   "from": "2026-12-29T13:17:42",
+   "to": "2026-12-29T13:17:42",
    "current": true,
-   "severity": "Magnitude 5.3M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585024&episodeid=1755182&eventtype=EQ"
+   "severity": "Magnitude 5.3M, Depth:15.225km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585024&episodeid=1755436&eventtype=EQ"
   },
   {
    "id": "EQ-1584998",
@@ -275,6 +291,22 @@
    "current": true,
    "severity": "Magnitude 4.6M, Depth:142.952km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584994&episodeid=1755148&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1584966",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in China",
+   "country": "China",
+   "iso3": "CHN",
+   "lat": 41.51,
+   "lng": 79.25,
+   "from": "2026-12-29T05:54:21",
+   "to": "2026-12-29T05:54:21",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1584966&episodeid=1755437&eventtype=EQ"
   },
   {
    "id": "EQ-1584955",
@@ -1477,22 +1509,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034570&episodeid=35&eventtype=WF"
   },
   {
-   "id": "WF-1034750",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Nigeria",
-   "country": "Nigeria",
-   "iso3": "NGA",
-   "lat": 12,
-   "lng": 5.64,
-   "from": "2026-12-16T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5669 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034750&episodeid=4&eventtype=WF"
-  },
-  {
    "id": "FL-1104324",
    "type": "FL",
    "typeJa": "洪水",
@@ -1507,22 +1523,6 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=7&eventtype=FL"
-  },
-  {
-   "id": "WF-1034745",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Sudan",
-   "country": "Central African Republic, Sudan",
-   "iso3": "CAF",
-   "lat": 8.4,
-   "lng": 23.53,
-   "from": "2026-12-15T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 24686 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034745&episodeid=9&eventtype=WF"
   },
   {
    "id": "WF-1034744",
