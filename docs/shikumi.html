@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球観測室のしくみ</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fb;--card:#fff;--ink:#141b2b;--dim:#56617a;--line:#d5dbe8;--auto:#1f6fd1;--ai:#a85a00;--hand:#157a56;--soft:#eaf1fb}
+@media(prefers-color-scheme:dark){:root{--bg:#060b18;--card:#0e1628;--ink:#e8eef8;--dim:#9aa7bf;--line:#26324c;--auto:#6fb0ff;--ai:#ffb454;--hand:#58cf9e;--soft:#13203a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 16px 72px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}h2{font-size:22px;line-height:1.4;margin:52px 0 10px}h3{font-size:17px;margin:24px 0 4px}
+p{margin:0 0 12px;max-width:42em}.k{color:var(--dim);font-size:14px}a{color:var(--auto)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0;font-size:15px}nav a{display:inline-flex;align-items:center;min-height:36px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin:18px 0}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.st h3{margin:0 0 6px;font-size:16px}.st ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.6}.st li{padding:5px 0;border-top:1px solid var(--line)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--dim)}
+.b{display:inline-block;font-size:12px;line-height:1.5;font-weight:700;padding:1px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}.auto{color:var(--auto)}.ai{color:var(--ai)}.hand{color:var(--hand)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+ol.day{list-style:none;margin:14px 0;padding:0}ol.day li{display:grid;grid-template-columns:9em 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}ol.day b{white-space:nowrap}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}.calc p:last-child{margin:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:30px}.st:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-31px;transform:translateX(-50%)}ol.day li{grid-template-columns:1fr}
+.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l) "：";color:var(--dim)}.stack td:first-child{font-weight:700}.stack td:first-child::before{content:""}}
+</style>
+</head>
+<body>
+<main>
+<h1>地球観測室のしくみ</h1>
+<p>地球観測室は、世界の公開データを自動で集め、ファイルに保存し、1枚のページで見せるしくみです。専用のサーバーもデータベースも持たず、すべて無料のサービスで動いています。</p>
+<p class="k">2026年12月31日の時点の説明です。</p>
+<nav><a href="#flow">全体の流れ</a><a href="#day">1日の動き</a><a href="#src">どこから何を集めるか</a><a href="#world">富・人材・流れの作り方</a><a href="#limit">気をつけること</a><a href="#files">ファイルの置き場所</a><a href="../">地球観測室を開く</a></nav>
+
+<h2 id="flow">全体の流れ</h2>
+<p>情報は左から右へ一方向に流れます。画面を見ている人の情報を集めることはありません。</p>
+<div class="flow">
+<section class="st"><h3>1. 公開データ</h3><ul><li>災害警報・報道・人道機関の報告</li><li>通貨のレート</li><li>人口・富・賃金・貿易・投資の統計</li><li>論文の記録、地図、公的な手引き</li></ul></section>
+<section class="st"><h3>2. 集める・まとめる</h3><ul><li><span class="b auto">自動</span> GitHub のコンピューターが、1時間ごとに集める</li><li><span class="b ai">AI</span> Dante のパソコンの Claude が、毎朝7時に読み解く</li><li><span class="b hand">手作業</span> 調べものを頼まれたときに足す</li></ul></section>
+<section class="st"><h3>3. 保存する</h3><ul><li>GitHub の公開の置き場に、文字だけのファイル（JSON）で保存</li><li>変わるたびに履歴が残り、前の状態に戻せる</li><li>集めるのに失敗したら、前の値を残す</li></ul></section>
+<section class="st"><h3>4. 見せる</h3><ul><li>GitHub Pages が、ページとファイルを配る</li><li>見る人のブラウザが、必要なファイルだけを読み、計算して描く</li><li>選んだ国や分け方は、その人の端末にだけ残る</li></ul></section>
+</div>
+
+<h2 id="day">1日の動き</h2>
+<ol class="day">
+<li><b>1時間ごと</b><span>毎時17分ごろ、災害警報・報道・人道機関の報告・現地メディアの見出しを集めます。変わったときだけ保存し、画面に反映します。GitHub の予約は遅れやすいので、約5時間半動いたら次の回を自分で起動してつなぐ「リレー」にしています。</span></li>
+<li><b>6時間ごと</b><span>同じリレーの中で、約150の通貨のレートを更新します。</span></li>
+<li><b>毎朝7時</b><span>パソコンの Claude が、報道から国ごとの要約を作って日ごとの記録に残し、「流れの滞り」を選んで分析を足します。パソコンやアプリが動いていないと、この作業は進みません。</span></li>
+<li><b>7日ごと</b><span>人口・移動・国の富・産業の統計を読み直します。</span></li>
+<li><b>14日ごと</b><span>富の内訳・賃金・貿易・投資の統計を読み直します。もとの統計は年に1、2回しか変わらないので、ふだんは同じ値です。</span></li>
+</ol>
+
+<h2>いまのデータの日付</h2>
+<div class="tw"><table><thead><tr><th>データ</th><th>最後に集めた日時</th></tr></thead><tbody id="now"><tr><td colspan="2" class="k">公開したページで開くと、ここに日時が出ます。</td></tr></tbody></table></div>
+
+<h2 id="src">どこから何を集めるか</h2>
+<p><span class="b auto">自動</span> は人の手を通らない数字、<span class="b ai">AI</span> は Claude が書いた文章、<span class="b hand">手作業</span> は調べて足したものです。自動で集める先は、どれも登録・鍵・支払いがいりません。</p>
+<div class="tw"><table class="stack"><thead><tr><th>画面</th><th>もとのデータ</th><th>作り方</th><th>保存先（data/）</th></tr></thead><tbody>
+<tr><td>災害警報</td><td data-l="もと">GDACS（国連とEUの災害警報）</td><td data-l="作り方"><span class="b auto">自動</span> 1時間</td><td data-l="保存先"><code>gdacs.json</code></td></tr>
+<tr><td>世界の報道</td><td data-l="もと">GDELT（英語と65言語の報道）</td><td data-l="作り方"><span class="b auto">自動</span> 1時間</td><td data-l="保存先"><code>news.json</code></td></tr>
+<tr><td>現地メディア</td><td data-l="もと">報道に現れた媒体と、27か国の媒体の配信、Wikidata</td><td data-l="作り方"><span class="b auto">自動</span> 1時間</td><td data-l="保存先"><code>outlets.json</code> <code>outlet-map.json</code> <code>local.json</code></td></tr>
+<tr><td>人道機関の報告</td><td data-l="もと">ReliefWeb（国連）</td><td data-l="作り方"><span class="b auto">自動</span> 1時間</td><td data-l="保存先"><code>reliefweb.json</code></td></tr>
+<tr><td>滞りの分析</td><td data-l="もと">上の報道と報告、公開されている記事</td><td data-l="作り方"><span class="b ai">AI</span> 毎朝</td><td data-l="保存先"><code>analysis.json</code></td></tr>
+<tr><td>日ごとの記録（将来の予測の材料）</td><td data-l="もと">その日の報道と報告</td><td data-l="作り方"><span class="b ai">AI</span> 毎朝。数は自動で数える</td><td data-l="保存先"><code>history/日付.json</code></td></tr>
+<tr><td>通貨の比較</td><td data-l="もと">Frankfurter（各国の中央銀行などの公表値）</td><td data-l="作り方"><span class="b auto">自動</span> 6時間</td><td data-l="保存先"><code>fx.json</code></td></tr>
+<tr><td>人口と人の移動</td><td data-l="もと">世界銀行、国連人口部、国連難民高等弁務官事務所</td><td data-l="作り方"><span class="b auto">自動</span> 7日</td><td data-l="保存先"><code>people.json</code> <code>migration.json</code></td></tr>
+<tr><td>富の量と移動</td><td data-l="もと">世界銀行</td><td data-l="作り方"><span class="b auto">自動</span> 7日</td><td data-l="保存先"><code>people.json</code></td></tr>
+<tr><td>産業の価値</td><td data-l="もと">国連統計部、OECD</td><td data-l="作り方"><span class="b auto">自動</span> 7日</td><td data-l="保存先"><code>industry.json</code></td></tr>
+<tr><td>世界の富・人材・人の流れ（新）</td><td data-l="もと">世界銀行、国際労働機関、国際通貨基金と、上の人口・移動・産業</td><td data-l="作り方"><span class="b auto">自動</span> 14日。大陸・文化圏・言語圏の表は<span class="b hand">手作業</span></td><td data-l="保存先"><code>world.json</code> <code>flows.json</code> <code>groups.json</code></td></tr>
+<tr><td>株価の動いた会社</td><td data-l="もと">TradingView の部品、またはリンク</td><td data-l="作り方">保存しない（押したときだけ、相手のサイトから読む）</td><td data-l="保存先">なし</td></tr>
+<tr><td>よその国との違い・起業の種</td><td data-l="もと">世界銀行、OpenStreetMap、各国の公的なページ</td><td data-l="作り方"><span class="b hand">手作業</span>と<span class="b ai">AI</span></td><td data-l="保存先"><code>gaps.json</code> <code>habits.json</code> <code>places.json</code></td></tr>
+<tr><td>解決の実例</td><td data-l="もと">論文と、OpenAlex の引用・資金の記録</td><td data-l="作り方"><span class="b hand">手作業</span>と<span class="b ai">AI</span></td><td data-l="保存先"><code>solutions.json</code> <code>paper-metrics.json</code></td></tr>
+<tr><td>日本の産業</td><td data-l="もと">内閣府、総務省、e-Gov 法令検索</td><td data-l="作り方"><span class="b hand">手作業</span></td><td data-l="保存先"><code>jp.json</code>（いちばん上の場所）</td></tr>
+<tr><td>分析室・課題一覧・流れと障害</td><td data-l="もと">試作のための仮の整理</td><td data-l="作り方"><span class="b ai">AI</span> 自動では更新されない</td><td data-l="保存先"><code>index.html</code> の中</td></tr>
+</tbody></table></div>
+
+<h2 id="world">富・人材・流れの作り方</h2>
+<p>「世界の富・人材・人の流れ」の画面は、国ごとの数字を保存しておき、選ばれた分け方に合わせて、見る人のブラウザがその場で足し合わせます。</p>
+<div class="tw"><table class="stack"><thead><tr><th>見られるもの</th><th>大陸・文化圏・言語圏・国</th><th>産業</th><th>そのほかの分け方</th></tr></thead><tbody>
+<tr><td>富の総量</td><td data-l="場所">○</td><td data-l="産業">1年間に生み出した価値で代用</td><td data-l="ほか">資産の種類（8つ）</td></tr>
+<tr><td>人材の値段</td><td data-l="場所">○ 平均と真ん中</td><td data-l="産業">○ 20の産業</td><td data-l="ほか">職業（8つ）</td></tr>
+<tr><td>総人口</td><td data-l="場所">○</td><td data-l="産業">働く人の数</td><td data-l="ほか">職業ごとの働く人の数</td></tr>
+<tr><td>人の移動・難民</td><td data-l="場所">○</td><td data-l="産業">なし</td><td data-l="ほか">なし</td></tr>
+<tr><td>お金の流れ（貿易・会社への投資・株と債券）</td><td data-l="場所">○</td><td data-l="産業">なし</td><td data-l="ほか">お金の種類（3つ）</td></tr>
+</tbody></table></div>
+<h3>富の総量</h3>
+<div class="calc"><p><b>富 ＝ 人の力 ＋ 建物・設備 ＋ 自然・農地 ＋ 地下資源 ＋ 国外に持つ資産 − 国外からの借り</b></p><p>世界銀行の推計です。「人の力」は、働く人がこれから稼ぐ収入の見込みを、いまの価値に直した額です。内訳の合計が総額と1%以上ずれる国は載せません。いちばん新しい年は2020年です。</p></div>
+<h3>人材の値段</h3>
+<div class="calc"><p>雇われて働く人の、月の賃金です。地域の<b>平均</b>は、国の平均を働く人の数で重みづけします。</p><p>地域の<b>真ん中の人</b>（中央値）は、国の中央値を足して割っても出せません。そこで、国ごとの平均と中央値から賃金の散らばり方を推し量り、混ぜ合わせた全体の真ん中を計算します。</p><p>日本や中国など、中央値の統計がない国は「働いて得た収入の10等分の分け前」から推計します。中央値がわかっている64か国で試すと、ずれは8割の国で−11%から+5%でした。</p></div>
+<h3>流れ</h3>
+<div class="calc"><p>「どの国からどの国へ」の組を、選んだ分け方でまとめます。同じまとまりの中の動きは図から外し、量だけを文で示します。青い線は人、黄色い線はお金です。</p><p>人は「いま暮らしている数」、投資は「積み上がった残高」、貿易は「1年分の支払い」です。意味が違うので、足し合わせていません。</p></div>
+
+<h2 id="limit">気をつけること</h2>
+<ul>
+<li><b>統計は遅れて出ます。</b>富は2020年、賃金は国によって2015年から2025年のもの、人の移動は2024年です。画面に年を示しています。</li>
+<li><b>入っていない国があります。</b>富は149の国と地域（人口の93%）、賃金は働く人の95%を含みます。台湾は、世界銀行の人口や富の統計にありません。</li>
+<li><b>言語圏と文化圏は目安です。</b>1つの国を1つの言語・文化に入れているので、複数の言語を使う国の実情は表せません。</li>
+<li><b>投資は「通り道」を含みます。</b>ケイマン諸島やルクセンブルクなどに置かれた会社を通るお金は、本当の持ち主の国とは違って見えます。</li>
+<li><b>AI が書いた文章は、間違えることがあります。</b>「滞りの分析」などには出典を付けています。大事な判断の前に、もとの資料を確かめてください。</li>
+<li><b>国際通貨基金のデータは、商売に使うなら許可が要ります。</b>有料のサービスにするときは、流れの画面の扱いを決め直す必要があります。</li>
+<li><b>GitHub に頼っています。</b>GitHub が止まると、集めることも見せることも止まります。データは公開の置き場にあるので、別の場所に移すことはできます。</li>
+</ul>
+
+<h2 id="files">ファイルの置き場所</h2>
+<div class="tw"><table class="stack"><thead><tr><th>場所</th><th>中身</th></tr></thead><tbody>
+<tr><td><code>index.html</code></td><td data-l="中身">地球と、すべての画面</td></tr>
+<tr><td><code>data/</code></td><td data-l="中身">集めたデータ</td></tr>
+<tr><td><code>scripts/</code></td><td data-l="中身">集める道具（<code>fetch-</code>で始まる）と、点検する道具（<code>check-</code>で始まる）</td></tr>
+<tr><td><code>.github/workflows/collect.yml</code></td><td data-l="中身">1時間ごとに動かす設定</td></tr>
+<tr><td><code>docs/</code></td><td data-l="中身">この説明と、分析や記録の決まりごと</td></tr>
+<tr><td><code>apps/</code> <code>tools/</code></td><td data-l="中身">起業の種から作ったサービスの試作。サービスごとに分かれていて、地球観測室の画面とは別に動く</td></tr>
+</tbody></table></div>
+<p class="k">すべてのファイルは <a href="https://github.com/Dante-App/earth-observatory">GitHub の公開の置き場</a>で見られます。</p>
+</main>
+<script>
+// 各ファイルの先頭だけを読み、集めた日時を取り出す
+(async()=>{const L=[['災害警報（確かめた時刻）','status'],['世界の報道','news'],['人道機関の報告','reliefweb'],['現地メディアの見出し','local'],['滞りの分析','analysis'],['通貨','fx'],['人口・富','people'],['産業','industry'],['富の内訳・賃金','world'],['お金の流れ','flows']];
+const R=await Promise.all(L.map(async([n,f])=>{try{const r=await fetch('../data/'+f+'.json',{headers:{Range:'bytes=0-999'},cache:'no-cache'});if(!r.ok)return null;const m=/"(?:checkedAt|updatedAt|fetchedAt)"\s*:\s*"([^"]+)"/.exec((await r.text()).slice(0,1000));return m?[n,new Date(m[1])]:null}catch(e){return null}}));
+const ok=R.filter(Boolean);if(ok.length){const b=document.getElementById('now');b.replaceChildren(...ok.map(([n,d])=>{const t=document.createElement('tr');for(const x of [n,d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})]){const c=document.createElement('td');c.textContent=x;t.append(c)}return t}))}})();
+</script>
+</body>
+</html>
