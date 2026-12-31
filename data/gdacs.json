@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-31T08:17:00.470Z",
+ "updatedAt": "2026-12-31T09:17:01.227Z",
  "count": 100,
  "events": [
   {
@@ -1365,6 +1365,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034645&episodeid=22&eventtype=WF"
   },
   {
+   "id": "FL-1104326",
+   "type": "FL",
+   "typeJa": "洪水",
+   "alert": "Green",
+   "name": "Flood in Peru",
+   "country": "Peru",
+   "iso3": "PER",
+   "lat": -16.63,
+   "lng": -72.71,
+   "from": "2026-12-16T01:00:00",
+   "to": "2026-12-31T01:00:00",
+   "current": true,
+   "severity": "Magnitude 0 ",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=5&eventtype=FL"
+  },
+  {
    "id": "WF-1034793",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1571,22 +1587,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 709344 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
-  },
-  {
-   "id": "DR-1018431",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Madagascar",
-   "country": "Madagascar",
-   "iso3": "MDG",
-   "lat": -16.98,
-   "lng": 48.4,
-   "from": "2025-11-21T00:00:00",
-   "to": "2026-12-29T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 89575 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018431&episodeid=25&eventtype=DR"
   },
   {
    "id": "DR-1018546",
