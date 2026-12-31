@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-31T09:17:01.227Z",
+ "updatedAt": "2026-12-31T12:17:01.285Z",
  "count": 100,
  "events": [
   {
@@ -37,36 +37,20 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=19&eventtype=DR"
   },
   {
-   "id": "DR-1023877",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad  and  Tobago, Venezuela",
-   "country": "Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
-   "iso3": "ABW",
-   "lat": 9.16,
-   "lng": -79.55,
-   "from": "2026-04-21T00:00:00",
-   "to": "2026-12-29T00:00:00",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 3207231 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR"
-  },
-  {
-   "id": "DR-1018545",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "country": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "iso3": "BRN",
-   "lat": 13.75,
-   "lng": 108,
-   "from": "2026-03-21T00:00:00",
-   "to": "2026-12-29T00:00:00",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 860054 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+   "id": "EQ-1585355",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": -2.17,
+   "lng": 138.08,
+   "from": "2026-12-31T11:37:04",
+   "to": "2026-12-31T11:37:04",
+   "current": true,
+   "severity": "Magnitude 5.1M, Depth:25.572km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585355&episodeid=1755539&eventtype=EQ"
   },
   {
    "id": "EQ-1585334",
@@ -513,8 +497,8 @@
    "from": "2026-12-29T00:00:00",
    "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5194 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034813&episodeid=1&eventtype=WF"
+   "severity": "Green impact for forestfire in 5405 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034813&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034804",
@@ -529,8 +513,8 @@
    "from": "2026-12-29T00:00:00",
    "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5143 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034804&episodeid=2&eventtype=WF"
+   "severity": "Green impact for forestfire in 5455 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034804&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034796",
@@ -540,13 +524,13 @@
    "name": "Forest fires in Australia",
    "country": "Australia",
    "iso3": "AUS",
-   "lat": -17.25,
+   "lat": -17.26,
    "lng": 134.17,
    "from": "2026-12-29T00:00:00",
    "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 7214 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034796&episodeid=2&eventtype=WF"
+   "severity": "Green impact for forestfire in 8209 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034796&episodeid=3&eventtype=WF"
   },
   {
    "id": "FL-1104341",
@@ -563,6 +547,22 @@
    "current": true,
    "severity": "Magnitude 0 ",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104341&episodeid=1&eventtype=FL"
+  },
+  {
+   "id": "WF-1034815",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -23.29,
+   "lng": 131.88,
+   "from": "2026-12-28T00:00:00",
+   "to": "2026-12-31T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5545 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034815&episodeid=1&eventtype=WF"
   },
   {
    "id": "WF-1034811",
@@ -705,8 +705,8 @@
    "from": "2026-12-27T00:00:00",
    "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 6360 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=3&eventtype=WF"
+   "severity": "Green impact for forestfire in 6427 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=4&eventtype=WF"
   },
   {
    "id": "WF-1034786",
@@ -1237,6 +1237,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=10&eventtype=WF"
   },
   {
+   "id": "WF-1034816",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Brazil",
+   "country": "Brazil",
+   "iso3": "BRA",
+   "lat": -1.83,
+   "lng": -53.1,
+   "from": "2026-12-21T00:00:00",
+   "to": "2026-12-31T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 6126 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034816&episodeid=1&eventtype=WF"
+  },
+  {
    "id": "WF-1034808",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1263,10 +1279,10 @@
    "lat": -1.64,
    "lng": -52.62,
    "from": "2026-12-21T00:00:00",
-   "to": "2026-12-30T00:00:00",
+   "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 6400 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=6&eventtype=WF"
+   "severity": "Green impact for forestfire in 6470 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=7&eventtype=WF"
   },
   {
    "id": "WF-1034781",
@@ -1587,22 +1603,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 709344 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027462&episodeid=7&eventtype=DR"
-  },
-  {
-   "id": "DR-1018546",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in United States",
-   "country": "United States",
-   "iso3": "USA",
-   "lat": 36.35,
-   "lng": -94.04,
-   "from": "2025-08-21T00:00:00",
-   "to": "2026-12-29T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 90055 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018546&episodeid=25&eventtype=DR"
   }
  ]
 }
