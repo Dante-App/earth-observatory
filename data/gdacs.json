@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-31T12:17:01.285Z",
+ "updatedAt": "2026-12-31T14:17:00.860Z",
  "count": 100,
  "events": [
   {
@@ -21,20 +21,20 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=18&eventtype=DR"
   },
   {
-   "id": "DR-1027449",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Orange",
-   "name": "Drought in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
-   "country": "Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
-   "iso3": "BLZ",
-   "lat": 14.4,
-   "lng": -88.56,
-   "from": "2026-05-21T00:00:00",
-   "to": "2026-12-29T00:00:00",
-   "current": false,
-   "severity": "Medium impact for agricultural drought in 303811 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=19&eventtype=DR"
+   "id": "EQ-1585361",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Greece",
+   "country": "Greece",
+   "iso3": "GRC",
+   "lat": 37.79,
+   "lng": 19.78,
+   "from": "2026-12-31T13:02:45",
+   "to": "2026-12-31T13:02:45",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585361&episodeid=1755545&eventtype=EQ"
   },
   {
    "id": "EQ-1585355",
