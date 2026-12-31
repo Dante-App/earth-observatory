@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-31T20:17:00.292Z",
+ "updatedAt": "2026-12-31T20:18:13.326Z",
  "count": 100,
  "events": [
   {
@@ -1521,8 +1521,8 @@
    "from": "2026-12-16T00:00:00",
    "to": "2026-12-31T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 6701 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034793&episodeid=5&eventtype=WF"
+   "severity": "Green impact for forestfire in 6791 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034793&episodeid=6&eventtype=WF"
   },
   {
    "id": "WF-1034723",
