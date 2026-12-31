@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-31T05:17:01.028Z",
+ "updatedAt": "2026-12-31T07:17:01.181Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,38 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1585334",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Guatemala",
+   "country": "Guatemala",
+   "iso3": "GTM",
+   "lat": 16.05,
+   "lng": -90.25,
+   "from": "2026-12-31T06:44:19",
+   "to": "2026-12-31T06:44:19",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585334&episodeid=1755514&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585320",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Greece",
+   "country": "Greece",
+   "iso3": "GRC",
+   "lat": 36.69,
+   "lng": 21.63,
+   "from": "2026-12-31T04:49:38",
+   "to": "2026-12-31T04:49:38",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585320&episodeid=1755512&eventtype=EQ"
   },
   {
    "id": "EQ-1585305",
@@ -499,38 +531,6 @@
    "current": true,
    "severity": "Magnitude 5.3M, Depth:26.168km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1584874&episodeid=1755019&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584871",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Eastern Gulf Of Aden",
-   "country": "Eastern Gulf Of Aden",
-   "iso3": "",
-   "lat": 13.29,
-   "lng": 50.33,
-   "from": "2026-12-28T19:28:21",
-   "to": "2026-12-28T19:28:21",
-   "current": true,
-   "severity": "Magnitude 4.7M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584871&episodeid=1755013&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1584865",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Indonesia",
-   "country": "Indonesia",
-   "iso3": "IDN",
-   "lat": 0.52,
-   "lng": 126.9,
-   "from": "2026-12-28T18:45:33",
-   "to": "2026-12-28T18:45:33",
-   "current": true,
-   "severity": "Magnitude 5.1M, Depth:64.499km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1584865&episodeid=1755007&eventtype=EQ"
   },
   {
    "id": "FL-1104341",
@@ -1436,13 +1436,13 @@
    "name": "Flood in United States",
    "country": "United States",
    "iso3": "USA",
-   "lat": 42.14,
-   "lng": -70.69,
+   "lat": 38.03,
+   "lng": -122.27,
    "from": "2026-11-17T01:00:00",
-   "to": "2026-12-30T01:00:00",
+   "to": "2026-12-31T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=23&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=24&eventtype=FL"
   },
   {
    "id": "FL-1104253",
@@ -1452,13 +1452,13 @@
    "name": "Flood in Indonesia",
    "country": "Indonesia",
    "iso3": "IDN",
-   "lat": -0.15,
-   "lng": 104.58,
+   "lat": -3.19,
+   "lng": 104.02,
    "from": "2026-10-24T01:00:00",
-   "to": "2026-12-29T01:00:00",
+   "to": "2026-12-31T01:00:00",
    "current": true,
    "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=191&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=193&eventtype=FL"
   },
   {
    "id": "DR-1028333",
