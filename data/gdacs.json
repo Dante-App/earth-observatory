@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2026-12-30T23:17:00.248Z",
+ "updatedAt": "2026-12-31T00:17:01.329Z",
  "count": 100,
  "events": [
   {
@@ -581,6 +581,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104341&episodeid=1&eventtype=FL"
   },
   {
+   "id": "WF-1034810",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Argentina",
+   "country": "Argentina",
+   "iso3": "ARG",
+   "lat": -39.22,
+   "lng": -63.57,
+   "from": "2026-12-28T00:00:00",
+   "to": "2026-12-30T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5206 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034810&episodeid=1&eventtype=WF"
+  },
+  {
    "id": "WF-1034798",
    "type": "WF",
    "typeJa": "森林火災",
@@ -689,8 +705,8 @@
    "from": "2026-12-27T00:00:00",
    "to": "2026-12-30T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5585 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=1&eventtype=WF"
+   "severity": "Green impact for forestfire in 6027 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034786",
@@ -819,22 +835,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 15243 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034770&episodeid=1&eventtype=WF"
-  },
-  {
-   "id": "WF-1034762",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -23.07,
-   "lng": 126.53,
-   "from": "2026-12-26T00:00:00",
-   "to": "2026-12-28T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 7456 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034762&episodeid=4&eventtype=WF"
   },
   {
    "id": "WF-1034807",
@@ -1329,8 +1329,8 @@
    "from": "2026-12-21T00:00:00",
    "to": "2026-12-30T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 6149 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=5&eventtype=WF"
+   "severity": "Green impact for forestfire in 6400 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=6&eventtype=WF"
   },
   {
    "id": "WF-1034781",
