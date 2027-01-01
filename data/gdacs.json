@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T20:17:01.169Z",
+ "updatedAt": "2027-01-01T21:17:00.653Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585563",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Tonga",
+   "country": "Tonga",
+   "iso3": "TON",
+   "lat": -20.78,
+   "lng": -173.89,
+   "from": "2027-01-01T20:35:32",
+   "to": "2027-01-01T20:35:32",
+   "current": true,
+   "severity": "Magnitude 5.2M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585563&episodeid=1755758&eventtype=EQ"
+  },
   {
    "id": "EQ-1585558",
    "type": "EQ",
@@ -19,6 +35,22 @@
    "current": true,
    "severity": "Magnitude 4.5M, Depth:82.156km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1585558&episodeid=1755751&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585560",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Russia",
+   "country": "Russia",
+   "iso3": "RUS",
+   "lat": 52.26,
+   "lng": 159.22,
+   "from": "2027-01-01T19:43:41",
+   "to": "2027-01-01T19:43:41",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:74.549km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585560&episodeid=1755754&eventtype=EQ"
   },
   {
    "id": "EQ-1585544",
@@ -997,22 +1029,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034787&episodeid=2&eventtype=WF"
   },
   {
-   "id": "WF-1034789",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 7.87,
-   "lng": 23.55,
-   "from": "2026-12-26T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5903 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034789&episodeid=5&eventtype=WF"
-  },
-  {
    "id": "WF-1034824",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1219,22 +1235,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 70816 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034769&episodeid=15&eventtype=WF"
-  },
-  {
-   "id": "WF-1034791",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in South Sudan, Central African Republic",
-   "country": "South Sudan, Central African Republic",
-   "iso3": "SSD",
-   "lat": 6.92,
-   "lng": 25.67,
-   "from": "2026-12-24T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8685 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034791&episodeid=3&eventtype=WF"
   },
   {
    "id": "WF-1034778",
