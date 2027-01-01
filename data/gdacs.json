@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T16:17:00.322Z",
+ "updatedAt": "2027-01-01T18:17:00.860Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585544",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in South Of Fiji Islands",
+   "country": "South Of Fiji Islands",
+   "iso3": "",
+   "lat": -23.54,
+   "lng": 179.96,
+   "from": "2027-01-01T17:39:09",
+   "to": "2027-01-01T17:39:09",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:543.112km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585544&episodeid=1755735&eventtype=EQ"
+  },
   {
    "id": "EQ-1585495",
    "type": "EQ",
@@ -1571,22 +1587,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 480419 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR"
-  },
-  {
-   "id": "DR-1027491",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in China, Kazakhstan, Mongolia",
-   "country": "China, Kazakhstan, Mongolia",
-   "iso3": "CHN",
-   "lat": 45.53,
-   "lng": 77.5,
-   "from": "2026-06-21T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 172733 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1027491&episodeid=17&eventtype=DR"
   },
   {
    "id": "DR-1027462",
