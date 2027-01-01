@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T05:17:01.052Z",
+ "updatedAt": "2027-01-01T07:17:00.976Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,38 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1585490",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Southeast Of Loyalty Islands",
+   "country": "Southeast Of Loyalty Islands",
+   "iso3": "",
+   "lat": -22.96,
+   "lng": 172.76,
+   "from": "2027-01-01T06:54:15",
+   "to": "2027-01-01T06:54:15",
+   "current": true,
+   "severity": "Magnitude 5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585490&episodeid=1755675&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585489",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Macquarie Island Region",
+   "country": "Macquarie Island Region",
+   "iso3": "",
+   "lat": -57.37,
+   "lng": 157.41,
+   "from": "2027-01-01T06:44:49",
+   "to": "2027-01-01T06:44:49",
+   "current": true,
+   "severity": "Magnitude 5.1M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585489&episodeid=1755674&eventtype=EQ"
   },
   {
    "id": "EQ-1585450",
@@ -451,38 +483,6 @@
    "current": true,
    "severity": "Magnitude 4.5M, Depth:20.068km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1585209&episodeid=1755374&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1585053",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Japan",
-   "country": "Japan",
-   "iso3": "JPN",
-   "lat": 27.42,
-   "lng": 142.87,
-   "from": "2026-12-29T16:03:36",
-   "to": "2026-12-29T16:03:36",
-   "current": true,
-   "severity": "Magnitude 4.5M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585053&episodeid=1755210&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1585024",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Tonga",
-   "country": "Tonga",
-   "iso3": "TON",
-   "lat": -21.43,
-   "lng": -174.5,
-   "from": "2026-12-29T13:17:42",
-   "to": "2026-12-29T13:17:42",
-   "current": true,
-   "severity": "Magnitude 5.3M, Depth:15.225km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585024&episodeid=1755436&eventtype=EQ"
   },
   {
    "id": "WF-1034813",
