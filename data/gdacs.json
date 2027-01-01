@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T07:17:00.976Z",
+ "updatedAt": "2027-01-01T08:17:01.272Z",
  "count": 100,
  "events": [
   {
@@ -453,36 +453,20 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1585087&episodeid=1755246&eventtype=EQ"
   },
   {
-   "id": "EQ-1585054",
-   "type": "EQ",
-   "typeJa": "地震",
+   "id": "WF-1034827",
+   "type": "WF",
+   "typeJa": "森林火災",
    "alert": "Green",
-   "name": "Earthquake in Solomon Islands",
-   "country": "Solomon Islands",
-   "iso3": "SLB",
-   "lat": -10.66,
-   "lng": 164.86,
-   "from": "2026-12-29T17:01:53",
-   "to": "2026-12-29T17:01:53",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -17.4,
+   "lng": 134.32,
+   "from": "2026-12-29T00:00:00",
+   "to": "2027-01-01T00:00:00",
    "current": true,
-   "severity": "Magnitude 5M, Depth:77.242km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585054&episodeid=1755212&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1585209",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Japan",
-   "country": "Japan",
-   "iso3": "JPN",
-   "lat": 27.38,
-   "lng": 142.81,
-   "from": "2026-12-29T16:59:05",
-   "to": "2026-12-29T16:59:05",
-   "current": true,
-   "severity": "Magnitude 4.5M, Depth:20.068km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585209&episodeid=1755374&eventtype=EQ"
+   "severity": "Green impact for forestfire in 6030 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034827&episodeid=1&eventtype=WF"
   },
   {
    "id": "WF-1034813",
@@ -492,13 +476,29 @@
    "name": "Forest fires in Australia",
    "country": "Australia",
    "iso3": "AUS",
-   "lat": -22.5,
+   "lat": -22.49,
    "lng": 132.52,
    "from": "2026-12-29T00:00:00",
-   "to": "2026-12-31T00:00:00",
+   "to": "2027-01-01T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 5469 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034813&episodeid=4&eventtype=WF"
+   "severity": "Green impact for forestfire in 5948 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034813&episodeid=5&eventtype=WF"
+  },
+  {
+   "id": "WF-1034796",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -17.26,
+   "lng": 134.17,
+   "from": "2026-12-29T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 8454 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034796&episodeid=5&eventtype=WF"
   },
   {
    "id": "WF-1034804",
@@ -517,22 +517,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034804&episodeid=4&eventtype=WF"
   },
   {
-   "id": "WF-1034796",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -17.26,
-   "lng": 134.17,
-   "from": "2026-12-29T00:00:00",
-   "to": "2026-12-31T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8224 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034796&episodeid=4&eventtype=WF"
-  },
-  {
    "id": "FL-1104341",
    "type": "FL",
    "typeJa": "洪水",
@@ -549,6 +533,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104341&episodeid=1&eventtype=FL"
   },
   {
+   "id": "WF-1034821",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -22.43,
+   "lng": 132.25,
+   "from": "2026-12-28T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5811 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034821&episodeid=3&eventtype=WF"
+  },
+  {
    "id": "WF-1034822",
    "type": "WF",
    "typeJa": "森林火災",
@@ -563,22 +563,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5067 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034822&episodeid=1&eventtype=WF"
-  },
-  {
-   "id": "WF-1034821",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -22.43,
-   "lng": 132.25,
-   "from": "2026-12-28T00:00:00",
-   "to": "2026-12-31T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5437 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034821&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034815",
@@ -661,6 +645,38 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034798&episodeid=2&eventtype=WF"
   },
   {
+   "id": "WF-1034814",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -16.54,
+   "lng": 135.77,
+   "from": "2026-12-27T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5838 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034814&episodeid=2&eventtype=WF"
+  },
+  {
+   "id": "WF-1034797",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -17.52,
+   "lng": 134.35,
+   "from": "2026-12-27T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 7622 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=6&eventtype=WF"
+  },
+  {
    "id": "WF-1034823",
    "type": "WF",
    "typeJa": "森林火災",
@@ -709,22 +725,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034818&episodeid=2&eventtype=WF"
   },
   {
-   "id": "WF-1034814",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -16.54,
-   "lng": 135.77,
-   "from": "2026-12-27T00:00:00",
-   "to": "2026-12-31T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5360 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034814&episodeid=1&eventtype=WF"
-  },
-  {
    "id": "WF-1034800",
    "type": "WF",
    "typeJa": "森林火災",
@@ -755,22 +755,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 7321 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034799&episodeid=4&eventtype=WF"
-  },
-  {
-   "id": "WF-1034797",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -17.52,
-   "lng": 134.36,
-   "from": "2026-12-27T00:00:00",
-   "to": "2026-12-31T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 6472 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034797&episodeid=5&eventtype=WF"
   },
   {
    "id": "WF-1034786",
@@ -885,6 +869,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034776&episodeid=6&eventtype=WF"
   },
   {
+   "id": "WF-1034784",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -19.87,
+   "lng": 142.34,
+   "from": "2026-12-25T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 9116 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=4&eventtype=WF"
+  },
+  {
    "id": "WF-1034824",
    "type": "WF",
    "typeJa": "森林火災",
@@ -997,22 +997,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034807&episodeid=1&eventtype=WF"
   },
   {
-   "id": "WF-1034784",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -19.87,
-   "lng": 142.34,
-   "from": "2026-12-25T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8632 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=3&eventtype=WF"
-  },
-  {
    "id": "WF-1034825",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1023,10 +1007,10 @@
    "lat": 10.74,
    "lng": -2.1,
    "from": "2026-12-24T00:00:00",
-   "to": "2026-12-31T00:00:00",
+   "to": "2027-01-01T00:00:00",
    "current": true,
-   "severity": "Green impact for forestfire in 12453 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034825&episodeid=1&eventtype=WF"
+   "severity": "Green impact for forestfire in 12774 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034825&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034802",
@@ -1157,6 +1141,38 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034774&episodeid=4&eventtype=WF"
   },
   {
+   "id": "WF-1034795",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -18.83,
+   "lng": 143.82,
+   "from": "2026-12-22T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 5843 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=3&eventtype=WF"
+  },
+  {
+   "id": "WF-1034760",
+   "type": "WF",
+   "typeJa": "森林火災",
+   "alert": "Green",
+   "name": "Forest fires in Australia",
+   "country": "Australia",
+   "iso3": "AUS",
+   "lat": -19.24,
+   "lng": 139.02,
+   "from": "2026-12-22T00:00:00",
+   "to": "2027-01-01T00:00:00",
+   "current": true,
+   "severity": "Green impact for forestfire in 14820 ha",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=13&eventtype=WF"
+  },
+  {
    "id": "WF-1034779",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1173,22 +1189,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034779&episodeid=6&eventtype=WF"
   },
   {
-   "id": "WF-1034760",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -19.25,
-   "lng": 139.02,
-   "from": "2026-12-22T00:00:00",
-   "to": "2026-12-31T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 12148 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=12&eventtype=WF"
-  },
-  {
    "id": "WF-1034749",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1203,22 +1203,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 47967 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034749&episodeid=19&eventtype=WF"
-  },
-  {
-   "id": "WF-1034795",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Australia",
-   "country": "Australia",
-   "iso3": "AUS",
-   "lat": -18.83,
-   "lng": 143.82,
-   "from": "2026-12-22T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5797 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034753",
@@ -1427,6 +1411,22 @@
    "current": true,
    "severity": "Green impact for forestfire in 6235 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034761&episodeid=7&eventtype=WF"
+  },
+  {
+   "id": "FL-1104305",
+   "type": "FL",
+   "typeJa": "洪水",
+   "alert": "Green",
+   "name": "Flood in Argentina",
+   "country": "Argentina",
+   "iso3": "ARG",
+   "lat": -31.42,
+   "lng": -64.18,
+   "from": "2026-11-26T01:00:00",
+   "to": "2026-12-31T01:00:00",
+   "current": true,
+   "severity": "Magnitude 0 ",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104305&episodeid=13&eventtype=FL"
   },
   {
    "id": "FL-1104290",
