@@ -1,9 +1,57 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T21:17:00.653Z",
+ "updatedAt": "2027-01-01T23:17:01.137Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585577",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Solomon Islands",
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "lat": -10.24,
+   "lng": 161.22,
+   "from": "2027-01-01T22:43:33",
+   "to": "2027-01-01T22:43:33",
+   "current": true,
+   "severity": "Magnitude 5.4M, Depth:48.88km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585577&episodeid=1755779&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585568",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in China",
+   "country": "China",
+   "iso3": "CHN",
+   "lat": 35.46,
+   "lng": 99.46,
+   "from": "2027-01-01T21:47:52",
+   "to": "2027-01-01T21:47:52",
+   "current": true,
+   "severity": "Magnitude 4.9M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585568&episodeid=1755773&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585572",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Colombia",
+   "country": "Colombia",
+   "iso3": "COL",
+   "lat": 6.91,
+   "lng": -73.02,
+   "from": "2027-01-01T21:16:51",
+   "to": "2027-01-01T21:16:51",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:142.272km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585572&episodeid=1755771&eventtype=EQ"
+  },
   {
    "id": "EQ-1585563",
    "type": "EQ",
@@ -373,6 +421,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1585236&episodeid=1755403&eventtype=EQ"
   },
   {
+   "id": "EQ-1585510",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Solomon Islands",
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "lat": -9.04,
+   "lng": 158.16,
+   "from": "2026-12-30T16:48:36",
+   "to": "2026-12-30T16:48:36",
+   "current": true,
+   "severity": "Magnitude 4.7M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585510&episodeid=1755767&eventtype=EQ"
+  },
+  {
    "id": "EQ-1585208",
    "type": "EQ",
    "typeJa": "地震",
@@ -421,6 +485,22 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1585181&episodeid=1755346&eventtype=EQ"
   },
   {
+   "id": "EQ-1585508",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in West Chile Rise",
+   "country": "West Chile Rise",
+   "iso3": "",
+   "lat": -40.74,
+   "lng": -85.73,
+   "from": "2026-12-30T09:09:54",
+   "to": "2026-12-30T09:09:54",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585508&episodeid=1755768&eventtype=EQ"
+  },
+  {
    "id": "EQ-1585125",
    "type": "EQ",
    "typeJa": "地震",
@@ -451,22 +531,6 @@
    "current": true,
    "severity": "Magnitude 5M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1585119&episodeid=1755280&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1585110",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in Japan",
-   "country": "Japan",
-   "iso3": "JPN",
-   "lat": 40.72,
-   "lng": 140.82,
-   "from": "2026-12-30T02:14:09",
-   "to": "2026-12-30T02:14:09",
-   "current": true,
-   "severity": "Magnitude 5.1M, Depth:10.321km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585110&episodeid=1755271&eventtype=EQ"
   },
   {
    "id": "WF-1034836",
@@ -645,22 +709,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034796&episodeid=7&eventtype=WF"
   },
   {
-   "id": "FL-1104341",
-   "type": "FL",
-   "typeJa": "洪水",
-   "alert": "Green",
-   "name": "Flood in Seychelles",
-   "country": "Seychelles",
-   "iso3": "SYC",
-   "lat": -4.68,
-   "lng": 55.49,
-   "from": "2026-12-28T01:00:00",
-   "to": "2026-12-30T01:00:00",
-   "current": true,
-   "severity": "Magnitude 0 ",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104341&episodeid=1&eventtype=FL"
-  },
-  {
    "id": "WF-1034840",
    "type": "WF",
    "typeJa": "森林火災",
@@ -771,22 +819,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 5365 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034810&episodeid=2&eventtype=WF"
-  },
-  {
-   "id": "WF-1034798",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 6.78,
-   "lng": 25.48,
-   "from": "2026-12-28T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 8136 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034798&episodeid=2&eventtype=WF"
   },
   {
    "id": "WF-1034830",
@@ -1141,22 +1173,6 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1034777&episodeid=6&eventtype=WF"
   },
   {
-   "id": "WF-1034807",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic",
-   "country": "Central African Republic",
-   "iso3": "CAF",
-   "lat": 7.57,
-   "lng": 24.23,
-   "from": "2026-12-25T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5763 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034807&episodeid=1&eventtype=WF"
-  },
-  {
    "id": "WF-1034833",
    "type": "WF",
    "typeJa": "森林火災",
@@ -1491,22 +1507,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 8197 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034826&episodeid=1&eventtype=WF"
-  },
-  {
-   "id": "WF-1034809",
-   "type": "WF",
-   "typeJa": "森林火災",
-   "alert": "Green",
-   "name": "Forest fires in Central African Republic, Chad",
-   "country": "Central African Republic, Chad",
-   "iso3": "CAF",
-   "lat": 7.81,
-   "lng": 17.55,
-   "from": "2026-12-17T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": true,
-   "severity": "Green impact for forestfire in 5114 ha",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1034809&episodeid=1&eventtype=WF"
   },
   {
    "id": "FL-1104326",
