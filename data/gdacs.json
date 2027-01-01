@@ -1,7 +1,7 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-01T08:17:01.272Z",
+ "updatedAt": "2027-01-01T09:17:01.297Z",
  "count": 100,
  "events": [
   {
@@ -67,6 +67,38 @@
    "current": false,
    "severity": "Medium impact for agricultural drought in 860054 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR"
+  },
+  {
+   "id": "EQ-1585495",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Fiji",
+   "country": "Fiji",
+   "iso3": "FJI",
+   "lat": -20.32,
+   "lng": -177.6,
+   "from": "2027-01-01T08:21:52",
+   "to": "2027-01-01T08:21:52",
+   "current": true,
+   "severity": "Magnitude 4.6M, Depth:483.218km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585495&episodeid=1755683&eventtype=EQ"
+  },
+  {
+   "id": "EQ-1585492",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in Indonesia",
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "lat": -5.59,
+   "lng": 125.3,
+   "from": "2027-01-01T07:57:01",
+   "to": "2027-01-01T07:57:01",
+   "current": true,
+   "severity": "Magnitude 4.5M, Depth:9.654km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585492&episodeid=1755685&eventtype=EQ"
   },
   {
    "id": "EQ-1585490",
@@ -435,22 +467,6 @@
    "current": true,
    "severity": "Green impact for forestfire in 9549 ha",
    "url": "https://www.gdacs.org/report.aspx?eventid=1034812&episodeid=2&eventtype=WF"
-  },
-  {
-   "id": "EQ-1585087",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in South Sandwich Islands Region",
-   "country": "South Sandwich Islands Region",
-   "iso3": "",
-   "lat": -60.72,
-   "lng": -25.93,
-   "from": "2026-12-29T23:12:44",
-   "to": "2026-12-29T23:12:44",
-   "current": true,
-   "severity": "Magnitude 4.9M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585087&episodeid=1755246&eventtype=EQ"
   },
   {
    "id": "WF-1034827",
@@ -1555,22 +1571,6 @@
    "current": false,
    "severity": "Minor impact for agricultural drought in 99651 km2",
    "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=32&eventtype=DR"
-  },
-  {
-   "id": "DR-1018344",
-   "type": "DR",
-   "typeJa": "干ばつ",
-   "alert": "Green",
-   "name": "Drought in Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "country": "Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
-   "iso3": "AGO",
-   "lat": 2.16,
-   "lng": 12.89,
-   "from": "2025-12-21T00:00:00",
-   "to": "2026-12-30T00:00:00",
-   "current": false,
-   "severity": "Minor impact for agricultural drought in 425056 km2",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1018344&episodeid=33&eventtype=DR"
   },
   {
    "id": "DR-1018431",
