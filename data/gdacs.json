@@ -1,9 +1,25 @@
 {
  "source": "GDACS (Global Disaster Alert and Coordination System)",
  "sourceUrl": "https://www.gdacs.org/",
- "updatedAt": "2027-01-02T00:17:01.105Z",
+ "updatedAt": "2027-01-02T01:17:00.666Z",
  "count": 100,
  "events": [
+  {
+   "id": "EQ-1585584",
+   "type": "EQ",
+   "typeJa": "地震",
+   "alert": "Green",
+   "name": "Earthquake in China",
+   "country": "China",
+   "iso3": "CHN",
+   "lat": 28.99,
+   "lng": 105.09,
+   "from": "2027-01-01T23:45:11",
+   "to": "2027-01-01T23:45:11",
+   "current": true,
+   "severity": "Magnitude 4.9M, Depth:10km",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1585584&episodeid=1755787&eventtype=EQ"
+  },
   {
    "id": "EQ-1585577",
    "type": "EQ",
@@ -515,22 +531,6 @@
    "current": true,
    "severity": "Magnitude 5.1M, Depth:10km",
    "url": "https://www.gdacs.org/report.aspx?eventid=1585125&episodeid=1755288&eventtype=EQ"
-  },
-  {
-   "id": "EQ-1585119",
-   "type": "EQ",
-   "typeJa": "地震",
-   "alert": "Green",
-   "name": "Earthquake in West Chile Rise",
-   "country": "West Chile Rise",
-   "iso3": "",
-   "lat": -40.97,
-   "lng": -86.19,
-   "from": "2026-12-30T03:48:10",
-   "to": "2026-12-30T03:48:10",
-   "current": true,
-   "severity": "Magnitude 5M, Depth:10km",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1585119&episodeid=1755280&eventtype=EQ"
   },
   {
    "id": "WF-1034836",
